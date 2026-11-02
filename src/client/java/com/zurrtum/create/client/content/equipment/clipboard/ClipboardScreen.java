@@ -19,11 +19,13 @@ import it.unimi.dsi.fastutil.ints.IntList;
 import net.minecraft.client.StringSplitter;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.components.IMEPreeditOverlay;
 import net.minecraft.client.gui.font.TextFieldHelper;
 import net.minecraft.client.gui.screens.inventory.PageButton;
 import net.minecraft.client.input.CharacterEvent;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
+import net.minecraft.client.input.PreeditEvent;
 import net.minecraft.client.multiplayer.ClientPacketListener;
 import net.minecraft.client.renderer.Rect2i;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
@@ -52,7 +54,7 @@ public class ClipboardScreen extends AbstractSimiScreen {
 
     List<List<ClipboardEntry>> pages;
     List<ClipboardEntry> currentEntries;
-    int editingIndex;
+    int editingIndex = -1;
     int frameTick;
     PageButton forward;
     PageButton backward;
@@ -66,6 +68,7 @@ public class ClipboardScreen extends AbstractSimiScreen {
 
     @Nullable DisplayCache displayCache = DisplayCache.EMPTY;
     TextFieldHelper editContext;
+    @Nullable IMEPreeditOverlay preeditOverlay;
 
     IconButton closeBtn;
     @Nullable IconButton clearBtn;
@@ -95,6 +98,7 @@ public class ClipboardScreen extends AbstractSimiScreen {
         if (startEmpty) {
             currentEntries.add(new ClipboardEntry(false, Component.empty()));
         }
+        int prevIndex = editingIndex;
         editingIndex = 0;
         editContext = new TextFieldHelper(
             this::getCurrentEntryText,
@@ -103,9 +107,15 @@ public class ClipboardScreen extends AbstractSimiScreen {
             this::setClipboard,
             this::validateTextForEntry
         );
-        editingIndex = startEmpty ? 0 : -1;
         readonly = content != null && content.readOnly();
-        if (readonly) {
+        if (!readonly && startEmpty) {
+            if (prevIndex == -1) {
+                minecraft.onTextInputFocusChange(this, true);
+            }
+        } else {
+            if (prevIndex != -1) {
+                minecraft.onTextInputFocusChange(this, false);
+            }
             editingIndex = -1;
         }
         if (clearBtn != null) {
@@ -124,7 +134,10 @@ public class ClipboardScreen extends AbstractSimiScreen {
 
         clearWidgets();
         clearBtn = new IconButton(x + 234, y + 153, AllIcons.I_CLEAR_CHECKED).withCallback(() -> {
-            editingIndex = -1;
+            if (editingIndex != -1) {
+                minecraft.onTextInputFocusChange(this, false);
+                editingIndex = -1;
+            }
             currentEntries.removeIf(ce -> ce.checked);
             if (currentEntries.isEmpty()) {
                 currentEntries.add(new ClipboardEntry(false, Component.empty()));
@@ -247,7 +260,6 @@ public class ClipboardScreen extends AbstractSimiScreen {
         if (currentPage == previously) {
             return;
         }
-        editingIndex = -1;
         if (pages.size() <= currentPage) {
             if (readonly) {
                 currentPage = previously;
@@ -259,10 +271,16 @@ public class ClipboardScreen extends AbstractSimiScreen {
         if (currentEntries.isEmpty()) {
             currentEntries.add(new ClipboardEntry(false, Component.empty()));
             if (!readonly) {
+                if (editingIndex == -1) {
+                    minecraft.onTextInputFocusChange(this, true);
+                }
                 editingIndex = 0;
                 editContext.setCursorToEnd();
                 clearDisplayCacheAfterChange();
             }
+        } else if (editingIndex != -1) {
+            minecraft.onTextInputFocusChange(this, false);
+            editingIndex = -1;
         }
 
         forward.visible = currentPage < 50 && (!readonly || currentPage + 1 < pages.size());
@@ -353,7 +371,21 @@ public class ClipboardScreen extends AbstractSimiScreen {
     }
 
     @Override
+    public boolean preeditUpdated(@Nullable PreeditEvent event) {
+        if (event != null) {
+            preeditOverlay = new IMEPreeditOverlay(event, font, 10);
+        } else {
+            preeditOverlay = null;
+        }
+        return true;
+    }
+
+    @Override
     public void removed() {
+        if (editingIndex != -1) {
+            minecraft.onTextInputFocusChange(this, false);
+            editingIndex = -1;
+        }
         pages.forEach(list -> list.removeIf(ce -> ce.text.getString().isBlank()));
         pages.removeIf(List::isEmpty);
 
@@ -453,11 +485,11 @@ public class ClipboardScreen extends AbstractSimiScreen {
                     return true;
                 }
                 if (!input.hasControlDown()) {
-                    if (currentEntries.size() <= editingIndex + 1 || !currentEntries.get(editingIndex + 1).text.getString()
-                        .isEmpty()) {
-                        currentEntries.add(editingIndex + 1, new ClipboardEntry(false, Component.empty()));
-                    }
                     editingIndex += 1;
+                    if (currentEntries.size() <= editingIndex || !currentEntries.get(editingIndex).text.getString()
+                        .isEmpty()) {
+                        currentEntries.add(editingIndex, new ClipboardEntry(false, Component.empty()));
+                    }
                     editContext.setCursorToEnd();
                     if (validateTextForEntry(" ")) {
                         return true;
@@ -467,6 +499,7 @@ public class ClipboardScreen extends AbstractSimiScreen {
                     editContext.setCursorToEnd();
                     return true;
                 }
+                minecraft.onTextInputFocusChange(this, false);
                 editingIndex = -1;
                 return true;
             case 259:
@@ -556,15 +589,27 @@ public class ClipboardScreen extends AbstractSimiScreen {
     }
 
     private void renderCursor(GuiGraphicsExtractor graphics, Pos2i pCursorPos, boolean pIsEndOfText) {
-        if (frameTick / 6 % 2 != 0) {
-            return;
+        if (frameTick / 6 % 2 == 0) {
+            Pos2i pos = convertLocalToScreen(pCursorPos);
+            int x = pos.x;
+            int y = pos.y;
+            if (!pIsEndOfText) {
+                graphics.fill(x, y - 1, x + 1, y + 9, -16777216);
+            } else {
+                graphics.text(font, "_", x, y, 0xFF000000, false);
+            }
+            if (preeditOverlay != null) {
+                submitPreeditOverlay(graphics, preeditOverlay, x, y);
+            }
+        } else if (preeditOverlay != null) {
+            Pos2i pos = convertLocalToScreen(pCursorPos);
+            submitPreeditOverlay(graphics, preeditOverlay, pos.x, pos.y);
         }
-        pCursorPos = convertLocalToScreen(pCursorPos);
-        if (!pIsEndOfText) {
-            graphics.fill(pCursorPos.x, pCursorPos.y - 1, pCursorPos.x + 1, pCursorPos.y + 9, -16777216);
-        } else {
-            graphics.text(font, "_", pCursorPos.x, pCursorPos.y, 0xFF000000, false);
-        }
+    }
+
+    private static void submitPreeditOverlay(GuiGraphicsExtractor graphics, IMEPreeditOverlay overlay, int x, int y) {
+        overlay.updateInputPosition(x, y);
+        graphics.setPreeditOverlay(overlay);
     }
 
     private void renderHighlight(GuiGraphicsExtractor graphics, Rect2i[] pSelected) {
@@ -602,7 +647,10 @@ public class ClipboardScreen extends AbstractSimiScreen {
 
         if (hoveredEntry != -1) {
             if (hoveredCheck) {
-                editingIndex = -1;
+                if (editingIndex != -1) {
+                    minecraft.onTextInputFocusChange(this, false);
+                    editingIndex = -1;
+                }
                 if (hoveredEntry < currentEntries.size()) {
                     currentEntries.get(hoveredEntry).checked ^= true;
                     if (currentEntries.get(hoveredEntry).checked) {
@@ -624,14 +672,26 @@ public class ClipboardScreen extends AbstractSimiScreen {
             }
 
             if (hoveredEntry != editingIndex && !readonly) {
-                editingIndex = hoveredEntry;
                 if (hoveredEntry >= currentEntries.size()) {
                     currentEntries.add(new ClipboardEntry(false, Component.empty()));
+                    int prevIndex = editingIndex;
+                    editingIndex = hoveredEntry;
                     if (!validateTextForEntry(" ")) {
                         currentEntries.remove(hoveredEntry);
+                        if (prevIndex != -1) {
+                            minecraft.onTextInputFocusChange(this, false);
+                        }
                         editingIndex = -1;
                         return true;
                     }
+                    if (prevIndex == -1) {
+                        minecraft.onTextInputFocusChange(this, true);
+                    }
+                } else {
+                    if (editingIndex == -1) {
+                        minecraft.onTextInputFocusChange(this, true);
+                    }
+                    editingIndex = hoveredEntry;
                 }
                 clearDisplayCacheAfterChange();
             }
@@ -646,6 +706,7 @@ public class ClipboardScreen extends AbstractSimiScreen {
         if (pMouseX < guiLeft + 50 || pMouseX > guiLeft + 220 || pMouseY < guiTop + 30 || pMouseY > guiTop + 230) {
             setFocused(null);
             clearDisplayCache();
+            minecraft.onTextInputFocusChange(this, false);
             editingIndex = -1;
             return false;
         }
