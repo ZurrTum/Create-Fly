@@ -53,11 +53,14 @@ public class SteamEngineRenderer implements BlockEntityRenderer<SteamEngineBlock
         Vec3 cameraPos,
         @Nullable CrumblingOverlay crumblingOverlay
     ) {
+        PoweredShaftBlockEntity shaft = be.getShaft();
+        if (shaft == null) {
+            return;
+        }
         Level level = SmartBlockEntityRenderer.extractBase(be, state, crumblingOverlay);
         CardinalLighting cardinalLighting = SmartBlockEntityRenderer.getCardinalLighting(level);
         Direction facing = SteamEngineBlock.getFacing(state.blockState);
         Direction.Axis facingAxis = facing.getAxis();
-        PoweredShaftBlockEntity shaft = be.getShaft();
         Direction.Axis axis = getRotationAxisOf(shaft);
         if (facingAxis.isHorizontal() && axis == Direction.Axis.Y || facingAxis.isVertical() && axis == Direction.Axis.Z) {
             state.rollAngle = Axis.YP.rotation(Mth.DEG_TO_RAD * -90);
