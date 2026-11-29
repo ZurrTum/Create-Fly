@@ -11,6 +11,7 @@ import com.zurrtum.create.content.schematics.requirement.ItemRequirement;
 import com.zurrtum.create.content.schematics.requirement.ItemRequirement.ItemUseType;
 import com.zurrtum.create.foundation.block.IBE;
 import com.zurrtum.create.foundation.block.MinecartPassBlock;
+import com.zurrtum.create.foundation.block.RailShapeControlBlock;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Direction.Axis;
@@ -55,7 +56,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
-public class CartAssemblerBlock extends BaseRailBlock implements IBE<CartAssemblerBlockEntity>, IWrenchable, SpecialBlockItemRequirement, MinecartPassBlock {
+public class CartAssemblerBlock extends BaseRailBlock implements IBE<CartAssemblerBlockEntity>, IWrenchable, SpecialBlockItemRequirement, MinecartPassBlock, RailShapeControlBlock {
 
     public static final BooleanProperty POWERED = BlockStateProperties.POWERED;
     public static final BooleanProperty BACKWARDS = BooleanProperty.create("backwards");
@@ -106,7 +107,7 @@ public class CartAssemblerBlock extends BaseRailBlock implements IBE<CartAssembl
     }
 
     @Override
-    public boolean isStraight() {
+    public boolean canMakeSlopes() {
         return false;
     }
 
