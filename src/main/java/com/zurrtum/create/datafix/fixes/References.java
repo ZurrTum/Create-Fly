@@ -4,6 +4,8 @@ import com.mojang.datafixers.DSL.TypeReference;
 
 public class References {
     public static final TypeReference CONTRAPTION = reference("contraption");
+    public static final TypeReference LOGISTICS = reference("logistics");
+    public static final TypeReference TRACKS = reference("tracks");
 
     private static TypeReference reference(final String id) {
         return new TypeReference() {

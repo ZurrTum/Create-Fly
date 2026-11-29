@@ -61,6 +61,8 @@
     "RegistryDataLoaderMixin",
     "ReloadableServerResourcesMixin",
     "ResourceManagerRegistryLoadTaskMixin",
+    "SavedDataStorageMixin",
+    "SavedDataTypeMixin",
     "ServerConfigurationPacketListenerImplMixin",
     "ServerGamePacketListenerImplMixin",
     "ServerLevelMixin",

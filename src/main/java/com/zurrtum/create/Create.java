@@ -136,6 +136,7 @@ public class Create implements ModInitializer {
         AllDataComponentPredicates.register();
         AllTrimPatterns.register();
         AllResourceModifies.register();
+        AllSavedDataType.register();
         CompatMod.register();
     }
 }

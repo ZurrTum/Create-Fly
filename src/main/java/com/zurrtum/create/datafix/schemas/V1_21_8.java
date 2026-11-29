@@ -38,6 +38,16 @@ public class V1_21_8 extends NamespacedSchema {
             References.CONTRAPTION,
             () -> DSL.fields("Blocks", DSL.optionalFields("Palette", DSL.list(BLOCK_STATE.in(schema))))
         );
+        schema.registerType(false, References.LOGISTICS, DSL::remainder);
+        schema.registerType(
+            false, References.TRACKS, () -> DSL.fields(
+                "data",
+                DSL.fields(
+                    "Trains",
+                    DSL.list(DSL.fields("Carriages", DSL.list(DSL.fields("Entity", ENTITY.in(schema)))))
+                )
+            )
+        );
     }
 
     @Override

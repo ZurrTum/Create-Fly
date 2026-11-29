@@ -38,9 +38,6 @@ public class MixinPlugin implements IMixinConfigPlugin {
             mixins.add("CreativeModeTabMixin");
             mixins.add("CreativeModeTabsMixin");
         }
-        if (!loader.isModLoaded("fabric-object-builder-api-v1")) {
-            mixins.add("SavedDataStorageMixin");
-        }
     }
 
     @Override

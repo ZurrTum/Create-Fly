@@ -2,30 +2,22 @@ package com.zurrtum.create.content.trains;
 
 import com.mojang.datafixers.util.Pair;
 import com.mojang.serialization.*;
+import com.zurrtum.create.AllSavedDataType;
 import com.zurrtum.create.content.trains.entity.Train;
 import com.zurrtum.create.content.trains.graph.DimensionPalette;
 import com.zurrtum.create.content.trains.graph.EdgePointType;
 import com.zurrtum.create.content.trains.graph.TrackGraph;
 import com.zurrtum.create.content.trains.signal.SignalBoundary;
 import com.zurrtum.create.content.trains.signal.SignalEdgeGroup;
-import net.minecraft.resources.Identifier;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.world.level.saveddata.SavedData;
-import net.minecraft.world.level.saveddata.SavedDataType;
 
 import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
 
-import static com.zurrtum.create.Create.MOD_ID;
-
 public class RailwaySavedData extends SavedData {
     public static final Codec<RailwaySavedData> CODEC = Codec.of(RailwaySavedData::save, RailwaySavedData::load);
-    private static final SavedDataType<RailwaySavedData> TYPE = new SavedDataType<>(
-        Identifier.fromNamespaceAndPath(MOD_ID,
-            "tracks"
-    ), RailwaySavedData::new, CODEC, null
-    );
 
     private Map<UUID, TrackGraph> trackNetworks = new HashMap<>();
     private Map<UUID, SignalEdgeGroup> signalEdgeGroups = new HashMap<>();
@@ -110,11 +102,11 @@ public class RailwaySavedData extends SavedData {
         return signalEdgeGroups;
     }
 
-    private RailwaySavedData() {
+    public RailwaySavedData() {
     }
 
     public static RailwaySavedData load(MinecraftServer server) {
-        return server.getDataStorage().computeIfAbsent(TYPE);
+        return server.getDataStorage().computeIfAbsent(AllSavedDataType.TRACKS);
     }
 
 }
