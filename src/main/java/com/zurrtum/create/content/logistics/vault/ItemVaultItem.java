@@ -47,21 +47,20 @@ public class ItemVaultItem extends BlockItem {
             BlockState placedState = level.getBlockState(pos);
             if (placedState.is(placementState.getBlock())) {
                 MinecraftServer minecraftserver = level.getServer();
-                if (minecraftserver == null) {
-                    return false;
-                }
-                ItemStack itemStack = context.getItemInHand();
-                TypedEntityData<BlockEntityType<?>> data = itemStack.get(DataComponents.BLOCK_ENTITY_DATA);
-                if (data != null) {
-                    CompoundTag nbt = data.copyTagWithoutId();
-                    nbt.remove("Length");
-                    nbt.remove("Size");
-                    nbt.remove("Controller");
-                    nbt.remove("LastKnownPos");
-                    itemStack.set(
-                        DataComponents.BLOCK_ENTITY_DATA,
-                        TypedEntityData.of(((IBE<?>) getBlock()).getBlockEntityType(), nbt)
-                    );
+                if (minecraftserver != null) {
+                    ItemStack itemStack = context.getItemInHand();
+                    TypedEntityData<BlockEntityType<?>> data = itemStack.get(DataComponents.BLOCK_ENTITY_DATA);
+                    if (data != null) {
+                        CompoundTag nbt = data.copyTagWithoutId();
+                        nbt.remove("Length");
+                        nbt.remove("Size");
+                        nbt.remove("Controller");
+                        nbt.remove("LastKnownPos");
+                        itemStack.set(
+                            DataComponents.BLOCK_ENTITY_DATA,
+                            TypedEntityData.of(((IBE<?>) getBlock()).getBlockEntityType(), nbt)
+                        );
+                    }
                 }
             }
             return true;
