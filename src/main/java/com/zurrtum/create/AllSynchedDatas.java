@@ -1,6 +1,7 @@
 package com.zurrtum.create;
 
 import com.zurrtum.create.content.contraptions.minecart.capability.MinecartController;
+import com.zurrtum.create.content.kinetics.deployer.CaptureDropsSerializer;
 import com.zurrtum.create.content.trains.entity.CarriageSyncData;
 import com.zurrtum.create.content.trains.entity.CarriageSyncDataSerializer;
 import it.unimi.dsi.fastutil.ints.Int2ObjectMap;
@@ -30,15 +31,15 @@ import java.util.*;
 import java.util.function.*;
 
 public class AllSynchedDatas {
-    private static final Map<Class<?>, SynchedData> ALL = new IdentityHashMap<>();
-    private static final Map<Class<?>, Optional<SynchedData>> ON_DATA = new IdentityHashMap<>();
+    public static final Map<Class<?>, SynchedData> ALL = new IdentityHashMap<>();
+    public static final Map<Class<?>, Optional<SynchedData>> ON_DATA = new IdentityHashMap<>();
     public static final List<EntityDataSerializer<?>> HANDLERS = new ArrayList<>();
     public static final EntityDataSerializer<Optional<MinecartController>> MINECART_CONTROLLER_HANDLER = register(
         MinecartController.PACKET_CODEC.apply(ByteBufCodecs::optional));
     public static final EntityDataSerializer<Optional<UUID>> OPTIONAL_UUID_HANDLER = register(UUIDUtil.STREAM_CODEC.apply(
         ByteBufCodecs::optional));
-    public static final EntityDataSerializer<Optional<List<ItemStack>>> CAPTURE_DROPS_HANDLER = register(ItemStack.STREAM_CODEC.apply(
-        ByteBufCodecs.list()).apply(ByteBufCodecs::optional));
+    public static final EntityDataSerializer<Optional<List<ItemStack>>> CAPTURE_DROPS_HANDLER = register(
+        CaptureDropsSerializer::new);
     public static final EntityDataSerializer<CarriageSyncData> CARRIAGE_DATA_HANDLER = register(
         CarriageSyncDataSerializer::new);
     public static final EntityDataSerializer<Optional<Vec3>> OPTIONAL_VEC3D_HANDLER = register(Vec3.STREAM_CODEC.apply(
@@ -96,7 +97,7 @@ public class AllSynchedDatas {
     public static final Entry<Float> OVERRIDE_LIMB_SWING = register(Player.class, EntityDataSerializers.FLOAT, 0.0F);
     public static final Entry<Boolean> PARROT_TRAIN_HAT = register(Parrot.class, EntityDataSerializers.BOOLEAN, false);
 
-    private static <T> Entry<T> register(
+    public static <T> Entry<T> register(
         Class<? extends SyncedDataHolder> type,
         EntityDataSerializer<T> handler,
         T def
@@ -104,7 +105,7 @@ public class AllSynchedDatas {
         return register(type, handler, def, null);
     }
 
-    private static <E extends SyncedDataHolder, T> Entry<T> register(
+    public static <E extends SyncedDataHolder, T> Entry<T> register(
         Class<E> type,
         EntityDataSerializer<T> handler,
         T def,
@@ -113,13 +114,13 @@ public class AllSynchedDatas {
         return ALL.computeIfAbsent(type, SynchedData::new).add(handler, def, onData);
     }
 
-    private static <T> EntityDataSerializer<T> register(StreamCodec<? super RegistryFriendlyByteBuf, T> codec) {
+    public static <T> EntityDataSerializer<T> register(StreamCodec<? super RegistryFriendlyByteBuf, T> codec) {
         EntityDataSerializer<T> handler = EntityDataSerializer.forValueType(codec);
         HANDLERS.add(handler);
         return handler;
     }
 
-    private static <T> EntityDataSerializer<T> register(Supplier<EntityDataSerializer<T>> factory) {
+    public static <T> EntityDataSerializer<T> register(Supplier<EntityDataSerializer<T>> factory) {
         EntityDataSerializer<T> handler = factory.get();
         HANDLERS.add(handler);
         return handler;
