@@ -39,7 +39,6 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.*;
 import net.minecraft.world.item.component.ItemAttributeModifiers;
-import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.level.ClipContext;
@@ -318,7 +317,6 @@ public class DeployerHandler {
         }
 
         // Right click
-        UseOnContext itemusecontext = new UseOnContext(serverPlayer, hand, result);
         //TODO
         //        TriState useBlock = TriState.DEFAULT;
         //        TriState useItem = TriState.DEFAULT;
@@ -347,7 +345,13 @@ public class DeployerHandler {
             return;
         }
         Item item = stack.getItem();
-        if (item instanceof CartAssemblerBlockItem && clickedState.canBeReplaced(new BlockPlaceContext(itemusecontext))) {
+        UseOnContext itemusecontext;
+        if (item instanceof BlockItem) {
+            itemusecontext = new DeployerPlacementContext(serverPlayer, hand, result);
+        } else {
+            itemusecontext = new UseOnContext(serverPlayer, hand, result);
+        }
+        if (item instanceof CartAssemblerBlockItem && clickedState.canBeReplaced((DeployerPlacementContext) itemusecontext)) {
             return;
         }
 

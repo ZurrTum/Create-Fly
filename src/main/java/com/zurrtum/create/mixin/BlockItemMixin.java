@@ -5,7 +5,7 @@ import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
 import com.llamalad7.mixinextras.sugar.Share;
 import com.llamalad7.mixinextras.sugar.ref.LocalRef;
-import com.zurrtum.create.content.equipment.symmetryWand.SymmetryPlacementContext;
+import com.zurrtum.create.foundation.item.CustomBlockPlaceContext;
 import com.zurrtum.create.foundation.item.ItemPlacementSoundContext;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.item.BlockItem;
@@ -20,7 +20,7 @@ import org.spongepowered.asm.mixin.injection.At;
 public class BlockItemMixin {
     @WrapOperation(method = "useOn(Lnet/minecraft/world/item/context/UseOnContext;)Lnet/minecraft/world/InteractionResult;", at = @At(value = "NEW", target = "(Lnet/minecraft/world/item/context/UseOnContext;)Lnet/minecraft/world/item/context/BlockPlaceContext;"))
     private BlockPlaceContext replaceContext(UseOnContext context, Operation<BlockPlaceContext> original) {
-        if (context instanceof SymmetryPlacementContext placementContext) {
+        if (context instanceof CustomBlockPlaceContext placementContext) {
             return placementContext;
         }
         return original.call(context);
