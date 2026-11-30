@@ -41,13 +41,29 @@ public class GenericItemFilling {
         if (stack.getItem() == Items.GLASS_BOTTLE && canFillGlassBottleInternally(availableFluid)) {
             return PotionFluidHandler.getRequiredAmountForFilledBottle(stack, availableFluid);
         }
-
+        int count = stack.getCount();
+        if (count <= 0) {
+            return -1;
+        }
+        if (count == 1) {
+            try (FluidItemInventory capability = FluidHelper.getFluidInventory(stack)) {
+                if (capability == null) {
+                    return -1;
+                }
+                return capability.countSpace(availableFluid);
+            }
+        }
+        stack.setCount(1);
+        int result;
         try (FluidItemInventory capability = FluidHelper.getFluidInventory(stack)) {
             if (capability == null) {
-                return -1;
+                result = -1;
+            } else {
+                result = capability.countSpace(availableFluid);
             }
-            return capability.countSpace(availableFluid);
         }
+        stack.setCount(count);
+        return result;
     }
 
     private static boolean canFillGlassBottleInternally(FluidStack availableFluid) {

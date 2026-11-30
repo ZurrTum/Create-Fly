@@ -61,12 +61,16 @@ public class GenericItemEmptying {
                 return Pair.of(FluidStack.EMPTY, ItemStack.EMPTY);
             }
             Optional<FluidStack> findFluid = capability.stream()
-                .filter(fluid -> fluid.getAmount() >= BucketFluidInventory.CAPACITY).findFirst();
+                .filter(fluid -> fluid.getAmount() > 0).findFirst();
             if (findFluid.isEmpty()) {
                 return Pair.of(FluidStack.EMPTY, ItemStack.EMPTY);
             }
             FluidStack resultingFluid = findFluid.get();
-            capability.extract(resultingFluid);
+            int extract = capability.extract(resultingFluid, BucketFluidInventory.CAPACITY);
+            if (extract == 0) {
+                return Pair.of(FluidStack.EMPTY, ItemStack.EMPTY);
+            }
+            resultingFluid.setAmount(extract);
             if (!simulate) {
                 stack.shrink(1);
             }
