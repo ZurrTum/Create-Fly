@@ -151,6 +151,7 @@ public class PostboxScenes {
         ElementLink<WorldSectionElement> train1L = scene.world().showIndependentSection(train1, null);
         ElementLink<ParrotElement> birbL = scene.special()
             .createBirb(util.vector().of(9.5, 3.5, 5.5), FacePointOfInterestPose::new);
+        scene.special().conductorBirb(birbL, true);
         scene.special().movePointOfInterest(util.grid().at(-5, 4, 5));
         scene.world().moveSection(train1L, util.vector().of(6, 0, 0), 0);
         scene.idle(1);

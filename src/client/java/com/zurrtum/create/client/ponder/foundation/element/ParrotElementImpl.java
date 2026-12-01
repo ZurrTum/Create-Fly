@@ -37,10 +37,17 @@ public class ParrotElementImpl extends AnimatedSceneElementBase implements Parro
         this.pose = initialPose.get();
     }
 
+    protected Parrot createParrot(PonderLevel level) {
+        Parrot entity = pose.create(level);
+        entity.setYRot(entity.yRotO = 180);
+        return entity;
+    }
+
     @Override
     public void reset(PonderScene scene) {
         super.reset(scene);
         setPose(initialPose.get());
+        assert entity != null;
         entity.setPosRaw(0, 0, 0);
         entity.xo = 0;
         entity.yo = 0;
@@ -56,8 +63,7 @@ public class ParrotElementImpl extends AnimatedSceneElementBase implements Parro
     public void tick(PonderScene scene) {
         super.tick(scene);
         if (entity == null) {
-            entity = pose.create(scene.getLevel());
-            entity.setYRot(entity.yRotO = 180);
+            entity = createParrot(scene.getLevel());
         }
 
         entity.tickCount++;
@@ -129,8 +135,7 @@ public class ParrotElementImpl extends AnimatedSceneElementBase implements Parro
         float pt
     ) {
         if (entity == null) {
-            entity = pose.create(world);
-            entity.setYRot(entity.yRotO = 180);
+            entity = createParrot(world);
         }
 
         poseStack.pushPose();
