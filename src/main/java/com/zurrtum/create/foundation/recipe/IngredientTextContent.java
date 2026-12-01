@@ -1,11 +1,7 @@
 package com.zurrtum.create.foundation.recipe;
 
 import com.mojang.datafixers.util.Pair;
-import com.mojang.serialization.Codec;
-import com.mojang.serialization.DataResult;
-import com.mojang.serialization.DynamicOps;
-import com.mojang.serialization.MapCodec;
-import com.mojang.serialization.codecs.RecordCodecBuilder;
+import com.mojang.serialization.*;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderGetter;
 import net.minecraft.core.HolderSet;
@@ -20,8 +16,12 @@ import org.jspecify.annotations.Nullable;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.stream.Stream;
+
+import static com.zurrtum.create.Create.MOD_ID;
 
 public class IngredientTextContent implements ComponentContents {
+    public static final String ID = MOD_ID + ":ingredient_text";
     private static final Codec<TagKey<Item>> TAG_CODEC = TagKey.hashedCodec(Registries.ITEM);
     private static final Codec<List<Holder<Item>>> ENTRY_CODEC = Item.CODEC.listOf();
     private static final Codec<Ingredient> INGREDIENT_CODEC = new Codec<>() {
@@ -66,16 +66,7 @@ public class IngredientTextContent implements ComponentContents {
             return ENTRY_CODEC.encode(list, ops, prefix);
         }
     };
-    public static final MapCodec<IngredientTextContent> CODEC = RecordCodecBuilder.<IngredientTextContent>mapCodec(
-        instance -> instance.group(
-            INGREDIENT_CODEC.optionalFieldOf("ingredient").forGetter(i -> Optional.ofNullable(i.ingredient)),
-            ComponentSerialization.CODEC.optionalFieldOf("name").forGetter(i -> Optional.ofNullable(i.name))
-        ).apply(instance, IngredientTextContent::new)).validate(context -> {
-        if (context.ingredient == null && context.name == null) {
-            return DataResult.error(() -> "IngredientTextContent must have a ingredient or a name");
-        }
-        return DataResult.success(context);
-    });
+    public static final MapCodec<IngredientTextContent> CODEC = new IngredientTextCodec();
 
     public @Nullable Ingredient ingredient;
     public @Nullable Component name;
@@ -89,9 +80,8 @@ public class IngredientTextContent implements ComponentContents {
         this.ingredient = ingredient;
     }
 
-    @SuppressWarnings("OptionalUsedAsFieldOrParameterType")
-    public IngredientTextContent(Optional<Ingredient> ingredient, Optional<Component> name) {
-        name.ifPresentOrElse(value -> this.name = value, () -> this.ingredient = ingredient.orElse(null));
+    private IngredientTextContent(Component name) {
+        this.name = name;
     }
 
     @Override
@@ -140,5 +130,45 @@ public class IngredientTextContent implements ComponentContents {
             return true;
         }
         return false;
+    }
+
+    private static class IngredientTextCodec extends MapCodec<IngredientTextContent> {
+        @Override
+        public <T> Stream<T> keys(DynamicOps<T> ops) {
+            return Stream.of(ops.createString("ingredient"), ops.createString("name"));
+        }
+
+        @Override
+        public <T> RecordBuilder<T> encode(IngredientTextContent input, DynamicOps<T> ops, RecordBuilder<T> map) {
+            map.add("type", ops.createString(ID));
+            Ingredient ingredient = input.ingredient;
+            if (ingredient != null) {
+                map.add("ingredient", INGREDIENT_CODEC.encodeStart(ops, ingredient));
+            } else {
+                Component name = input.name;
+                assert name != null;
+                map.add("name", ComponentSerialization.CODEC.encodeStart(ops, input.name));
+            }
+            return map;
+        }
+
+        @Override
+        public <T> DataResult<IngredientTextContent> decode(DynamicOps<T> ops, MapLike<T> input) {
+            T ingredient = input.get("ingredient");
+            if (ingredient != null) {
+                DataResult<Ingredient> result = INGREDIENT_CODEC.parse(ops, ingredient);
+                if (result.isSuccess()) {
+                    return result.map(IngredientTextContent::new);
+                }
+            }
+            T name = input.get("name");
+            if (name != null) {
+                DataResult<Component> result = ComponentSerialization.CODEC.parse(ops, name);
+                if (result.isSuccess()) {
+                    return result.map(IngredientTextContent::new);
+                }
+            }
+            return DataResult.error(() -> "IngredientTextContent must have a ingredient or a name");
+        }
     }
 }
