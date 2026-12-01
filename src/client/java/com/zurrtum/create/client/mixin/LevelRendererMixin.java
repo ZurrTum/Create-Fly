@@ -192,6 +192,10 @@ public abstract class LevelRendererMixin implements RenderContextHolder {
         Operation<BlockStateModel> original,
         @Local BlockBreakingRenderState renderState
     ) {
-        return ((BreakingRenderStateInfo) (Object) renderState).create$getRenderModel();
+        BlockStateModel renderModel = ((BreakingRenderStateInfo) (Object) renderState).create$getRenderModel();
+        if (renderModel == null) {
+            return original.call(instance, state);
+        }
+        return renderModel;
     }
 }
