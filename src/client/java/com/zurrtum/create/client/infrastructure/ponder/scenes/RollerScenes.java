@@ -68,6 +68,7 @@ public class RollerScenes {
         scene.world().animateTrainStation(stationPos, false);
         scene.world().showSection(someRubble, Direction.DOWN);
         scene.world().toggleControls(controlsPos);
+        scene.special().conductorBirb(birbLink, true);
 
         scene.world().moveSection(trainLink, util.vector().of(-1.5, 0, 0), 30);
         scene.special().moveParrot(birbLink, util.vector().of(-1.5, 0, 0), 30);
@@ -184,6 +185,7 @@ public class RollerScenes {
         scene.world().animateTrainStation(stationPos, false);
         scene.world().showSection(someRubble, Direction.DOWN);
         scene.world().toggleControls(controlsPos);
+        scene.special().conductorBirb(birbLink, true);
         scene.world().showSection(someRubble, Direction.DOWN);
 
         scene.world().moveSection(trainLink, util.vector().of(-1.5, 0, 0), 30);
@@ -402,6 +404,7 @@ public class RollerScenes {
         scene.world().cycleBlockProperty(stationPos, StationBlock.ASSEMBLING);
         scene.world().animateTrainStation(stationPos, false);
         scene.world().toggleControls(controlsPos);
+        scene.special().conductorBirb(birbLink, true);
         scene.idle(20);
 
         scene.world().moveSection(trainLink, util.vector().of(-5.5, 0, 0), 110);
@@ -471,6 +474,7 @@ public class RollerScenes {
         scene.world().cycleBlockProperty(stationPos, StationBlock.ASSEMBLING);
         scene.world().animateTrainStation(stationPos, false);
         scene.world().toggleControls(controlsPos);
+        scene.special().conductorBirb(birbLink, true);
         scene.idle(20);
 
         scene.world().moveSection(trainLink, util.vector().of(-5.5, 0, 0), 110);
@@ -540,6 +544,7 @@ public class RollerScenes {
         scene.world().cycleBlockProperty(stationPos, StationBlock.ASSEMBLING);
         scene.world().animateTrainStation(stationPos, false);
         scene.world().toggleControls(controlsPos);
+        scene.special().conductorBirb(birbLink, true);
         scene.idle(20);
 
         scene.world().moveSection(trainLink, util.vector().of(-5.5, 0, 0), 110);

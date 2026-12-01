@@ -140,6 +140,7 @@ public class TrainSignalScenes {
 
         scene.overlay().showControls(birbVec.add(0, 0.5, 0), Pointing.DOWN, 40)
             .withItem(AllItems.SCHEDULE.getDefaultInstance());
+        scene.special().conductorBirb(birb, true);
         scene.idle(6);
         scene.special().movePointOfInterest(util.grid().at(19, 4, 6));
 
@@ -180,6 +181,7 @@ public class TrainSignalScenes {
         scene.rotateCameraY(-90);
         scene.special().movePointOfInterest(util.grid().at(8, 2, 9));
         scene.idle(5);
+        scene.special().conductorBirb(birb, false);
         scene.world().showSection(firstNixie, Direction.DOWN);
         scene.idle(3);
         scene.world().showSection(secondNixie, Direction.DOWN);
@@ -273,6 +275,7 @@ public class TrainSignalScenes {
         ElementLink<WorldSectionElement> trainElement = scene.world().showIndependentSection(train1, null);
         ElementLink<ParrotElement> birb1 = scene.special()
             .createBirb(util.vector().centerOf(18, 3, 7), ParrotPose.FacePointOfInterestPose::new);
+        scene.special().conductorBirb(birb1, true);
         scene.world().moveSection(trainElement, util.vector().of(4, 0, 0), 0);
         scene.world().moveSection(trainElement, util.vector().of(-9, 0, 0), 45);
         scene.world().animateBogey(util.grid().at(13, 2, 7), 9.0f, 45);
@@ -295,6 +298,7 @@ public class TrainSignalScenes {
         ElementLink<WorldSectionElement> trainElement2 = scene.world().showIndependentSection(train3, null);
         ElementLink<ParrotElement> birb2 = scene.special()
             .createBirb(util.vector().centerOf(18, 3, 7), ParrotPose.FacePointOfInterestPose::new);
+        scene.special().conductorBirb(birb2, true);
         scene.world().moveSection(trainElement2, util.vector().of(4, 0, 6), 0);
         scene.world().moveSection(trainElement2, util.vector().of(-4.5, 0, 0), 35);
         scene.world().animateBogey(util.grid().at(13, 2, 1), 4.5f, 35);
@@ -354,6 +358,7 @@ public class TrainSignalScenes {
         trainElement = scene.world().showIndependentSection(train1, Direction.DOWN);
         scene.world().moveSection(trainElement, util.vector().of(-10.5, 0, 0), 0);
         birb1 = scene.special().createBirb(util.vector().centerOf(3, 3, 7).add(0.5, 0, 0), ParrotPose.DancePose::new);
+        scene.special().conductorBirb(birb1, true);
         scene.idle(10);
         scene.world().changeSignalState(s2Pos, SignalState.RED);
         scene.effects().indicateRedstone(s2Pos.above());
@@ -370,6 +375,7 @@ public class TrainSignalScenes {
 
         trainElement2 = scene.world().showIndependentSection(train3, null);
         birb2 = scene.special().createBirb(util.vector().centerOf(18, 3, 7), ParrotPose.FacePointOfInterestPose::new);
+        scene.special().conductorBirb(birb2, true);
 
         scene.world().moveSection(trainElement2, util.vector().of(4, 0, 6), 0);
         scene.world().moveSection(trainElement2, util.vector().of(-4.5, 0, 0), 35);
@@ -415,6 +421,7 @@ public class TrainSignalScenes {
         scene.world().animateBogey(util.grid().at(13, 2, 4), -20.0f, 40);
         ElementLink<ParrotElement> birb3 = scene.special()
             .createBirb(util.vector().of(18, 3.5, -2), ParrotPose.FacePointOfInterestPose::new);
+        scene.special().conductorBirb(birb3, true);
         scene.special().moveParrot(birb3, util.vector().of(-20, 0, 20), 40);
         scene.idle(5);
 
@@ -502,7 +509,9 @@ public class TrainSignalScenes {
 
         scene.world().toggleControls(util.grid().at(6, 3, 5));
         scene.world().showSection(train, Direction.DOWN);
-        scene.special().createBirb(util.vector().centerOf(util.grid().at(6, 3, 4)), ParrotPose.DancePose::new);
+        ElementLink<ParrotElement> birb = scene.special()
+            .createBirb(util.vector().centerOf(util.grid().at(6, 3, 4)), ParrotPose.DancePose::new);
+        scene.special().conductorBirb(birb, true);
         scene.idle(10);
         scene.world().toggleRedstonePower(comparator);
         scene.effects().indicateRedstone(signalPos);

@@ -77,6 +77,7 @@ public class TrackObserverScenes {
         scene.world().animateBogey(util.grid().at(5, 2, 7), 16, 80);
         ElementLink<ParrotElement> birb = scene.special()
             .createBirb(util.vector().centerOf(12, 3, 7), ParrotPose.FacePointOfInterestPose::new);
+        scene.special().conductorBirb(birb, true);
         scene.special().moveParrot(birb, util.vector().of(-16, 0, 0), 80);
         scene.idle(10);
 
@@ -117,6 +118,7 @@ public class TrackObserverScenes {
         scene.world().moveSection(trainInstance1, util.vector().of(-16, 0, 0), 80);
         scene.world().animateBogey(util.grid().at(5, 2, 7), 16, 80);
         birb = scene.special().createBirb(util.vector().centerOf(12, 3, 7), ParrotPose.FacePointOfInterestPose::new);
+        scene.special().conductorBirb(birb, true);
         scene.special().moveParrot(birb, util.vector().of(-16, 0, 0), 80);
         scene.idle(10);
 
@@ -137,6 +139,7 @@ public class TrackObserverScenes {
         scene.world().moveSection(trainInstance1, util.vector().of(-16, 0, 0), 80);
         scene.world().animateBogey(util.grid().at(5, 2, 7), 16, 80);
         birb = scene.special().createBirb(util.vector().centerOf(12, 3, 7), ParrotPose.FacePointOfInterestPose::new);
+        scene.special().conductorBirb(birb, true);
         scene.special().moveParrot(birb, util.vector().of(-16, 0, 0), 80);
         scene.idle(10);
 

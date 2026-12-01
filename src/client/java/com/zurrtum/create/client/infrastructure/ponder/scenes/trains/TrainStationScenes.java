@@ -230,6 +230,7 @@ public class TrainStationScenes {
         ElementLink<ParrotElement> birb = scene.special()
             .createBirb(util.vector().centerOf(10, 3, 6), ParrotPose.FacePointOfInterestPose::new);
         scene.idle(15);
+        scene.special().conductorBirb(birb, true);
         scene.special().movePointOfInterest(util.grid().at(18, 3, 6));
         scene.idle(15);
         scene.world().animateTrainStation(stationPos, false);
@@ -325,6 +326,7 @@ public class TrainStationScenes {
         scene.idle(70);
         scene.overlay().showControls(target.add(0, 0.5, 0), Pointing.DOWN, 40)
             .withItem(AllItems.SCHEDULE.getDefaultInstance());
+        scene.special().conductorBirb(birb, true);
         scene.idle(6);
         scene.special().movePointOfInterest(util.grid().at(9, 4, 6));
 
@@ -377,6 +379,7 @@ public class TrainStationScenes {
         scene.idle(70);
         scene.overlay().showControls(target.add(0, 0.5, 0), Pointing.DOWN, 40)
             .withItem(AllItems.SCHEDULE.getDefaultInstance());
+        scene.special().conductorBirb(birb, false);
         scene.idle(6);
 
         scene.overlay().chaseBoundingBoxOutline(PonderPalette.OUTPUT, bb, bb, 1);
