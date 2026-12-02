@@ -19,6 +19,7 @@ public abstract class CapManipulationBehaviourBase<T, S extends CapManipulationB
 
     protected InterfaceProvider target;
     protected @Nullable T targetCapability;
+    protected @Nullable Direction targetSide;
     protected Predicate<BlockEntity> filter;
     protected boolean simulateNext;
     protected boolean bypassSided;
@@ -83,6 +84,11 @@ public abstract class CapManipulationBehaviourBase<T, S extends CapManipulationB
     @Nullable
     public T getInventory() {
         return targetCapability;
+    }
+
+    @Nullable
+    public Direction getTargetSide() {
+        return targetSide;
     }
 
     /**
@@ -152,7 +158,9 @@ public abstract class CapManipulationBehaviourBase<T, S extends CapManipulationB
         if (!filter.test(invBE)) {
             return;
         }
-        targetCapability = getCapability(world, pos, invBE, bypassSided ? null : targetBlockFace.getFace());
+        Direction side = bypassSided ? null : targetBlockFace.getFace();
+        targetCapability = getCapability(world, pos, invBE, side);
+        targetSide = side;
     }
 
     @FunctionalInterface
