@@ -93,9 +93,9 @@ public class InvManipulationBehaviour extends CapManipulationBehaviourBase<Conta
         Predicate<ItemStack> test = getFilterTest(filter);
         ItemStack extract;
         if (mode == ExtractionCountMode.UPTO) {
-            extract = inventory.count(test, amount);
+            extract = inventory.count(test, amount, targetSide);
         } else {
-            extract = inventory.preciseCount(test, amount);
+            extract = inventory.preciseCount(test, amount, targetSide);
         }
         int count = extract.getCount();
         if (count == 0) {
@@ -109,11 +109,11 @@ public class InvManipulationBehaviour extends CapManipulationBehaviourBase<Conta
             return extract;
         }
         if (mode == ExtractionCountMode.UPTO) {
-            count = inventory.extract(extract);
+            count = inventory.extract(extract, targetSide);
             extract.setCount(count);
             return extract;
         }
-        if (inventory.preciseExtract(extract)) {
+        if (inventory.preciseExtract(extract, targetSide)) {
             return extract;
         }
         return ItemStack.EMPTY;
@@ -128,9 +128,9 @@ public class InvManipulationBehaviour extends CapManipulationBehaviourBase<Conta
         }
         int insert;
         if (shouldSimulate) {
-            insert = inventory.countSpace(stack);
+            insert = inventory.countSpace(stack, targetSide);
         } else {
-            insert = inventory.insertExist(stack);
+            insert = inventory.insertExist(stack, targetSide);
         }
         int count = stack.getCount();
         if (insert == count) {
