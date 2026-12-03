@@ -91,7 +91,7 @@ public interface ContainerExtension extends Iterable<ItemStack> {
     }
 
     default ItemStack countAny(int maxAmount, @Nullable Direction side) {
-        return extractAny(maxAmount);
+        return countAny(maxAmount);
     }
 
     default ItemStack countAny(int maxAmount) {
@@ -418,6 +418,22 @@ public interface ContainerExtension extends Iterable<ItemStack> {
         throw new RuntimeException("Implemented via Mixin");
     }
 
+    default boolean anyMatch(Predicate<ItemStack> predicate, @Nullable Direction side) {
+        return anyMatch(predicate);
+    }
+
+    default boolean anyMatch(Predicate<ItemStack> predicate) {
+        throw new RuntimeException("Implemented via Mixin");
+    }
+
+    default ItemStack extract(CountFunc func, @Nullable Direction side) {
+        return extract(func);
+    }
+
+    default ItemStack extract(CountFunc func) {
+        throw new RuntimeException("Implemented via Mixin");
+    }
+
     @SuppressWarnings("OptionalUsedAsFieldOrParameterType")
     default ItemStack removeMaxSize(ItemStack stack, Optional<Integer> max) {
         PatchedDataComponentMap components = stack.components;
@@ -439,5 +455,9 @@ public interface ContainerExtension extends Iterable<ItemStack> {
 
     default Stream<ItemStack> stream() {
         return StreamSupport.stream(Spliterators.spliteratorUnknownSize(iterator(), Spliterator.ORDERED), false);
+    }
+
+    interface CountFunc {
+        int compute(ItemStack stack, int count);
     }
 }

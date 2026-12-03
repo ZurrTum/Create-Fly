@@ -26,6 +26,7 @@ import com.zurrtum.create.content.processing.basin.BasinBlock;
 import com.zurrtum.create.content.processing.burner.BlazeBurnerBlock;
 import com.zurrtum.create.foundation.blockEntity.behaviour.filtering.ServerFilteringBehaviour;
 import com.zurrtum.create.foundation.blockEntity.behaviour.inventory.InvManipulationBehaviour;
+import com.zurrtum.create.infrastructure.items.ContainerExtension.CountFunc;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Registry;
@@ -34,7 +35,6 @@ import net.minecraft.core.component.DataComponents;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.Container;
-import net.minecraft.world.Containers;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -49,6 +49,8 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.phys.Vec3;
 import org.apache.commons.lang3.mutable.MutableBoolean;
 import org.jspecify.annotations.Nullable;
+
+import java.util.function.Predicate;
 
 import static com.zurrtum.create.Create.MOD_ID;
 
@@ -293,13 +295,13 @@ public class AllArmInteractionPointTypes {
         }
 
         @Override
-        public ItemStack extract(ArmBlockEntity armBlockEntity, int slot, int amount, boolean simulate) {
-            return ItemStack.EMPTY;
+        public boolean anyMatch(ArmBlockEntity armBlockEntity, Predicate<ItemStack> predicate) {
+            return false;
         }
 
         @Override
-        public int getSlotCount(ArmBlockEntity armBlockEntity) {
-            return 0;
+        public ItemStack extract(ArmBlockEntity armBlockEntity, CountFunc func) {
+            return ItemStack.EMPTY;
         }
     }
 
@@ -348,23 +350,20 @@ public class AllArmInteractionPointTypes {
         }
 
         @Override
-        public ItemStack insert(ArmBlockEntity armBlockEntity, ItemStack stack, boolean simulate) {
-            ItemStack input = stack.copy();
-            InteractionResult res = BlazeBurnerBlock.tryInsert(cachedState, level, pos, input, false, false, simulate);
-            ItemStack remainder = ItemStack.EMPTY;
+        public int countSpace(ArmBlockEntity armBlockEntity, ItemStack stack, int count) {
+            ItemStack input = stack.copyWithCount(count);
+            BlazeBurnerBlock.tryInsert(cachedState, level, pos, input, false, false, true);
+            return count - input.getCount();
+        }
+
+        @Override
+        public int insert(ArmBlockEntity armBlockEntity, ItemStack stack, int count) {
+            ItemStack input = stack.copyWithCount(count);
+            InteractionResult res = BlazeBurnerBlock.tryInsert(cachedState, level, pos, input, false, false, false);
             if (res instanceof InteractionResult.Success success) {
-                ItemStack newHandStack = success.heldItemTransformedTo();
-                if (newHandStack != null && !newHandStack.isEmpty()) {
-                    remainder = newHandStack;
-                }
+                dropItem = success.heldItemTransformedTo();
             }
-            if (input.isEmpty()) {
-                return remainder;
-            }
-            if (!simulate) {
-                Containers.dropItemStack(level, pos.getX(), pos.getY(), pos.getZ(), remainder);
-            }
-            return input;
+            return count - input.getCount();
         }
     }
 
@@ -394,7 +393,21 @@ public class AllArmInteractionPointTypes {
         }
 
         @Override
-        public ItemStack extract(ArmBlockEntity armBlockEntity, int slot, int amount, boolean simulate) {
+        public boolean anyMatch(ArmBlockEntity armBlockEntity, Predicate<ItemStack> predicate) {
+            BlockEntity be = level.getBlockEntity(pos);
+            if (!(be instanceof MechanicalCrafterBlockEntity crafter)) {
+                return false;
+            }
+            CrafterItemHandler inventory = crafter.getInventory();
+            ItemStack stack = inventory.getStack();
+            if (stack.isEmpty()) {
+                return false;
+            }
+            return predicate.test(stack);
+        }
+
+        @Override
+        public ItemStack extract(ArmBlockEntity armBlockEntity, CountFunc func) {
             BlockEntity be = level.getBlockEntity(pos);
             if (!(be instanceof MechanicalCrafterBlockEntity crafter)) {
                 return ItemStack.EMPTY;
@@ -405,11 +418,15 @@ public class AllArmInteractionPointTypes {
             if (count == 0) {
                 return ItemStack.EMPTY;
             }
-            if (amount >= count) {
-                inventory.setStack(ItemStack.EMPTY);
+            int remaining = func.compute(stack, count);
+            if (remaining == count) {
+                return ItemStack.EMPTY;
+            }
+            if (remaining > 0) {
+                stack.setCount(remaining);
+                stack = stack.copyWithCount(count - remaining);
             } else {
-                stack.setCount(count - amount);
-                stack = stack.copyWithCount(amount);
+                inventory.setStack(ItemStack.EMPTY);
             }
             inventory.setChanged();
             return inventory.onExtract(stack);
@@ -481,23 +498,36 @@ public class AllArmInteractionPointTypes {
         }
 
         @Override
-        public ItemStack insert(ArmBlockEntity armBlockEntity, ItemStack stack, boolean simulate) {
-            ServerFilteringBehaviour filtering = BlockEntityBehaviour.get(level, pos, ServerFilteringBehaviour.TYPE);
-            InvManipulationBehaviour inserter = BlockEntityBehaviour.get(level, pos, InvManipulationBehaviour.TYPE);
+        public int countSpace(ArmBlockEntity armBlockEntity, ItemStack stack, int count) {
             if (cachedState.getValueOrElse(BlockStateProperties.POWERED, false)) {
-                return stack;
+                return 0;
             }
+            InvManipulationBehaviour inserter = BlockEntityBehaviour.get(level, pos, InvManipulationBehaviour.TYPE);
             if (inserter == null) {
-                return stack;
+                return 0;
             }
+            ServerFilteringBehaviour filtering = BlockEntityBehaviour.get(level, pos, ServerFilteringBehaviour.TYPE);
             if (filtering != null && !filtering.test(stack)) {
-                return stack;
+                return 0;
             }
-            if (simulate) {
-                inserter.simulate();
+            return inserter.countSpace(stack, count);
+        }
+
+        @Override
+        public int insert(ArmBlockEntity armBlockEntity, ItemStack stack, int count) {
+            if (cachedState.getValueOrElse(BlockStateProperties.POWERED, false)) {
+                return 0;
             }
-            ItemStack insert = inserter.insert(stack);
-            if (!simulate && insert.getCount() != stack.getCount()) {
+            InvManipulationBehaviour inserter = BlockEntityBehaviour.get(level, pos, InvManipulationBehaviour.TYPE);
+            if (inserter == null) {
+                return 0;
+            }
+            ServerFilteringBehaviour filtering = BlockEntityBehaviour.get(level, pos, ServerFilteringBehaviour.TYPE);
+            if (filtering != null && !filtering.test(stack)) {
+                return 0;
+            }
+            int insert = inserter.insert(stack, count);
+            if (insert > 0) {
                 BlockEntity blockEntity = level.getBlockEntity(pos);
                 if (blockEntity instanceof FunnelBlockEntity funnelBlockEntity) {
                     funnelBlockEntity.onTransfer(stack);
@@ -516,32 +546,33 @@ public class AllArmInteractionPointTypes {
         }
 
         @Override
-        public ItemStack insert(ArmBlockEntity armBlockEntity, ItemStack stack, boolean simulate) {
+        public int countSpace(ArmBlockEntity armBlockEntity, ItemStack stack, int limit) {
             BlockEntity blockEntity = level.getBlockEntity(pos);
             if (!(blockEntity instanceof CampfireBlockEntity campfireBE)) {
-                return stack;
+                return 0;
             }
             if (!level.recipeAccess().propertySet(RecipePropertySet.CAMPFIRE_INPUT).test(stack)) {
-                return stack;
+                return 0;
             }
-            if (simulate) {
-                boolean hasSpace = false;
-                for (ItemStack campfireStack : campfireBE.getItems()) {
-                    if (campfireStack.isEmpty()) {
-                        hasSpace = true;
-                        break;
-                    }
+            for (ItemStack campfireStack : campfireBE.getItems()) {
+                if (campfireStack.isEmpty()) {
+                    return 1;
                 }
-                if (!hasSpace) {
-                    return stack;
-                }
-                ItemStack remainder = stack.copy();
-                remainder.shrink(1);
-                return remainder;
             }
-            ItemStack remainder = stack.copy();
-            campfireBE.placeFood((ServerLevel) level, null, remainder);
-            return remainder;
+            return 0;
+        }
+
+        @Override
+        public int insert(ArmBlockEntity armBlockEntity, ItemStack stack, int count) {
+            BlockEntity blockEntity = level.getBlockEntity(pos);
+            if (!(blockEntity instanceof CampfireBlockEntity campfireBE)) {
+                return 0;
+            }
+            if (!level.recipeAccess().propertySet(RecipePropertySet.CAMPFIRE_INPUT).test(stack)) {
+                return 0;
+            }
+            campfireBE.placeFood((ServerLevel) level, null, stack.copyWithCount(count));
+            return 1;
         }
     }
 
@@ -563,20 +594,21 @@ public class AllArmInteractionPointTypes {
         }
 
         @Override
-        public ItemStack extract(ArmBlockEntity armBlockEntity, int slot, int amount, boolean simulate) {
+        public boolean anyMatch(ArmBlockEntity armBlockEntity, Predicate<ItemStack> predicate) {
+            Container handler = getHandler(armBlockEntity);
+            if (handler == null) {
+                return false;
+            }
+            return handler.anyMatch(predicate, Direction.DOWN);
+        }
+
+        @Override
+        public ItemStack extract(ArmBlockEntity armBlockEntity, CountFunc func) {
             Container handler = getHandler(armBlockEntity);
             if (handler == null) {
                 return ItemStack.EMPTY;
             }
-            if (simulate) {
-                return handler.count(stack -> true, amount, Direction.DOWN);
-            }
-            return handler.extract(stack -> true, amount, Direction.DOWN);
-        }
-
-        @Override
-        public int getSlotCount(ArmBlockEntity armBlockEntity) {
-            return 2;
+            return handler.extract(func, Direction.DOWN);
         }
     }
 
@@ -586,44 +618,63 @@ public class AllArmInteractionPointTypes {
         }
 
         @Override
-        public int getSlotCount(ArmBlockEntity armBlockEntity) {
-            return 1;
-        }
-
-        @Override
-        public ItemStack insert(ArmBlockEntity armBlockEntity, ItemStack stack, boolean simulate) {
+        public int countSpace(ArmBlockEntity armBlockEntity, ItemStack stack, int limit) {
             if (stack.get(DataComponents.JUKEBOX_PLAYABLE) == null) {
-                return stack;
+                return 0;
             }
             if (cachedState.getValueOrElse(JukeboxBlock.HAS_RECORD, true)) {
-                return stack;
+                return 0;
             }
             if (!(level.getBlockEntity(pos) instanceof JukeboxBlockEntity jukeboxBE)) {
-                return stack;
+                return 0;
             }
-            if (!jukeboxBE.getTheItem().isEmpty()) {
-                return stack;
-            }
-            ItemStack remainder = stack.copy();
-            ItemStack toInsert = remainder.split(1);
-            if (!simulate) {
-                jukeboxBE.setTheItem(toInsert);
-            }
-            return remainder;
+            return jukeboxBE.getTheItem().isEmpty() ? 1 : 0;
         }
 
         @Override
-        public ItemStack extract(ArmBlockEntity armBlockEntity, int slot, int amount, boolean simulate) {
+        public int insert(ArmBlockEntity armBlockEntity, ItemStack stack, int limit) {
+            if (stack.get(DataComponents.JUKEBOX_PLAYABLE) == null) {
+                return 0;
+            }
+            if (cachedState.getValueOrElse(JukeboxBlock.HAS_RECORD, true)) {
+                return 0;
+            }
+            if (!(level.getBlockEntity(pos) instanceof JukeboxBlockEntity jukeboxBE)) {
+                return 0;
+            }
+            if (jukeboxBE.getTheItem().isEmpty()) {
+                jukeboxBE.setTheItem(stack.copyWithCount(1));
+                return 1;
+            }
+            return 0;
+        }
+
+        @Override
+        public boolean anyMatch(ArmBlockEntity armBlockEntity, Predicate<ItemStack> predicate) {
+            if (!cachedState.getValueOrElse(JukeboxBlock.HAS_RECORD, false)) {
+                return false;
+            }
+            if (!(level.getBlockEntity(pos) instanceof JukeboxBlockEntity jukeboxBE)) {
+                return false;
+            }
+            return predicate.test(jukeboxBE.getTheItem());
+        }
+
+        @Override
+        public ItemStack extract(ArmBlockEntity armBlockEntity, CountFunc func) {
             if (!cachedState.getValueOrElse(JukeboxBlock.HAS_RECORD, false)) {
                 return ItemStack.EMPTY;
             }
             if (!(level.getBlockEntity(pos) instanceof JukeboxBlockEntity jukeboxBE)) {
                 return ItemStack.EMPTY;
             }
-            if (!simulate) {
-                return jukeboxBE.removeItem(slot, amount);
+            ItemStack stack = jukeboxBE.getTheItem();
+            int count = stack.getCount();
+            int remaining = func.compute(stack, count);
+            if (remaining == count) {
+                return ItemStack.EMPTY;
             }
-            return jukeboxBE.getTheItem();
+            return jukeboxBE.splitTheItem(count - remaining);
         }
     }
 
@@ -638,19 +689,26 @@ public class AllArmInteractionPointTypes {
         }
 
         @Override
-        public ItemStack insert(ArmBlockEntity armBlockEntity, ItemStack stack, boolean simulate) {
+        public int countSpace(ArmBlockEntity armBlockEntity, ItemStack stack, int limit) {
             if (!stack.is(Items.GLOWSTONE)) {
-                return stack;
+                return 0;
             }
             if (cachedState.getValueOrElse(RespawnAnchorBlock.CHARGE, 4) == 4) {
-                return stack;
+                return 0;
             }
-            if (!simulate) {
-                RespawnAnchorBlock.charge(null, level, pos, cachedState);
+            return 1;
+        }
+
+        @Override
+        public int insert(ArmBlockEntity armBlockEntity, ItemStack stack, int limit) {
+            if (!stack.is(Items.GLOWSTONE)) {
+                return 0;
             }
-            ItemStack remainder = stack.copy();
-            remainder.shrink(1);
-            return remainder;
+            if (cachedState.getValueOrElse(RespawnAnchorBlock.CHARGE, 4) == 4) {
+                return 0;
+            }
+            RespawnAnchorBlock.charge(null, level, pos, cachedState);
+            return 1;
         }
     }
 

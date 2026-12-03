@@ -428,6 +428,26 @@ public interface WorldlyContainerExtension extends Container {
         throw new RuntimeException("Implemented via Mixin");
     }
 
+    @Override
+    default boolean anyMatch(Predicate<ItemStack> predicate) {
+        return anyMatch(predicate, null);
+    }
+
+    @Override
+    default boolean anyMatch(Predicate<ItemStack> predicate, @Nullable Direction side) {
+        throw new RuntimeException("Implemented via Mixin");
+    }
+
+    @Override
+    default ItemStack extract(CountFunc func) {
+        return extract(func, null);
+    }
+
+    @Override
+    default ItemStack extract(CountFunc func, @Nullable Direction side) {
+        throw new RuntimeException("Implemented via Mixin");
+    }
+
     class Iterator implements java.util.Iterator<ItemStack> {
         private final WorldlyContainer inventory;
         private final @Nullable Direction side;

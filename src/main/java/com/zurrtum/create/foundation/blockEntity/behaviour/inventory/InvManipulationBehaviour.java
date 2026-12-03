@@ -142,6 +142,22 @@ public class InvManipulationBehaviour extends CapManipulationBehaviourBase<Conta
         return stack.copyWithCount(count - insert);
     }
 
+    public int insert(ItemStack stack, int limit) {
+        Container inventory = targetCapability;
+        if (inventory == null) {
+            return 0;
+        }
+        return inventory.insertExist(stack, limit, targetSide);
+    }
+
+    public int countSpace(ItemStack stack, int limit) {
+        Container inventory = targetCapability;
+        if (inventory == null) {
+            return 0;
+        }
+        return inventory.countSpace(stack, limit, targetSide);
+    }
+
     protected Predicate<ItemStack> getFilterTest(Predicate<ItemStack> customFilter) {
         Predicate<ItemStack> test = customFilter;
         ServerFilteringBehaviour filter = blockEntity.getBehaviour(ServerFilteringBehaviour.TYPE);

@@ -1543,6 +1543,32 @@ public abstract class InventoryWrapper<T extends Storage<ItemVariant>, S extends
         public Stream<ItemStack> stream(@Nullable Direction side) {
             return inventory.stream();
         }
+
+        @Override
+        public boolean anyMatch(Predicate<ItemStack> predicate, @Nullable Direction side) {
+            return anyMatch(predicate);
+        }
+
+        @Override
+        public boolean anyMatch(Predicate<ItemStack> predicate) {
+            if (!canExtract) {
+                return false;
+            }
+            return inventory.anyMatch(predicate);
+        }
+
+        @Override
+        public ItemStack extract(CountFunc func, @Nullable Direction side) {
+            return extract(func);
+        }
+
+        @Override
+        public ItemStack extract(CountFunc func) {
+            if (!canExtract) {
+                return ItemStack.EMPTY;
+            }
+            return inventory.extract(func);
+        }
     }
 
     protected static class Direct extends InventoryWrapper<Storage<ItemVariant>, StorageView<ItemVariant>> {
@@ -1588,6 +1614,41 @@ public abstract class InventoryWrapper<T extends Storage<ItemVariant>, S extends
         @Override
         public int getContainerSize() {
             return size;
+        }
+
+        @SuppressWarnings("UnstableApiUsage")
+        @Override
+        public boolean anyMatch(Predicate<ItemStack> predicate) {
+            for (StorageView<ItemVariant> view : storage.nonEmptyViews()) {
+                if (predicate.test(((ItemVariantImpl) view.getResource()).getCachedStack())) {
+                    return true;
+                }
+            }
+            return false;
+        }
+
+        @SuppressWarnings("UnstableApiUsage")
+        @Override
+        public ItemStack extract(CountFunc func) {
+            for (StorageView<ItemVariant> view : storage.nonEmptyViews()) {
+                long amount = view.getAmount();
+                int count = (int) amount;
+                ItemVariant variant = view.getResource();
+                ItemStack stack = ((ItemVariantImpl) variant).getCachedStack();
+                int remaining = func.compute(stack, count);
+                if (remaining == count) {
+                    continue;
+                }
+                if (remaining > 0) {
+                    amount = count - remaining;
+                }
+                try (Transaction transaction = Transaction.openOuter()) {
+                    amount = view.extract(variant, amount, transaction);
+                    transaction.commit();
+                }
+                return directCopy(stack, (int) amount);
+            }
+            return ItemStack.EMPTY;
         }
     }
 
@@ -1905,20 +1966,15 @@ public abstract class InventoryWrapper<T extends Storage<ItemVariant>, S extends
         }
 
         @Override
-        @SuppressWarnings("UnstableApiUsage")
         public boolean update(Predicate<ItemStack> predicate, Function<ItemStack, ItemStack> update) {
             for (int i = 0, size = storage.getSlotCount(); i < size; i++) {
                 SingleSlotStorage<ItemVariant> slot = storage.getSlot(i);
                 ItemVariant variant = slot.getResource();
-                ItemStack stack = ((ItemVariantImpl) variant).getCachedStack();
+                long amount = slot.getAmount();
+                ItemStack stack = new ItemStack(variant.typeHolder(), (int) amount, variant.getComponentsPatch());
                 if (predicate.test(stack)) {
                     try (Transaction transaction = Transaction.openOuter()) {
-                        long amount = slot.getAmount();
-                        ItemStack replace = update.apply(new ItemStack(
-                            variant.typeHolder(),
-                            (int) amount,
-                            variant.getComponentsPatch()
-                        ));
+                        ItemStack replace = update.apply(stack);
                         if (ItemStack.isSameItemSameComponents(stack, replace)) {
                             int count = replace.getCount();
                             if (count == amount) {
@@ -1958,6 +2014,51 @@ public abstract class InventoryWrapper<T extends Storage<ItemVariant>, S extends
                 }
             }
             return false;
+        }
+
+        @SuppressWarnings("UnstableApiUsage")
+        @Override
+        public boolean anyMatch(Predicate<ItemStack> predicate) {
+            List<SingleSlotStorage<ItemVariant>> slots = storage.getSlots();
+            for (int i = 0, size = slots.size(); i < size; i++) {
+                SingleSlotStorage<ItemVariant> slot = slots.get(i);
+                if (slot.getAmount() <= 0 || slot.isResourceBlank()) {
+                    continue;
+                }
+                if (predicate.test(((ItemVariantImpl) slot.getResource()).getCachedStack())) {
+                    return true;
+                }
+            }
+            return false;
+        }
+
+        @SuppressWarnings("UnstableApiUsage")
+        @Override
+        public ItemStack extract(CountFunc func) {
+            List<SingleSlotStorage<ItemVariant>> slots = storage.getSlots();
+            for (int i = 0, size = slots.size(); i < size; i++) {
+                SingleSlotStorage<ItemVariant> slot = slots.get(i);
+                long amount = slot.getAmount();
+                if (amount <= 0 || slot.isResourceBlank()) {
+                    continue;
+                }
+                int count = (int) amount;
+                ItemVariant variant = slot.getResource();
+                ItemStack stack = ((ItemVariantImpl) variant).getCachedStack();
+                int remaining = func.compute(stack, count);
+                if (remaining == count) {
+                    continue;
+                }
+                if (remaining > 0) {
+                    amount = count - remaining;
+                }
+                try (Transaction transaction = Transaction.openOuter()) {
+                    amount = slot.extract(variant, amount, transaction);
+                    transaction.commit();
+                }
+                return directCopy(stack, (int) amount);
+            }
+            return ItemStack.EMPTY;
         }
 
         @Override
