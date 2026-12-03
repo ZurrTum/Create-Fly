@@ -8,6 +8,7 @@ import com.zurrtum.create.catnip.math.VecHelper;
 import com.zurrtum.create.catnip.nbt.NBTHelper;
 import com.zurrtum.create.content.contraptions.StructureTransform;
 import com.zurrtum.create.foundation.item.ItemHelper;
+import com.zurrtum.create.infrastructure.items.ContainerExtension.CountFunc;
 import io.netty.buffer.ByteBuf;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -17,6 +18,7 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.Container;
+import net.minecraft.world.Containers;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -25,6 +27,7 @@ import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
 
 import java.util.Locale;
+import java.util.function.Predicate;
 import java.util.function.Supplier;
 
 public class ArmInteractionPoint {
@@ -55,6 +58,7 @@ public class ArmInteractionPoint {
     protected Level level;
     protected BlockPos pos;
     protected Mode mode = Mode.DEPOSIT;
+    protected @Nullable ItemStack dropItem;
 
     protected BlockState cachedState;
     protected @Nullable Supplier<Container> cachedHandler;
@@ -149,48 +153,52 @@ public class ArmInteractionPoint {
         return cachedHandler.get();
     }
 
-    public ItemStack insert(ArmBlockEntity armBlockEntity, ItemStack stack, boolean simulate) {
-        Container handler = getHandler(armBlockEntity);
-        if (handler == null) {
-            return stack;
-        }
-        int insert;
-        if (simulate) {
-            insert = handler.countSpace(stack, Direction.UP);
-        } else {
-            insert = handler.insert(stack, Direction.UP);
-        }
-        if (insert == 0) {
-            return stack;
-        }
-        int count = stack.getCount();
-        if (insert == count) {
-            return ItemStack.EMPTY;
-        }
-        return stack.copyWithCount(count - insert);
-    }
-
-    public ItemStack extract(ArmBlockEntity armBlockEntity, int slot, int amount, boolean simulate) {
-        Container handler = getHandler(armBlockEntity);
-        if (handler == null) {
-            return ItemStack.EMPTY;
-        }
-        if (simulate) {
-            return handler.count(stack -> true, amount, Direction.UP);
-        }
-        return handler.extract(stack -> true, amount, Direction.UP);
-    }
-
-    public ItemStack extract(ArmBlockEntity armBlockEntity, int slot, boolean simulate) {
-        return extract(armBlockEntity, slot, 64, simulate);
-    }
-
-    public int getSlotCount(ArmBlockEntity armBlockEntity) {
+    public int countSpace(ArmBlockEntity armBlockEntity, ItemStack stack, int limit) {
         Container handler = getHandler(armBlockEntity);
         if (handler == null) {
             return 0;
         }
-        return handler.getContainerSize();
+        return handler.countSpace(stack, limit, Direction.UP);
+    }
+
+    public int insert(ArmBlockEntity armBlockEntity, ItemStack stack, int limit) {
+        Container handler = getHandler(armBlockEntity);
+        if (handler == null) {
+            return 0;
+        }
+        return handler.insert(stack, limit, Direction.UP);
+    }
+
+    public ItemStack takeDropItem() {
+        if (dropItem == null) {
+            return ItemStack.EMPTY;
+        }
+        ItemStack result = dropItem;
+        dropItem = null;
+        return result;
+    }
+
+    public void dropItemIfNeeded() {
+        if (dropItem == null) {
+            return;
+        }
+        Containers.dropItemStack(level, pos.getX(), pos.getY(), pos.getZ(), dropItem);
+    }
+
+    public boolean anyMatch(ArmBlockEntity armBlockEntity, Predicate<ItemStack> predicate) {
+        Container handler = getHandler(armBlockEntity);
+        if (handler == null) {
+            return false;
+        }
+        return handler.anyMatch(predicate, Direction.UP);
+    }
+
+    public ItemStack extract(ArmBlockEntity armBlockEntity, CountFunc func) {
+        Container handler = getHandler(armBlockEntity);
+        if (handler == null) {
+            return ItemStack.EMPTY;
+        }
+        return handler.extract(func, Direction.UP);
     }
 
     protected void serialize(CompoundTag nbt, BlockPos anchor) {

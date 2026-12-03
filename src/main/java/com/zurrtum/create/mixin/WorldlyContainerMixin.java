@@ -1408,4 +1408,41 @@ public interface WorldlyContainerMixin extends WorldlyContainerExtension {
         }
         return false;
     }
+
+    @Override
+    default boolean anyMatch(@NonNull Predicate<ItemStack> predicate, @Nullable Direction side) {
+        for (int slot : getSlotsForFace(side)) {
+            ItemStack stack = getItem(slot);
+            if (stack.isEmpty()) {
+                continue;
+            }
+            if (canTakeItemThroughFace(slot, stack, side) && predicate.test(stack)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    @Override
+    default ItemStack extract(@NonNull CountFunc func, @Nullable Direction side) {
+        for (int slot : getSlotsForFace(side)) {
+            ItemStack stack = getItem(slot);
+            int count = stack.getCount();
+            if (count != 0 && canTakeItemThroughFace(slot, stack, side)) {
+                int remaining = func.compute(stack, count);
+                if (remaining == count) {
+                    continue;
+                }
+                if (remaining > 0) {
+                    stack.setCount(remaining);
+                    stack = directCopy(stack, count - remaining);
+                } else {
+                    setItem(slot, ItemStack.EMPTY);
+                }
+                setChanged();
+                return onExtract(stack);
+            }
+        }
+        return ItemStack.EMPTY;
+    }
 }

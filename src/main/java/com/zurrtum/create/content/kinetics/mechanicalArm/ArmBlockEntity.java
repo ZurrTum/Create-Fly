@@ -275,7 +275,6 @@ public class ArmBlockEntity extends KineticBlockEntity implements TransformableB
             return;
         }
 
-        boolean foundInput = false;
         // for round robin, we start looking after the last used index, for default we
         // start at 0;
         int startIndex = selectionMode.get() == SelectionMode.PREFER_FIRST ? 0 : lastInputIndex + 1;
@@ -287,23 +286,33 @@ public class ArmBlockEntity extends KineticBlockEntity implements TransformableB
             scanRange = inputs.size();
         }
 
-        InteractionPoints:
         for (int i = startIndex; i < scanRange; i++) {
             ArmInteractionPoint armInteractionPoint = inputs.get(i);
             if (!armInteractionPoint.isValid()) {
                 continue;
             }
-            for (int j = 0; j < armInteractionPoint.getSlotCount(this); j++) {
-                if (getDistributableAmount(armInteractionPoint, j) == 0) {
-                    continue;
+            if (armInteractionPoint.anyMatch(
+                this, stack -> {
+                    for (ArmInteractionPoint output : outputs) {
+                        if (output.isValid()) {
+                            int insert = output.countSpace(this, stack, 1);
+                            if (insert == 1) {
+                                return true;
+                            }
+                        }
+                    }
+                    return false;
                 }
-
+            )) {
                 selectIndex(true, i);
-                foundInput = true;
-                break InteractionPoints;
+                if (lastInputIndex == inputs.size() - 1) {
+                    // if we reached the last input in the list, reset the last index
+                    lastInputIndex = -1;
+                }
+                return;
             }
         }
-        if (!foundInput && selectionMode.get() == SelectionMode.ROUND_ROBIN) {
+        if (selectionMode.get() == SelectionMode.ROUND_ROBIN) {
             // if we didn't find an input, but don't want to enforce round robin, reset the
             // last index
             lastInputIndex = -1;
@@ -315,8 +324,6 @@ public class ArmBlockEntity extends KineticBlockEntity implements TransformableB
     }
 
     protected void searchForDestination() {
-        ItemStack held = heldItem.copy();
-
         boolean foundOutput = false;
         // for round robin, we start looking after the last used index, for default we
         // start at 0;
@@ -335,8 +342,8 @@ public class ArmBlockEntity extends KineticBlockEntity implements TransformableB
                 continue;
             }
 
-            ItemStack remainder = armInteractionPoint.insert(this, held, true);
-            if (ItemStack.matches(remainder, heldItem)) {
+            int insert = armInteractionPoint.countSpace(this, heldItem, 1);
+            if (insert != 1) {
                 continue;
             }
 
@@ -370,35 +377,19 @@ public class ArmBlockEntity extends KineticBlockEntity implements TransformableB
         setChanged();
     }
 
-    protected int getDistributableAmount(ArmInteractionPoint armInteractionPoint, int i) {
-        ItemStack stack = armInteractionPoint.extract(this, i, true);
-        ItemStack remainder = simulateInsertion(stack);
-        if (ItemStack.isSameItem(stack, remainder)) {
-            return stack.getCount() - remainder.getCount();
-        }
-        return stack.getCount();
-    }
-
-    private ItemStack simulateInsertion(ItemStack stack) {
-        for (ArmInteractionPoint armInteractionPoint : outputs) {
-            if (armInteractionPoint.isValid()) {
-                stack = armInteractionPoint.insert(this, stack, true);
-            }
-            if (stack.isEmpty()) {
-                break;
-            }
-        }
-        return stack;
-    }
-
     protected void depositItem() {
         ArmInteractionPoint armInteractionPoint = getTargetedInteractionPoint();
         if (armInteractionPoint != null && armInteractionPoint.isValid()) {
-            ItemStack toInsert = heldItem.copy();
-            ItemStack remainder = armInteractionPoint.insert(this, toInsert, false);
-            heldItem = remainder;
+            int count = heldItem.getCount();
+            int insert = armInteractionPoint.insert(this, heldItem, count);
+            if (count == insert) {
+                heldItem = armInteractionPoint.takeDropItem();
+            } else {
+                heldItem.setCount(count - insert);
+                armInteractionPoint.dropItemIfNeeded();
+            }
 
-            if (armInteractionPoint instanceof JukeboxPoint && remainder.isEmpty()) {
+            if (armInteractionPoint instanceof JukeboxPoint && count == insert) {
                 award(AllAdvancements.MUSICAL_ARM);
             }
         }
@@ -417,14 +408,15 @@ public class ArmBlockEntity extends KineticBlockEntity implements TransformableB
     protected void collectItem() {
         ArmInteractionPoint armInteractionPoint = getTargetedInteractionPoint();
         if (armInteractionPoint != null && armInteractionPoint.isValid()) {
-            for (int i = 0; i < armInteractionPoint.getSlotCount(this); i++) {
-                int amountExtracted = getDistributableAmount(armInteractionPoint, i);
-                if (amountExtracted == 0) {
-                    continue;
+            ItemStack extract = armInteractionPoint.extract(this, (stack, count) -> {
+                for (ArmInteractionPoint output : outputs) {
+                    count -= output.countSpace(this, stack, count);
                 }
-
+                return count;
+            });
+            if (!extract.isEmpty()) {
                 ItemStack prevHeld = heldItem;
-                heldItem = armInteractionPoint.extract(this, i, amountExtracted, false);
+                heldItem = extract;
                 phase = Phase.SEARCH_OUTPUTS;
                 chasedPointProgress = 0;
                 chasedPointIndex = -1;

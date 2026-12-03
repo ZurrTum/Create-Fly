@@ -1300,4 +1300,42 @@ public interface ContainerMixin extends ContainerExtension {
         }
         return false;
     }
+
+    @Override
+    default boolean anyMatch(@NonNull Predicate<ItemStack> predicate) {
+        for (int i = 0, size = getContainerSize(); i < size; i++) {
+            ItemStack stack = getItem(i);
+            if (stack.isEmpty()) {
+                continue;
+            }
+            if (predicate.test(stack)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    @Override
+    default ItemStack extract(@NonNull CountFunc func) {
+        for (int i = 0, size = getContainerSize(); i < size; i++) {
+            ItemStack stack = getItem(i);
+            int count = stack.getCount();
+            if (count == 0) {
+                continue;
+            }
+            int remaining = func.compute(stack, count);
+            if (remaining == count) {
+                continue;
+            }
+            if (remaining > 0) {
+                stack.setCount(remaining);
+                stack = directCopy(stack, count - remaining);
+            } else {
+                setItem(i, ItemStack.EMPTY);
+            }
+            setChanged();
+            return onExtract(stack);
+        }
+        return ItemStack.EMPTY;
+    }
 }
