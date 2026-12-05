@@ -1,31 +1,32 @@
 {
   "sources": [
     {
-      "type": "paletted_permutations",
-      "textures": [
-        "create:trims/items/card_leggings_trim",
-        "create:trims/items/card_chestplate_trim",
-        "create:trims/items/card_helmet_trim",
-        "create:trims/items/card_boots_trim"
-      ],
+      "type": "minecraft:paletted_permutations",
       "palette_key": "minecraft:trims/color_palettes/trim_palette",
       "permutations": {
-        "quartz": "minecraft:trims/color_palettes/quartz",
-        "iron": "minecraft:trims/color_palettes/iron",
-        "gold": "minecraft:trims/color_palettes/gold",
-        "diamond": "minecraft:trims/color_palettes/diamond",
-        "netherite": "minecraft:trims/color_palettes/netherite",
-        "redstone": "minecraft:trims/color_palettes/redstone",
-        "copper": "minecraft:trims/color_palettes/copper",
-        "emerald": "minecraft:trims/color_palettes/emerald",
-        "lapis": "minecraft:trims/color_palettes/lapis",
         "amethyst": "minecraft:trims/color_palettes/amethyst",
-        "iron_darker": "minecraft:trims/color_palettes/iron_darker",
-        "gold_darker": "minecraft:trims/color_palettes/gold_darker",
+        "copper": "minecraft:trims/color_palettes/copper",
+        "copper_darker": "minecraft:trims/color_palettes/copper_darker",
+        "diamond": "minecraft:trims/color_palettes/diamond",
         "diamond_darker": "minecraft:trims/color_palettes/diamond_darker",
+        "emerald": "minecraft:trims/color_palettes/emerald",
+        "gold": "minecraft:trims/color_palettes/gold",
+        "gold_darker": "minecraft:trims/color_palettes/gold_darker",
+        "iron": "minecraft:trims/color_palettes/iron",
+        "iron_darker": "minecraft:trims/color_palettes/iron_darker",
+        "lapis": "minecraft:trims/color_palettes/lapis",
+        "netherite": "minecraft:trims/color_palettes/netherite",
         "netherite_darker": "minecraft:trims/color_palettes/netherite_darker",
+        "quartz": "minecraft:trims/color_palettes/quartz",
+        "redstone": "minecraft:trims/color_palettes/redstone",
         "resin": "minecraft:trims/color_palettes/resin"
-      }
+      },
+      "textures": [
+        "create:trims/items/card_helmet_trim",
+        "create:trims/items/card_chestplate_trim",
+        "create:trims/items/card_leggings_trim",
+        "create:trims/items/card_boots_trim"
+      ]
     }
   ]
 }
