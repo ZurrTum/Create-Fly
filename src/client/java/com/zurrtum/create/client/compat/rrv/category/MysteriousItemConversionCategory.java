@@ -37,11 +37,6 @@ public class MysteriousItemConversionCategory extends CreateCategory {
     }
 
     @Override
-    public int getSlotCount() {
-        return 2;
-    }
-
-    @Override
     public ItemStack getIcon() {
         return AllItems.PECULIAR_BELL.getDefaultInstance();
     }

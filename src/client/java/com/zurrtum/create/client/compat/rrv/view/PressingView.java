@@ -1,9 +1,8 @@
 package com.zurrtum.create.client.compat.rrv.view;
 
+import cc.cassian.rrv.api.client.RecipeScreenContext;
 import cc.cassian.rrv.api.recipe.ReliableClientRecipeType;
-import cc.cassian.rrv.common.recipe.inventory.RecipeViewMenu.SlotDefinition;
-import cc.cassian.rrv.common.recipe.inventory.RecipeViewMenu.SlotFillContext;
-import cc.cassian.rrv.common.recipe.inventory.RecipeViewScreen;
+import cc.cassian.rrv.api.recipe.SlotPlacementDefinition;
 import cc.cassian.rrv.common.recipe.inventory.SlotContent;
 import com.zurrtum.create.client.compat.rrv.CreateView;
 import com.zurrtum.create.client.compat.rrv.category.PressingCategory;
@@ -13,13 +12,11 @@ import com.zurrtum.create.content.kinetics.press.PressingRecipe;
 import com.zurrtum.create.content.processing.recipe.ProcessingOutput;
 import it.unimi.dsi.fastutil.floats.FloatArrayList;
 import it.unimi.dsi.fastutil.floats.FloatList;
-import it.unimi.dsi.fastutil.floats.FloatListIterator;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.resources.Identifier;
 import org.joml.Matrix3x2f;
 
 import java.util.ArrayList;
-import java.util.Iterator;
 import java.util.List;
 
 public class PressingView extends CreateView {
@@ -63,43 +60,22 @@ public class PressingView extends CreateView {
     }
 
     @Override
-    public int placeViewSlots(SlotDefinition slotDefinition) {
-        int i = 0;
-        slotDefinition.addItemSlot(i++, 27, 55);
-        for (int j = 0, size = results.size(); j < size; j++) {
-            slotDefinition.addItemSlot(i++, 131 + 19 * j, 55);
+    public void addSlots(SlotPlacementDefinition builder) {
+        builder.addItemSlot(27, 55).bindSlot(ingredient).addSlotBackground(SLOT);
+        for (int i = 0, size = results.size(); i < size; i++) {
+            bindChanceSlot(builder.addItemSlot(131 + 19 * i, 55).bindSlot(results.get(i)), chances.getFloat(i));
         }
-        return i;
     }
 
     @Override
-    public int bindViewSlots(SlotFillContext slotFillContext) {
-        int i = 0;
-        slotFillContext.bindOptionalSlot(i++, ingredient, SLOT);
-        Iterator<SlotContent> resultIterator = results.iterator();
-        FloatListIterator chanceIterator = chances.iterator();
-        while (resultIterator.hasNext()) {
-            float chance = chanceIterator.nextFloat();
-            if (chance == 1) {
-                slotFillContext.bindOptionalSlot(i++, resultIterator.next(), SLOT);
-            } else {
-                bindChanceSlot(slotFillContext, i++, resultIterator.next(), chance);
-            }
-        }
-        return i;
-    }
-
-    @Override
-    public void renderRecipe(
-        RecipeViewScreen screen,
-        RecipePosition position,
-        GuiGraphicsExtractor context,
-        int mouseX,
-        int mouseY,
-        float partialTicks
-    ) {
-        AllGuiTextures.JEI_SHADOW.render(context, 61, 45);
-        AllGuiTextures.JEI_LONG_ARROW.render(context, 52, 58);
-        context.guiRenderState.addPicturesInPictureState(new PressRenderState(new Matrix3x2f(context.pose()), 73, -12));
+    public void renderRecipe(RecipeScreenContext context) {
+        GuiGraphicsExtractor graphics = context.guiGraphics();
+        AllGuiTextures.JEI_SHADOW.render(graphics, 61, 45);
+        AllGuiTextures.JEI_LONG_ARROW.render(graphics, 52, 58);
+        graphics.guiRenderState.addPicturesInPictureState(new PressRenderState(
+            new Matrix3x2f(graphics.pose()),
+            73,
+            -12
+        ));
     }
 }

@@ -60,11 +60,6 @@ public class CrushingCategory extends CreateCategory {
     }
 
     @Override
-    public int getSlotCount() {
-        return 8;
-    }
-
-    @Override
     public ItemStack getIcon() {
         return AllItems.CRUSHING_WHEEL.getDefaultInstance();
     }

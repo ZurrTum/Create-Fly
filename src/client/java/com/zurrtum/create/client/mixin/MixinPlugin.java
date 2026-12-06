@@ -32,7 +32,6 @@ public class MixinPlugin implements IMixinConfigPlugin {
         //            mixins.add("CraftingViewRecipeAccessor");
         //        }
         if (loader.isModLoaded("rrv")) {
-            mixins.add("RrvRecipeViewMenuMixin");
             mixins.add("RrvRecipeViewScreenMixin");
         }
         if (!loader.isModLoaded("fabric-creative-tab-api-v1")) {

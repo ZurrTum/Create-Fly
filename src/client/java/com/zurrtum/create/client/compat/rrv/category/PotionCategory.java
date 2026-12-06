@@ -32,11 +32,6 @@ public class PotionCategory extends CreateCategory {
     }
 
     @Override
-    public int getSlotCount() {
-        return 4;
-    }
-
-    @Override
     public ItemStack getIcon() {
         return AllItems.MECHANICAL_MIXER.getDefaultInstance();
     }

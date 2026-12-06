@@ -2,7 +2,7 @@ package com.zurrtum.create.client.compat.rrv;
 
 import cc.cassian.rrv.api.recipe.ReliableClientRecipe;
 import cc.cassian.rrv.api.recipe.ReliableClientRecipeType;
-import cc.cassian.rrv.common.recipe.inventory.RecipeViewMenu.SlotFillContext;
+import cc.cassian.rrv.api.recipe.SlotPlacementDefinition;
 import cc.cassian.rrv.common.recipe.inventory.SlotContent;
 import com.zurrtum.create.AllDataComponents;
 import com.zurrtum.create.AllItems;
@@ -16,10 +16,10 @@ import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.component.ItemContainerContents;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 
 public class BlueprintTransferHandler implements RecipeTransferHandler {
@@ -31,11 +31,16 @@ public class BlueprintTransferHandler implements RecipeTransferHandler {
     @Override
     public boolean handle(Screen screen, ReliableClientRecipe current, RecipeButton button, boolean craft) {
         if (craft) {
-            SlotFillContext context = new SlotFillContext();
-            current.bindSlots(context);
+            SlotPlacementDefinition context = new SlotPlacementDefinition(null);
+            current.addSlots(context);
+            Map<Integer, SlotContent> contents = context.getContents();
             List<ItemStack> input = new ArrayList<>();
             for (int i = 0; i < 9; i++) {
-                SlotContent ingredient = context.contentBySlot(i);
+                SlotContent ingredient = contents.get(i);
+                if (ingredient == null) {
+                    input.add(ItemStack.EMPTY);
+                    continue;
+                }
                 List<ItemStack> items = ingredient.getValidContents();
                 int size = items.size();
                 if (size == 0) {
@@ -43,7 +48,7 @@ public class BlueprintTransferHandler implements RecipeTransferHandler {
                     continue;
                 }
                 if (size == 1) {
-                    input.add(items.getFirst());
+                    input.add(RecipeTransferHandler.getRawStack(items.getFirst()));
                     continue;
                 }
                 Optional<TagKey<Item>> tag = ingredient.itemTag();
@@ -61,16 +66,20 @@ public class BlueprintTransferHandler implements RecipeTransferHandler {
                     continue;
                 }
                 ItemStack filterItem = AllItems.FILTER.getDefaultInstance();
-                filterItem.set(AllDataComponents.FILTER_ITEMS, ItemContainerContents.fromItems(items));
+                filterItem.set(AllDataComponents.FILTER_ITEMS, RecipeTransferHandler.createContents(items));
                 input.add(filterItem);
             }
-            List<ItemStack> items = context.contentBySlot(9).getValidContents();
+            SlotContent result = contents.get(9);
+            if (result == null) {
+                return false;
+            }
+            List<ItemStack> items = result.getValidContents();
             if (items.isEmpty()) {
                 return false;
             }
             Minecraft.getInstance().player.connection.send(new BlueprintAssignCompleteRecipePacket(
                 input,
-                items.getFirst()
+                RecipeTransferHandler.getRawStack(items.getFirst())
             ));
         }
         return true;

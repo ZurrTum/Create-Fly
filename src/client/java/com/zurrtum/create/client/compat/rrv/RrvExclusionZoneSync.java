@@ -13,7 +13,7 @@ import static com.zurrtum.create.Create.MOD_ID;
 public record RrvExclusionZoneSync(OverlayManager manager) implements ExclusionZoneSync {
     @Override
     public void set(List<Rect2i> extraAreas) {
-        List<BlockingGuiComponent> list = manager.allGuiBlockings();
+        List<BlockingGuiComponent> list = manager.exclusionAreas();
         list.removeIf(comp -> comp.id().getNamespace().equals(MOD_ID));
         for (int i = 0, size = extraAreas.size(); i < size; i++) {
             Rect2i rect = extraAreas.get(i);
@@ -30,6 +30,6 @@ public record RrvExclusionZoneSync(OverlayManager manager) implements ExclusionZ
 
     @Override
     public void clear() {
-        manager.allGuiBlockings().removeIf(comp -> comp.id().getNamespace().equals(MOD_ID));
+        manager.exclusionAreas().removeIf(comp -> comp.id().getNamespace().equals(MOD_ID));
     }
 }

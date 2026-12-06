@@ -1,9 +1,8 @@
 package com.zurrtum.create.client.compat.rrv.view;
 
+import cc.cassian.rrv.api.client.RecipeScreenContext;
 import cc.cassian.rrv.api.recipe.ReliableClientRecipeType;
-import cc.cassian.rrv.common.recipe.inventory.RecipeViewMenu.SlotDefinition;
-import cc.cassian.rrv.common.recipe.inventory.RecipeViewMenu.SlotFillContext;
-import cc.cassian.rrv.common.recipe.inventory.RecipeViewScreen;
+import cc.cassian.rrv.api.recipe.SlotPlacementDefinition;
 import cc.cassian.rrv.common.recipe.inventory.SlotContent;
 import com.zurrtum.create.AllItems;
 import com.zurrtum.create.client.compat.rrv.CreateView;
@@ -91,87 +90,55 @@ public class MixingView extends CreateView {
     }
 
     @Override
-    protected int placeViewSlots(SlotDefinition slotDefinition) {
-        int i = 0;
-        for (int size = ingredients.size(), xOffset = size < 3 ? 8 + (3 - size) * 19 / 2 : 8, yOffset =
+    public void addSlots(SlotPlacementDefinition builder) {
+        for (int i = 0, size = ingredients.size(), xOffset = size < 3 ? 8 + (3 - size) * 19 / 2 : 8, yOffset =
              size <= 9 ? 51 : 60; i < size; i++) {
-            slotDefinition.addItemSlot(i, xOffset + (i % 3) * 19, yOffset - (i / 3) * 19);
+            builder.addItemSlot(xOffset + i % 3 * 19, yOffset - i / 3 * 19).bindSlot(ingredients.get(i))
+                .addSlotBackground(SLOT);
         }
         int size = results.size();
         int end = size - 1;
         int y = size <= 4 ? 51 : 60;
-        for (int j = 0; j < end; j++) {
-            slotDefinition.addItemSlot(i++, j % 2 == 0 ? 128 : 147, y - 19 * (j / 2));
+        for (int i = 0; i < end; i++) {
+            bindChanceSlot(
+                builder.addItemSlot(i % 2 == 0 ? 128 : 147, y - 19 * (i / 2)).bindSlot(results.get(i)),
+                chances.getFloat(i)
+            );
         }
-        if (size % 2 != 0) {
-            slotDefinition.addItemSlot(i++, 138, y - 19 * (end / 2));
-        } else {
-            slotDefinition.addItemSlot(i++, end % 2 == 0 ? 128 : 147, y - 19 * (end / 2));
-        }
+        bindChanceSlot(
+            builder.addItemSlot(end % 2 == 0 ? 138 : 147, y - 19 * (end / 2)).bindSlot(results.get(end)),
+            chances.getFloat(end)
+        );
         if (burner != null) {
-            slotDefinition.addItemSlot(i++, 130, 81);
+            builder.addItemSlot(130, 81).bindSlot(burner);
         }
         if (cake != null) {
-            slotDefinition.addItemSlot(i++, 149, 81);
+            builder.addItemSlot(149, 81).bindSlot(cake);
         }
-        return i;
     }
 
     @Override
-    protected int bindViewSlots(SlotFillContext slotFillContext) {
-        int i = 0;
-        for (int size = ingredients.size(); i < size; i++) {
-            slotFillContext.bindOptionalSlot(i, ingredients.get(i), SLOT);
-        }
-        int j = 0;
-        for (int size = chances.size(); j < size; j++) {
-            float chance = chances.getFloat(j);
-            if (chance == 1) {
-                slotFillContext.bindOptionalSlot(i++, results.get(j), SLOT);
-            } else {
-                bindChanceSlot(slotFillContext, i++, results.get(j), chance);
-            }
-        }
-        for (int size = results.size(); j < size; j++) {
-            slotFillContext.bindOptionalSlot(i++, results.get(j), SLOT);
-        }
-        if (burner != null) {
-            slotFillContext.bindSlot(i++, burner);
-        }
-        if (cake != null) {
-            slotFillContext.bindSlot(i++, cake);
-        }
-        return i;
-    }
-
-    @Override
-    public void renderRecipe(
-        RecipeViewScreen screen,
-        RecipePosition position,
-        GuiGraphicsExtractor context,
-        int mouseX,
-        int mouseY,
-        float partialTicks
-    ) {
+    public void renderRecipe(RecipeScreenContext context) {
+        GuiGraphicsExtractor graphics = context.guiGraphics();
         int size = results.size();
-        AllGuiTextures.JEI_DOWN_ARROW.render(context, 132, (size <= 4 ? 32 : 41) - (size - 1) / 2 * 19);
-        Matrix3x2f pose = new Matrix3x2f(context.pose());
+        AllGuiTextures.JEI_DOWN_ARROW.render(graphics, 132, (size <= 4 ? 32 : 41) - (size - 1) / 2 * 19);
+        Matrix3x2f pose = new Matrix3x2f(graphics.pose());
         if (heat == HeatCondition.NONE) {
-            AllGuiTextures.JEI_NO_HEAT_BAR.render(context, 0, 80);
-            AllGuiTextures.JEI_SHADOW.render(context, 77, 68);
+            AllGuiTextures.JEI_NO_HEAT_BAR.render(graphics, 0, 80);
+            AllGuiTextures.JEI_SHADOW.render(graphics, 77, 68);
         } else {
-            AllGuiTextures.JEI_HEAT_BAR.render(context, 0, 80);
-            AllGuiTextures.JEI_LIGHT.render(context, 77, 88);
-            context.guiRenderState.addPicturesInPictureState(new BasinBlazeBurnerRenderState(
+            AllGuiTextures.JEI_HEAT_BAR.render(graphics, 0, 80);
+            AllGuiTextures.JEI_LIGHT.render(graphics, 77, 88);
+            graphics.guiRenderState.addPicturesInPictureState(new BasinBlazeBurnerRenderState(
                 pose,
                 87,
                 69,
                 heat.visualizeAsBlazeBurner()
             ));
         }
-        context.guiRenderState.addPicturesInPictureState(new MixingBasinRenderState(pose, 87, -5));
-        context.text(
-            screen.getFont(),
+        graphics.guiRenderState.addPicturesInPictureState(new MixingBasinRenderState(pose, 87, -5));
+        graphics.text(
+            context.font(),
             CreateLang.translateDirect(heat.getTranslationKey()),
             5,
             86,

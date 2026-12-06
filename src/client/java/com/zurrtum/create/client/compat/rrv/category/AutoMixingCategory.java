@@ -40,11 +40,6 @@ public class AutoMixingCategory extends CreateCategory {
     }
 
     @Override
-    public int getSlotCount() {
-        return 9;
-    }
-
-    @Override
     public ItemStack getIcon() {
         return AllItems.MECHANICAL_MIXER.getDefaultInstance();
     }

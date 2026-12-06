@@ -40,11 +40,6 @@ public class AutoCompactingCategory extends CreateCategory {
     }
 
     @Override
-    public int getSlotCount() {
-        return 10;
-    }
-
-    @Override
     public ItemStack getIcon() {
         return AllItems.MECHANICAL_PRESS.getDefaultInstance();
     }

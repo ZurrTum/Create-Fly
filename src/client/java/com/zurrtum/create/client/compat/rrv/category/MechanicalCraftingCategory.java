@@ -31,11 +31,6 @@ public class MechanicalCraftingCategory extends CreateCategory {
     }
 
     @Override
-    public int getSlotCount() {
-        return 26;
-    }
-
-    @Override
     public ItemStack getIcon() {
         return AllItems.MECHANICAL_CRAFTER.getDefaultInstance();
     }

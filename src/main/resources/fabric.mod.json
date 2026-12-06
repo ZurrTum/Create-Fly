@@ -28,6 +28,9 @@
     "jei_mod_plugin": [
       "com.zurrtum.create.client.compat.jei.JeiClientPlugin"
     ],
+    "rrv": [
+      "com.zurrtum.create.compat.rrv.RrvCommonPlugin"
+    ],
     "rrv_client": [
       "com.zurrtum.create.client.compat.rrv.RrvClientPlugin"
     ],
@@ -52,6 +55,7 @@
     "java": ">=25"
   },
   "breaks": {
-    "fabric-api": "<0.152.0"
+    "fabric-api": "<0.152.0",
+    "rrv": "<9.0.1"
   }
 }

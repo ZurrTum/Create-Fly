@@ -1,9 +1,8 @@
 package com.zurrtum.create.client.compat.rrv.view;
 
+import cc.cassian.rrv.api.client.RecipeScreenContext;
 import cc.cassian.rrv.api.recipe.ReliableClientRecipeType;
-import cc.cassian.rrv.common.recipe.inventory.RecipeViewMenu.SlotDefinition;
-import cc.cassian.rrv.common.recipe.inventory.RecipeViewMenu.SlotFillContext;
-import cc.cassian.rrv.common.recipe.inventory.RecipeViewScreen;
+import cc.cassian.rrv.api.recipe.SlotPlacementDefinition;
 import cc.cassian.rrv.common.recipe.inventory.SlotContent;
 import com.zurrtum.create.client.compat.rrv.CreateView;
 import com.zurrtum.create.client.compat.rrv.category.CrushingCategory;
@@ -61,42 +60,22 @@ public class CrushingView extends CreateView {
     }
 
     @Override
-    protected int placeViewSlots(SlotDefinition slotDefinition) {
-        slotDefinition.addItemSlot(0, 51, 1);
-        int size = results.size();
-        for (int i = 0, start = (179 - 19 * size) / 2 + 3; i < size; i++) {
-            slotDefinition.addItemSlot(i + 1, start + i * 19, 81);
+    public void addSlots(SlotPlacementDefinition builder) {
+        builder.addItemSlot(51, 1).bindSlot(ingredient).addSlotBackground(SLOT);
+        for (int i = 0, size = results.size(), start = (179 - 19 * size) / 2 + 3; i < size; i++) {
+            bindChanceSlot(
+                builder.addItemSlot(start + i * 19, 81).bindSlot(results.get(i)),
+                chances.getFloat(i)
+            );
         }
-        return size + 1;
     }
 
     @Override
-    protected int bindViewSlots(SlotFillContext slotFillContext) {
-        slotFillContext.bindOptionalSlot(0, ingredient, SLOT);
-        int size = results.size();
-        for (int i = 0; i < size; i++) {
-            float chance = chances.getFloat(i);
-            if (chance == 1) {
-                slotFillContext.bindOptionalSlot(i + 1, results.get(i), SLOT);
-            } else {
-                bindChanceSlot(slotFillContext, i + 1, results.get(i), chance);
-            }
-        }
-        return size + 1;
-    }
-
-    @Override
-    public void renderRecipe(
-        RecipeViewScreen screen,
-        RecipePosition position,
-        GuiGraphicsExtractor context,
-        int mouseX,
-        int mouseY,
-        float partialTicks
-    ) {
-        AllGuiTextures.JEI_DOWN_ARROW.render(context, 72, 5);
-        context.guiRenderState.addPicturesInPictureState(new CrushWheelRenderState(
-            new Matrix3x2f(context.pose()),
+    public void renderRecipe(RecipeScreenContext context) {
+        GuiGraphicsExtractor graphics = context.guiGraphics();
+        AllGuiTextures.JEI_DOWN_ARROW.render(graphics, 72, 5);
+        graphics.guiRenderState.addPicturesInPictureState(new CrushWheelRenderState(
+            new Matrix3x2f(graphics.pose()),
             42,
             22
         ));

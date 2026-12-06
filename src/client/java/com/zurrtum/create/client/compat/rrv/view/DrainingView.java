@@ -1,9 +1,8 @@
 package com.zurrtum.create.client.compat.rrv.view;
 
+import cc.cassian.rrv.api.client.RecipeScreenContext;
 import cc.cassian.rrv.api.recipe.ReliableClientRecipeType;
-import cc.cassian.rrv.common.recipe.inventory.RecipeViewMenu.SlotDefinition;
-import cc.cassian.rrv.common.recipe.inventory.RecipeViewMenu.SlotFillContext;
-import cc.cassian.rrv.common.recipe.inventory.RecipeViewScreen;
+import cc.cassian.rrv.api.recipe.SlotPlacementDefinition;
 import cc.cassian.rrv.common.recipe.inventory.SlotContent;
 import cc.cassian.rrv.common.recipe.item.FluidItem;
 import com.zurrtum.create.client.compat.rrv.CreateView;
@@ -60,34 +59,21 @@ public class DrainingView extends CreateView {
     }
 
     @Override
-    public void placeSlots(SlotDefinition slotDefinition) {
-        slotDefinition.addItemSlot(0, 27, 4);
-        slotDefinition.addItemSlot(1, 132, 4);
-        slotDefinition.addItemSlot(2, 132, 23);
+    public void addSlots(SlotPlacementDefinition builder) {
+        builder.addItemSlot(27, 4).bindSlot(ingredient).addSlotBackground(SLOT);
+        builder.addItemSlot(132, 4).bindSlot(fluidResult).addSlotBackground(SLOT);
+        builder.addItemSlot(132, 23).bindSlot(result).addSlotBackground(SLOT);
     }
 
     @Override
-    public void bindSlots(SlotFillContext slotFillContext) {
-        slotFillContext.bindOptionalSlot(0, ingredient, SLOT);
-        slotFillContext.bindOptionalSlot(1, fluidResult, SLOT);
-        slotFillContext.bindOptionalSlot(2, result, SLOT);
-    }
-
-    @Override
-    public void renderRecipe(
-        RecipeViewScreen screen,
-        RecipePosition position,
-        GuiGraphicsExtractor context,
-        int mouseX,
-        int mouseY,
-        float partialTicks
-    ) {
-        AllGuiTextures.JEI_SHADOW.render(context, 62, 33);
-        AllGuiTextures.JEI_DOWN_ARROW.render(context, 73, 0);
+    public void renderRecipe(RecipeScreenContext context) {
+        GuiGraphicsExtractor graphics = context.guiGraphics();
+        AllGuiTextures.JEI_SHADOW.render(graphics, 62, 33);
+        AllGuiTextures.JEI_DOWN_ARROW.render(graphics, 73, 0);
         ItemStack stack = fluidResult.getByIndex(fluidResult.index());
         if (stack.getItem() instanceof FluidItem item) {
-            context.guiRenderState.addPicturesInPictureState(new DrainRenderState(
-                new Matrix3x2f(context.pose()),
+            graphics.guiRenderState.addPicturesInPictureState(new DrainRenderState(
+                new Matrix3x2f(graphics.pose()),
                 item.getFluid(),
                 stack.getComponentsPatch(),
                 75,

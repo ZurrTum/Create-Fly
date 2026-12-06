@@ -90,11 +90,6 @@ public class BlockCuttingCategory extends CreateCategory {
     }
 
     @Override
-    public int getSlotCount() {
-        return 16;
-    }
-
-    @Override
     public ItemStack getIcon() {
         return AllItems.MECHANICAL_SAW.getDefaultInstance();
     }

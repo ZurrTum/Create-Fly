@@ -3,7 +3,6 @@ package com.zurrtum.create.client.compat.rrv;
 import cc.cassian.rrv.api.overlay.ButtonData;
 import cc.cassian.rrv.api.recipe.ReliableClientRecipeType;
 import cc.cassian.rrv.common.recipe.inventory.RecipeViewMenu.DisplayInfo;
-import cc.cassian.rrv.common.recipe.inventory.RecipeViewMenu.SlotDefinition;
 import cc.cassian.rrv.common.recipe.inventory.RecipeViewScreen;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.network.chat.Component;
@@ -56,13 +55,6 @@ public abstract class CreateCategory implements ReliableClientRecipeType {
     @Override
     public int getDisplayWidth() {
         return 170;
-    }
-
-    @Override
-    public void placeSlots(SlotDefinition slotDefinition) {
-        for (int i = 0, size = getSlotCount(); i < size; i++) {
-            slotDefinition.addItemSlot(i, 0, 0);
-        }
     }
 
     @Override

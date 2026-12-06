@@ -1,11 +1,10 @@
 package com.zurrtum.create.client.compat.rrv;
 
 import cc.cassian.rrv.api.recipe.ReliableClientRecipe;
+import cc.cassian.rrv.api.recipe.SlotBuilder;
 import cc.cassian.rrv.common.recipe.ItemViewRecipes;
 import cc.cassian.rrv.common.recipe.inventory.RecipeViewMenu.AdditionalStackModifier;
 import cc.cassian.rrv.common.recipe.inventory.RecipeViewMenu.OptionalSlotRenderer;
-import cc.cassian.rrv.common.recipe.inventory.RecipeViewMenu.SlotDefinition;
-import cc.cassian.rrv.common.recipe.inventory.RecipeViewMenu.SlotFillContext;
 import cc.cassian.rrv.common.recipe.inventory.SlotContent;
 import com.zurrtum.create.AllDataComponents;
 import com.zurrtum.create.AllFluids;
@@ -55,34 +54,17 @@ public abstract class CreateView implements ReliableClientRecipe {
         CreateLang.translateDirect("recipe.deploying.not_consumed").withStyle(ChatFormatting.GOLD)
     );
 
-    public void placeSlots(SlotDefinition slotDefinition) {
-        for (int i = placeViewSlots(slotDefinition), size = getType().getSlotCount(); i < size; i++) {
-            slotDefinition.addItemSlot(i, 0, 0);
+    public void bindChanceSlot(SlotBuilder builder, float chance) {
+        if (chance == 1) {
+            builder.addSlotBackground(SLOT);
+        } else {
+            Component text = CreateLang.translateDirect(
+                "recipe.processing.chance",
+                chance < 0.01 ? "<1" : (int) (chance * 100)
+            ).withStyle(ChatFormatting.GOLD);
+            builder.addSlotBackground(CHANCE_SLOT);
+            builder.addAdditionalStackModifier((stack, tooltip) -> tooltip.add(1, text));
         }
-    }
-
-    @Override
-    public void bindSlots(SlotFillContext slotFillContext) {
-        for (int i = bindViewSlots(slotFillContext), size = getType().getSlotCount(); i < size; i++) {
-            slotFillContext.bindOptionalSlot(i, SlotContent.of(), OptionalSlotRenderer.DEFAULT);
-        }
-    }
-
-    protected int placeViewSlots(SlotDefinition slotDefinition) {
-        return 0;
-    }
-
-    protected int bindViewSlots(SlotFillContext slotFillContext) {
-        return 0;
-    }
-
-    public void bindChanceSlot(SlotFillContext slotFillContext, int i, SlotContent content, float chance) {
-        Component text = CreateLang.translateDirect(
-            "recipe.processing.chance",
-            chance < 0.01 ? "<1" : (int) (chance * 100)
-        ).withStyle(ChatFormatting.GOLD);
-        slotFillContext.bindOptionalSlot(i, content, CHANCE_SLOT);
-        slotFillContext.addAdditionalStackModifier(i, (stack, tooltip) -> tooltip.add(1, text));
     }
 
     @Override
@@ -185,7 +167,7 @@ public abstract class CreateView implements ReliableClientRecipe {
         List<Fluid> fluids = ingredient.getMatchingFluids();
         int size = fluids.size();
         List<ItemStack> list = new ArrayList<>(size);
-        int amount = ingredient.amount();
+        int amount = ingredient.amount() / 81;
         DataComponentPatch components = null;
         if (ingredient instanceof FluidStackIngredient stackIngredient) {
             components = stackIngredient.components();
@@ -219,7 +201,7 @@ public abstract class CreateView implements ReliableClientRecipe {
         stack.applyComponents(fluidStack.getComponents());
         updatePotionName(fluid, stack);
         CompoundTag tag = stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag();
-        tag.putInt("fluidAmount", fluidStack.getAmount());
+        tag.putInt("fluidAmount", fluidStack.getAmount() / 81);
         CustomData.set(DataComponents.CUSTOM_DATA, stack, tag);
         return SlotContent.of(stack);
     }

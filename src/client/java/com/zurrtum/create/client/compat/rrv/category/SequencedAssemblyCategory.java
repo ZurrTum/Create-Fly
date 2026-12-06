@@ -31,11 +31,6 @@ public class SequencedAssemblyCategory extends CreateCategory {
     }
 
     @Override
-    public int getSlotCount() {
-        return 10;
-    }
-
-    @Override
     public ItemStack getIcon() {
         return AllItems.PRECISION_MECHANISM.getDefaultInstance();
     }
