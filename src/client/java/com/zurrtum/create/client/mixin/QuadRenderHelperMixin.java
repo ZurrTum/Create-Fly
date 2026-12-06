@@ -76,6 +76,7 @@ public class QuadRenderHelperMixin {
                     SODIUM.markSpriteActive(quad.materialInfo().sprite());
                 }
             }
+            parts.clear();
         }
     }
 }
