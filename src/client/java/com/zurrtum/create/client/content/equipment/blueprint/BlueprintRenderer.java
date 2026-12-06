@@ -93,7 +93,7 @@ public class BlueprintRenderer extends EntityRenderer<BlueprintEntity, Blueprint
         state.size = size;
         int bl = state.lightCoords >> 4 & 0xf;
         int sl = state.lightCoords >> 20 & 0xf;
-        state.horizontal = pitch == 0;
+        state.horizontal = pitch == 0 && state.yRot != null;
         if (pitch == -90) {
             state.normalXRot = Axis.XP.rotation(Mth.DEG_TO_RAD * -45);
         } else if (pitch == 90 || yaw % 180 != 0) {
@@ -139,7 +139,7 @@ public class BlueprintRenderer extends EntityRenderer<BlueprintEntity, Blueprint
         matrices.translate(state.offset);
         state.model.submit(matrices, queue);
         matrices.popPose();
-        ItemStackRenderState[] items = state.items;
+        @Nullable  ItemStackRenderState[] items = state.items;
         if (items == null) {
             return;
         }
@@ -151,7 +151,9 @@ public class BlueprintRenderer extends EntityRenderer<BlueprintEntity, Blueprint
         }
         normal.rotate(state.normalXRot);
         Matrix4f pose = entry.pose();
-        pose.rotate(state.yRot);
+        if (state.yRot != null) {
+            pose.rotate(state.yRot);
+        }
         if (state.itemXRot != null) {
             pose.rotate(state.itemXRot);
         }
