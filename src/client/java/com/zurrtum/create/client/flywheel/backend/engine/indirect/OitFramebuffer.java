@@ -94,7 +94,7 @@ public class OitFramebuffer {
         GlStateManager._colorMask(ColorTargetState.WRITE_ALL);
         GlStateManager._enableBlend(0);
         GlStateManager._blendFuncSeparate(GL_ONE, GL_ONE, GL_ONE, GL_ONE);
-        GL14.glBlendEquation(GL32.GL_MAX);
+        GlStateManager._blendEquationSeparate(GlConst.GL_MAX, GlConst.GL_MAX);
 
         var far = Minecraft.getInstance().gameRenderer.gameRenderState().levelRenderState.cameraRenderState.depthFar;
 
@@ -116,8 +116,11 @@ public class OitFramebuffer {
         GlStateManager._depthMask(false);
         GlStateManager._colorMask(ColorTargetState.WRITE_ALL);
         GlStateManager._enableBlend(0);
+        GlStateManager._enableBlend(1);
+        GlStateManager._enableBlend(2);
+        GlStateManager._enableBlend(3);
         GlStateManager._blendFuncSeparate(GL_ONE, GL_ONE, GL_ONE, GL_ONE);
-        GL14.glBlendEquation(GL32.GL_FUNC_ADD);
+        GlStateManager._blendEquationSeparate(GlConst.GL_FUNC_ADD, GlConst.GL_FUNC_ADD);
 
         if (GlCompat.SUPPORTS_DSA) {
             GL46.glNamedFramebufferDrawBuffers(fbo, RENDER_TRANSMITTANCE_DRAW_BUFFERS);
@@ -164,7 +167,7 @@ public class OitFramebuffer {
         GlStateManager._colorMask(ColorTargetState.WRITE_ALL);
         GlStateManager._enableBlend(0);
         GlStateManager._blendFuncSeparate(GL_ONE, GL_ONE, GL_ONE, GL_ONE);
-        GL14.glBlendEquation(GL32.GL_FUNC_ADD);
+        GlStateManager._blendEquationSeparate(GlConst.GL_FUNC_ADD, GlConst.GL_FUNC_ADD);
 
         if (GlCompat.SUPPORTS_DSA) {
             GL46.glNamedFramebufferDrawBuffers(fbo, ACCUMULATE_DRAW_BUFFERS);
