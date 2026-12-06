@@ -17,6 +17,6 @@ public class ComponentSerializationMixin {
         ExtraCodecs.LateBoundIdMapper<String, MapCodec<? extends ComponentContents>> idMapper,
         CallbackInfo ci
     ) {
-        idMapper.put("ingredient", IngredientTextContent.CODEC);
+        idMapper.put(IngredientTextContent.ID, IngredientTextContent.CODEC);
     }
 }
