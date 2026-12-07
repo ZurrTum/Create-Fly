@@ -2,6 +2,7 @@ package com.zurrtum.create.client.compat.rrv.view;
 
 import cc.cassian.rrv.api.client.RecipeScreenContext;
 import cc.cassian.rrv.api.recipe.ReliableClientRecipeType;
+import cc.cassian.rrv.api.recipe.SlotBuilder;
 import cc.cassian.rrv.api.recipe.SlotPlacementDefinition;
 import cc.cassian.rrv.common.recipe.inventory.SlotContent;
 import com.zurrtum.create.AllItems;
@@ -96,25 +97,47 @@ public class MixingView extends CreateView {
             builder.addItemSlot(xOffset + i % 3 * 19, yOffset - i / 3 * 19).bindSlot(ingredients.get(i))
                 .addSlotBackground(SLOT);
         }
-        int size = results.size();
-        int end = size - 1;
-        int y = size <= 4 ? 51 : 60;
-        for (int i = 0; i < end; i++) {
+        int allSize = results.size();
+        int size = chances.size();
+        int y = allSize <= 4 ? 51 : 60;
+        int i = 0;
+        if (allSize == size) {
+            for (int end = size - 1; i < end; i++) {
+                bindChanceSlot(
+                    addOutputSlot(builder, y, i),
+                    chances.getFloat(i)
+                );
+            }
             bindChanceSlot(
-                builder.addItemSlot(i % 2 == 0 ? 128 : 147, y - 19 * (i / 2)).bindSlot(results.get(i)),
+                addLastOutputSlot(builder, y, i),
                 chances.getFloat(i)
             );
+        } else {
+            for (; i < size; i++) {
+                bindChanceSlot(
+                    addOutputSlot(builder, y, i),
+                    chances.getFloat(i)
+                );
+            }
+            for (int end = allSize - 1; i < end; i++) {
+                addOutputSlot(builder, y, i).addSlotBackground(SLOT);
+            }
+            addLastOutputSlot(builder, y, i).addSlotBackground(SLOT);
         }
-        bindChanceSlot(
-            builder.addItemSlot(end % 2 == 0 ? 138 : 147, y - 19 * (end / 2)).bindSlot(results.get(end)),
-            chances.getFloat(end)
-        );
         if (burner != null) {
             builder.addItemSlot(130, 81).bindSlot(burner);
         }
         if (cake != null) {
             builder.addItemSlot(149, 81).bindSlot(cake);
         }
+    }
+
+    private SlotBuilder addOutputSlot(SlotPlacementDefinition builder, int y, int i) {
+        return builder.addItemSlot(i % 2 == 0 ? 128 : 147, y - 19 * (i / 2)).bindSlot(results.get(i));
+    }
+
+    private SlotBuilder addLastOutputSlot(SlotPlacementDefinition builder, int y, int i) {
+        return builder.addItemSlot(i % 2 == 0 ? 138 : 147, y - 19 * (i / 2)).bindSlot(results.get(i));
     }
 
     @Override
