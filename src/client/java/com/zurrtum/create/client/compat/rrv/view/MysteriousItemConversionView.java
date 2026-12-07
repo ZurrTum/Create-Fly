@@ -2,8 +2,7 @@ package com.zurrtum.create.client.compat.rrv.view;
 
 import cc.cassian.rrv.api.client.RecipeScreenContext;
 import cc.cassian.rrv.api.recipe.ReliableClientRecipeType;
-import cc.cassian.rrv.common.recipe.inventory.RecipeViewMenu.SlotDefinition;
-import cc.cassian.rrv.common.recipe.inventory.RecipeViewMenu.SlotFillContext;
+import cc.cassian.rrv.api.recipe.SlotPlacementDefinition;
 import cc.cassian.rrv.common.recipe.inventory.SlotContent;
 import com.zurrtum.create.client.compat.rrv.CreateView;
 import com.zurrtum.create.client.compat.rrv.category.MysteriousItemConversionCategory;
@@ -46,15 +45,9 @@ public class MysteriousItemConversionView extends CreateView {
     }
 
     @Override
-    public void placeSlots(SlotDefinition slotDefinition) {
-        slotDefinition.addItemSlot(0, 27, 12);
-        slotDefinition.addItemSlot(1, 132, 12);
-    }
-
-    @Override
-    public void bindSlots(SlotFillContext slotFillContext) {
-        slotFillContext.bindOptionalSlot(0, ingredient, SLOT);
-        slotFillContext.bindOptionalSlot(1, result, SLOT);
+    public void addSlots(SlotPlacementDefinition builder) {
+        builder.addItemSlot(27, 12).bindSlot(ingredient).addSlotBackground(SLOT);
+        builder.addItemSlot(132, 12).bindSlot(result).addSlotBackground(SLOT);
     }
 
     @Override

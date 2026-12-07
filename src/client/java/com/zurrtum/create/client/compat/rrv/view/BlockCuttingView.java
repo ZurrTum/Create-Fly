@@ -2,8 +2,7 @@ package com.zurrtum.create.client.compat.rrv.view;
 
 import cc.cassian.rrv.api.client.RecipeScreenContext;
 import cc.cassian.rrv.api.recipe.ReliableClientRecipeType;
-import cc.cassian.rrv.common.recipe.inventory.RecipeViewMenu.SlotDefinition;
-import cc.cassian.rrv.common.recipe.inventory.RecipeViewMenu.SlotFillContext;
+import cc.cassian.rrv.api.recipe.SlotPlacementDefinition;
 import cc.cassian.rrv.common.recipe.inventory.SlotContent;
 import com.zurrtum.create.client.compat.rrv.CreateView;
 import com.zurrtum.create.client.compat.rrv.category.BlockCuttingCategory;
@@ -54,23 +53,11 @@ public class BlockCuttingView extends CreateView {
     }
 
     @Override
-    protected int placeViewSlots(SlotDefinition slotDefinition) {
-        slotDefinition.addItemSlot(0, 3, 1);
-        int size = results.size();
-        for (int i = 0, left = 76, top = 44; i < size; i++) {
-            slotDefinition.addItemSlot(i + 1, left + i % 5 * 19, top + i / 5 * -19);
+    public void addSlots(SlotPlacementDefinition builder) {
+        builder.addItemSlot(3, 1).bindSlot(ingredient).addSlotBackground(SLOT);
+        for (int i = 0, size = results.size(), left = 76, top = 44; i < size; i++) {
+            builder.addItemSlot(left + i % 5 * 19, top + i / 5 * -19).bindSlot(results.get(i)).addSlotBackground(SLOT);
         }
-        return size + 1;
-    }
-
-    @Override
-    protected int bindViewSlots(SlotFillContext slotFillContext) {
-        slotFillContext.bindOptionalSlot(0, ingredient, SLOT);
-        int size = results.size();
-        for (int i = 0; i < size; i++) {
-            slotFillContext.bindOptionalSlot(i + 1, results.get(i), SLOT);
-        }
-        return size + 1;
     }
 
     @Override

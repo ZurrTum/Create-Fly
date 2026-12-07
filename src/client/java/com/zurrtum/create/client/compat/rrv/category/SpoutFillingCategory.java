@@ -75,11 +75,6 @@ public class SpoutFillingCategory extends CreateCategory {
     }
 
     @Override
-    public int getSlotCount() {
-        return 3;
-    }
-
-    @Override
     public ItemStack getIcon() {
         return AllItems.SPOUT.getDefaultInstance();
     }

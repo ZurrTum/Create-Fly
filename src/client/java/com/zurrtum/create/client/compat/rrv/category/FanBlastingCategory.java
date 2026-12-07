@@ -84,11 +84,6 @@ public class FanBlastingCategory extends CreateCategory {
     }
 
     @Override
-    public int getSlotCount() {
-        return 2;
-    }
-
-    @Override
     public ItemStack getIcon() {
         return AllItems.PROPELLER.getDefaultInstance();
     }

@@ -2,8 +2,8 @@ package com.zurrtum.create.client.compat.rrv.view;
 
 import cc.cassian.rrv.api.client.RecipeScreenContext;
 import cc.cassian.rrv.api.recipe.ReliableClientRecipeType;
+import cc.cassian.rrv.api.recipe.SlotPlacementDefinition;
 import cc.cassian.rrv.common.recipe.inventory.RecipeViewMenu;
-import cc.cassian.rrv.common.recipe.inventory.RecipeViewMenu.SlotFillContext;
 import cc.cassian.rrv.common.recipe.inventory.RecipeViewScreen;
 import cc.cassian.rrv.common.recipe.inventory.SlotContent;
 import cc.cassian.rrv.common.recipe.item.FluidItem;
@@ -139,42 +139,18 @@ public class SequencedAssemblyView extends CreateView {
     }
 
     @Override
-    protected int placeViewSlots(RecipeViewMenu.SlotDefinition slotDefinition) {
+    public void addSlots(SlotPlacementDefinition builder) {
         int i = 0;
         for (int j = 0, size = sequence.size(), left = 91 - 14 * size; j < size; j++) {
             if (empty.contains(j)) {
                 continue;
             }
-            slotDefinition.addItemSlot(i++, left + j * 28, 17);
+            builder.addItemSlot(left + j * 28, 17).bindSlot(ingredients.get(i)).addSlotBackground(SLOT)
+                .addAdditionalStackModifier(new SequenceTooltip<>(sequence.get(j), ++i));
         }
-        if (chance == 1) {
-            slotDefinition.addItemSlot(i++, 22, 93);
-            slotDefinition.addItemSlot(i++, 127, 93);
-        } else {
-            slotDefinition.addItemSlot(i++, 15, 93);
-            slotDefinition.addItemSlot(i++, 120, 93);
-        }
-        return i;
-    }
-
-    @Override
-    protected int bindViewSlots(SlotFillContext slotFillContext) {
-        int i = 0;
-        Iterator<SlotContent> iterator = ingredients.iterator();
-        for (int j = 0, size = sequence.size(); j < size; j++) {
-            if (empty.contains(j)) {
-                continue;
-            }
-            slotFillContext.bindOptionalSlot(i, iterator.next(), SLOT);
-            slotFillContext.addAdditionalStackModifier(i, new SequenceTooltip<>(sequence.get(j), ++i));
-        }
-        slotFillContext.bindOptionalSlot(i++, iterator.next(), SLOT);
-        if (chance == 1) {
-            slotFillContext.bindOptionalSlot(i++, result, SLOT);
-        } else {
-            bindChanceSlot(slotFillContext, i++, result, chance);
-        }
-        return i;
+        int xOffset = chance != 1 ? -7 : 0;
+        builder.addItemSlot(22 + xOffset, 93).bindSlot(ingredients.get(i)).addSlotBackground(SLOT);
+        bindChanceSlot(builder.addItemSlot(127 + xOffset, 93).bindSlot(result), chance);
     }
 
     @Override

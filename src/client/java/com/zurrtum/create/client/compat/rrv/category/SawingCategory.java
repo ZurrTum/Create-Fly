@@ -32,11 +32,6 @@ public class SawingCategory extends CreateCategory {
     }
 
     @Override
-    public int getSlotCount() {
-        return 5;
-    }
-
-    @Override
     public ItemStack getIcon() {
         return AllItems.MECHANICAL_SAW.getDefaultInstance();
     }

@@ -53,5 +53,8 @@
     "fabricloader": "*",
     "minecraft": ">=26.3- <26.4-",
     "java": ">=25"
+  },
+  "breaks": {
+    "rrv": "<9.0.1"
   }
 }

@@ -2,8 +2,7 @@ package com.zurrtum.create.client.compat.rrv.view;
 
 import cc.cassian.rrv.api.client.RecipeScreenContext;
 import cc.cassian.rrv.api.recipe.ReliableClientRecipeType;
-import cc.cassian.rrv.common.recipe.inventory.RecipeViewMenu.SlotDefinition;
-import cc.cassian.rrv.common.recipe.inventory.RecipeViewMenu.SlotFillContext;
+import cc.cassian.rrv.api.recipe.SlotPlacementDefinition;
 import cc.cassian.rrv.common.recipe.inventory.SlotContent;
 import com.zurrtum.create.AllItems;
 import com.zurrtum.create.client.compat.rrv.CreateView;
@@ -56,19 +55,11 @@ public class PotionView extends CreateView {
     }
 
     @Override
-    public void placeSlots(SlotDefinition slotDefinition) {
-        slotDefinition.addItemSlot(0, 21, 51);
-        slotDefinition.addItemSlot(1, 40, 51);
-        slotDefinition.addItemSlot(2, 142, 51);
-        slotDefinition.addItemSlot(3, 130, 81);
-    }
-
-    @Override
-    public void bindSlots(SlotFillContext slotFillContext) {
-        slotFillContext.bindOptionalSlot(0, ingredient, SLOT);
-        slotFillContext.bindOptionalSlot(1, fluidIngredient, SLOT);
-        slotFillContext.bindOptionalSlot(2, result, SLOT);
-        slotFillContext.bindSlot(3, burner);
+    public void addSlots(SlotPlacementDefinition builder) {
+        builder.addItemSlot(21, 51).bindSlot(ingredient).addSlotBackground(SLOT);
+        builder.addItemSlot(40, 51).bindSlot(fluidIngredient).addSlotBackground(SLOT);
+        builder.addItemSlot(142, 51).bindSlot(result).addSlotBackground(SLOT);
+        builder.addItemSlot(130, 81).bindSlot(burner);
     }
 
     @Override

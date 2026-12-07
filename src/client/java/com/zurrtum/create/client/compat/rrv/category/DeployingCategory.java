@@ -39,11 +39,6 @@ public class DeployingCategory extends CreateCategory {
     }
 
     @Override
-    public int getSlotCount() {
-        return 6;
-    }
-
-    @Override
     public ItemStack getIcon() {
         return AllItems.DEPLOYER.getDefaultInstance();
     }

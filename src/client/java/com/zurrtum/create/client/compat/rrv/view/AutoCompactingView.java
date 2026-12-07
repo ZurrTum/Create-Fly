@@ -2,8 +2,7 @@ package com.zurrtum.create.client.compat.rrv.view;
 
 import cc.cassian.rrv.api.client.RecipeScreenContext;
 import cc.cassian.rrv.api.recipe.ReliableClientRecipeType;
-import cc.cassian.rrv.common.recipe.inventory.RecipeViewMenu.SlotDefinition;
-import cc.cassian.rrv.common.recipe.inventory.RecipeViewMenu.SlotFillContext;
+import cc.cassian.rrv.api.recipe.SlotPlacementDefinition;
 import cc.cassian.rrv.common.recipe.inventory.SlotContent;
 import com.zurrtum.create.client.compat.rrv.CreateView;
 import com.zurrtum.create.client.compat.rrv.category.AutoCompactingCategory;
@@ -68,23 +67,12 @@ public class AutoCompactingView extends CreateView {
     }
 
     @Override
-    protected int placeViewSlots(SlotDefinition slotDefinition) {
-        int i = 0;
-        for (int size = ingredients.size(), rows = size == 4 ? 2 : 3; i < size; i++) {
-            slotDefinition.addItemSlot(i, (rows == 2 ? 27 : 18) + i % rows * 19, 49 - i / rows * 19);
+    public void addSlots(SlotPlacementDefinition builder) {
+        for (int i = 0, size = ingredients.size(), rows = size == 4 ? 2 : 3; i < size; i++) {
+            builder.addItemSlot((rows == 2 ? 27 : 18) + i % rows * 19, 49 - i / rows * 19).bindSlot(ingredients.get(i))
+                .addSlotBackground(SLOT);
         }
-        slotDefinition.addItemSlot(i++, 142, 49);
-        return i;
-    }
-
-    @Override
-    protected int bindViewSlots(SlotFillContext slotFillContext) {
-        int i = 0;
-        for (int size = ingredients.size(); i < size; i++) {
-            slotFillContext.bindOptionalSlot(i, ingredients.get(i), SLOT);
-        }
-        slotFillContext.bindOptionalSlot(i++, result, SLOT);
-        return i;
+        builder.addItemSlot(142, 49).bindSlot(result).addSlotBackground(SLOT);
     }
 
     @Override

@@ -31,11 +31,6 @@ public class CompactingCategory extends CreateCategory {
     }
 
     @Override
-    public int getSlotCount() {
-        return 17;
-    }
-
-    @Override
     public ItemStack getIcon() {
         return AllItems.MECHANICAL_PRESS.getDefaultInstance();
     }

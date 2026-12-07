@@ -31,11 +31,6 @@ public class MixingCategory extends CreateCategory {
     }
 
     @Override
-    public int getSlotCount() {
-        return 19;
-    }
-
-    @Override
     public ItemStack getIcon() {
         return AllItems.MECHANICAL_MIXER.getDefaultInstance();
     }

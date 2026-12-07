@@ -55,9 +55,8 @@ public class RecipeButton extends ReliablePlainButton {
         }
         int left = -menu.guiOffsetLeft();
         int top = -menu.guiOffsetTop(displayId);
-        int index = displayId * menu.getClientRecipeType().getSlotCount();
         for (int i : missingIndices) {
-            Slot slot = menu.getSlot(index + i);
+            Slot slot = menu.getSlot(displayId, i);
             int x = left + slot.x;
             int y = top + slot.y;
             guiGraphics.fill(x, y, x + 16, y + 16, 0x40FF0000);

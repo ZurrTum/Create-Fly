@@ -2,14 +2,13 @@ package com.zurrtum.create.client.compat.rrv;
 
 import cc.cassian.rrv.api.recipe.ReliableClientRecipe;
 import cc.cassian.rrv.api.recipe.ReliableClientRecipeType;
-import cc.cassian.rrv.common.ReliableRecipeViewer;
+import cc.cassian.rrv.api.recipe.SlotPlacementDefinition;
 import cc.cassian.rrv.common.builtin.anvil.AnvilCombiningClientRecipeType;
 import cc.cassian.rrv.common.builtin.burning.BurningClientRecipeType;
 import cc.cassian.rrv.common.builtin.crafting.CraftingClientRecipe;
 import cc.cassian.rrv.common.builtin.entity.EntityClientRecipeType;
 import cc.cassian.rrv.common.builtin.tag.item.ItemTagClientRecipeType;
 import cc.cassian.rrv.common.builtin.villager.VillagerClientRecipeType;
-import cc.cassian.rrv.common.recipe.inventory.RecipeViewMenu.SlotFillContext;
 import cc.cassian.rrv.common.recipe.inventory.SlotContent;
 import cc.cassian.rrv.common.recipe.item.FluidItem;
 import com.zurrtum.create.client.compat.rrv.category.PotionCategory;
@@ -22,13 +21,11 @@ import com.zurrtum.create.content.logistics.packager.InventorySummary;
 import it.unimi.dsi.fastutil.ints.IntSet;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.core.component.DataComponents;
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.component.CustomData;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 
 public class StockKeeperTransferHandler implements RecipeTransferHandler {
@@ -67,28 +64,35 @@ public class StockKeeperTransferHandler implements RecipeTransferHandler {
         ItemStack output = null;
         if (current instanceof CraftingClientRecipe) {
             inputs = CraftableInput.create(true);
-            SlotFillContext context = new SlotFillContext();
-            current.bindSlots(context);
+            SlotPlacementDefinition context = new SlotPlacementDefinition(null);
+            current.addSlots(context);
+            HashMap<Integer, SlotContent> map = context.getContents();
             for (int i = 0; i < 9; i++) {
-                SlotContent ingredient = context.contentBySlot(i);
+                SlotContent ingredient = map.get(i);
+                if (ingredient == null) {
+                    continue;
+                }
                 List<ItemStack> contents = ingredient.getValidContents();
                 int size = contents.size();
                 if (size == 0) {
                     continue;
                 }
                 if (size == 1) {
-                    inputs.add(List.of(getRawStack(contents.getFirst())), i);
+                    inputs.add(List.of(RecipeTransferHandler.getRawStack(contents.getFirst())), i);
                     continue;
                 }
                 List<ItemStack> items = new ArrayList<>(size);
                 for (ItemStack stack : contents) {
-                    items.add(getRawStack(stack));
+                    items.add(RecipeTransferHandler.getRawStack(stack));
                 }
                 inputs.add(items, i);
             }
-            List<ItemStack> items = context.contentBySlot(9).getValidContents();
-            if (!items.isEmpty()) {
-                output = items.getFirst();
+            SlotContent result = map.get(9);
+            if (result != null) {
+                List<ItemStack> items = result.getValidContents();
+                if (!items.isEmpty()) {
+                    output = items.getFirst();
+                }
             }
         } else {
             inputs = CraftableInput.create(false);
@@ -105,7 +109,7 @@ public class StockKeeperTransferHandler implements RecipeTransferHandler {
                     if (stack.getItem() instanceof FluidItem) {
                         return false;
                     }
-                    inputs.add(List.of(getRawStack(stack)), i);
+                    inputs.add(List.of(RecipeTransferHandler.getRawStack(stack)), i);
                     continue;
                 }
                 List<ItemStack> items = new ArrayList<>(size);
@@ -113,7 +117,7 @@ public class StockKeeperTransferHandler implements RecipeTransferHandler {
                     if (stack.getItem() instanceof FluidItem) {
                         return false;
                     }
-                    items.add(getRawStack(stack));
+                    items.add(RecipeTransferHandler.getRawStack(stack));
                 }
                 inputs.add(items, i);
             }
@@ -163,31 +167,5 @@ public class StockKeeperTransferHandler implements RecipeTransferHandler {
         }
         button.setSuccess();
         return true;
-    }
-
-    public ItemStack getRawStack(ItemStack stack) {
-        CustomData custom = stack.get(DataComponents.CUSTOM_DATA);
-        if (custom != null && !custom.isEmpty()) {
-            CompoundTag nbt = custom.copyTag();
-            List<String> list = new ArrayList<>();
-            String prefix = ReliableRecipeViewer.MOD_ID + "_";
-            for (String key : nbt.keySet()) {
-                if (key.startsWith(prefix)) {
-                    list.add(key);
-                }
-            }
-            if (!list.isEmpty()) {
-                stack = stack.copy();
-                if (nbt.size() == list.size()) {
-                    stack.remove(DataComponents.CUSTOM_DATA);
-                } else {
-                    for (String key : list) {
-                        nbt.remove(key);
-                    }
-                    stack.set(DataComponents.CUSTOM_DATA, CustomData.of(nbt));
-                }
-            }
-        }
-        return stack;
     }
 }

@@ -31,11 +31,6 @@ public class MillingCategory extends CreateCategory {
     }
 
     @Override
-    public int getSlotCount() {
-        return 5;
-    }
-
-    @Override
     public ItemStack getIcon() {
         return AllItems.MILLSTONE.getDefaultInstance();
     }

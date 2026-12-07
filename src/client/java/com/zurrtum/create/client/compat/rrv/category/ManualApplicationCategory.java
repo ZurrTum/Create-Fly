@@ -31,11 +31,6 @@ public class ManualApplicationCategory extends CreateCategory {
     }
 
     @Override
-    public int getSlotCount() {
-        return 6;
-    }
-
-    @Override
     public ItemStack getIcon() {
         return AllItems.BRASS_HAND.getDefaultInstance();
     }

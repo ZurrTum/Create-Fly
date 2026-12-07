@@ -2,8 +2,7 @@ package com.zurrtum.create.client.compat.rrv.view;
 
 import cc.cassian.rrv.api.client.RecipeScreenContext;
 import cc.cassian.rrv.api.recipe.ReliableClientRecipeType;
-import cc.cassian.rrv.common.recipe.inventory.RecipeViewMenu.SlotDefinition;
-import cc.cassian.rrv.common.recipe.inventory.RecipeViewMenu.SlotFillContext;
+import cc.cassian.rrv.api.recipe.SlotPlacementDefinition;
 import cc.cassian.rrv.common.recipe.inventory.SlotContent;
 import com.zurrtum.create.client.compat.rrv.CreateView;
 import com.zurrtum.create.client.compat.rrv.category.SawingCategory;
@@ -13,13 +12,11 @@ import com.zurrtum.create.content.kinetics.saw.CuttingRecipe;
 import com.zurrtum.create.content.processing.recipe.ProcessingOutput;
 import it.unimi.dsi.fastutil.floats.FloatArrayList;
 import it.unimi.dsi.fastutil.floats.FloatList;
-import it.unimi.dsi.fastutil.floats.FloatListIterator;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.resources.Identifier;
 import org.joml.Matrix3x2f;
 
 import java.util.ArrayList;
-import java.util.Iterator;
 import java.util.List;
 
 public class SawingView extends CreateView {
@@ -63,35 +60,19 @@ public class SawingView extends CreateView {
     }
 
     @Override
-    public int placeViewSlots(SlotDefinition slotDefinition) {
-        int i = 0;
-        slotDefinition.addItemSlot(i++, 44, 1);
+    public void addSlots(SlotPlacementDefinition builder) {
+        builder.addItemSlot(44, 1).bindSlot(ingredient).addSlotBackground(SLOT);
         int size = results.size();
         if (size == 1) {
-            slotDefinition.addItemSlot(i++, 118, 44);
+            bindChanceSlot(builder.addItemSlot(118, 44).bindSlot(results.getFirst()), chances.getFloat(0));
         } else {
-            for (int j = 0; j < size; j++) {
-                slotDefinition.addItemSlot(i++, j % 2 == 0 ? 118 : 137, 44 + j / 2 * -19);
+            for (int i = 0; i < size; i++) {
+                bindChanceSlot(
+                    builder.addItemSlot(i % 2 == 0 ? 118 : 137, 44 + i / 2 * -19).bindSlot(results.get(i)),
+                    chances.getFloat(i)
+                );
             }
         }
-        return i;
-    }
-
-    @Override
-    public int bindViewSlots(SlotFillContext slotFillContext) {
-        int i = 0;
-        slotFillContext.bindOptionalSlot(i++, ingredient, SLOT);
-        Iterator<SlotContent> resultIterator = results.iterator();
-        FloatListIterator chanceIterator = chances.iterator();
-        while (resultIterator.hasNext()) {
-            float chance = chanceIterator.nextFloat();
-            if (chance == 1) {
-                slotFillContext.bindOptionalSlot(i++, resultIterator.next(), SLOT);
-            } else {
-                bindChanceSlot(slotFillContext, i++, resultIterator.next(), chance);
-            }
-        }
-        return i;
     }
 
     @Override

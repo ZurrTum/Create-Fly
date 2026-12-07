@@ -71,11 +71,6 @@ public class DrainingCategory extends CreateCategory {
     }
 
     @Override
-    public int getSlotCount() {
-        return 3;
-    }
-
-    @Override
     public ItemStack getIcon() {
         return AllItems.ITEM_DRAIN.getDefaultInstance();
     }

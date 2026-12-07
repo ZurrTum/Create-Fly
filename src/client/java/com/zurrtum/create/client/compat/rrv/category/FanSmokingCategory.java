@@ -42,11 +42,6 @@ public class FanSmokingCategory extends CreateCategory {
     }
 
     @Override
-    public int getSlotCount() {
-        return 2;
-    }
-
-    @Override
     public ItemStack getIcon() {
         return AllItems.PROPELLER.getDefaultInstance();
     }

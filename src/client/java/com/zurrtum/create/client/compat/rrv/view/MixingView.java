@@ -2,8 +2,8 @@ package com.zurrtum.create.client.compat.rrv.view;
 
 import cc.cassian.rrv.api.client.RecipeScreenContext;
 import cc.cassian.rrv.api.recipe.ReliableClientRecipeType;
-import cc.cassian.rrv.common.recipe.inventory.RecipeViewMenu.SlotDefinition;
-import cc.cassian.rrv.common.recipe.inventory.RecipeViewMenu.SlotFillContext;
+import cc.cassian.rrv.api.recipe.SlotBuilder;
+import cc.cassian.rrv.api.recipe.SlotPlacementDefinition;
 import cc.cassian.rrv.common.recipe.inventory.SlotContent;
 import com.zurrtum.create.AllItems;
 import com.zurrtum.create.client.compat.rrv.CreateView;
@@ -91,57 +91,53 @@ public class MixingView extends CreateView {
     }
 
     @Override
-    protected int placeViewSlots(SlotDefinition slotDefinition) {
-        int i = 0;
-        for (int size = ingredients.size(), xOffset = size < 3 ? 8 + (3 - size) * 19 / 2 : 8, yOffset =
+    public void addSlots(SlotPlacementDefinition builder) {
+        for (int i = 0, size = ingredients.size(), xOffset = size < 3 ? 8 + (3 - size) * 19 / 2 : 8, yOffset =
              size <= 9 ? 51 : 60; i < size; i++) {
-            slotDefinition.addItemSlot(i, xOffset + i % 3 * 19, yOffset - i / 3 * 19);
+            builder.addItemSlot(xOffset + i % 3 * 19, yOffset - i / 3 * 19).bindSlot(ingredients.get(i))
+                .addSlotBackground(SLOT);
         }
-        int size = results.size();
-        int end = size - 1;
-        int y = size <= 4 ? 51 : 60;
-        for (int j = 0; j < end; j++) {
-            slotDefinition.addItemSlot(i++, j % 2 == 0 ? 128 : 147, y - 19 * (j / 2));
-        }
-        if (size % 2 != 0) {
-            slotDefinition.addItemSlot(i++, 138, y - 19 * (end / 2));
+        int allSize = results.size();
+        int size = chances.size();
+        int y = allSize <= 4 ? 51 : 60;
+        int i = 0;
+        if (allSize == size) {
+            for (int end = size - 1; i < end; i++) {
+                bindChanceSlot(
+                    addOutputSlot(builder, y, i),
+                    chances.getFloat(i)
+                );
+            }
+            bindChanceSlot(
+                addLastOutputSlot(builder, y, i),
+                chances.getFloat(i)
+            );
         } else {
-            slotDefinition.addItemSlot(i++, end % 2 == 0 ? 128 : 147, y - 19 * (end / 2));
+            for (; i < size; i++) {
+                bindChanceSlot(
+                    addOutputSlot(builder, y, i),
+                    chances.getFloat(i)
+                );
+            }
+            for (int end = allSize - 1; i < end; i++) {
+                addOutputSlot(builder, y, i).addSlotBackground(SLOT);
+            }
+            addLastOutputSlot(builder, y, i).addSlotBackground(SLOT);
         }
         if (burner != null) {
-            slotDefinition.addItemSlot(i++, 130, 81);
+            builder.addItemSlot(130, 81).bindSlot(burner);
         }
         if (cake != null) {
-            slotDefinition.addItemSlot(i++, 149, 81);
+            builder.addItemSlot(149, 81).bindSlot(cake);
         }
-        return i;
     }
 
-    @Override
-    protected int bindViewSlots(SlotFillContext slotFillContext) {
-        int i = 0;
-        for (int size = ingredients.size(); i < size; i++) {
-            slotFillContext.bindOptionalSlot(i, ingredients.get(i), SLOT);
-        }
-        int j = 0;
-        for (int size = chances.size(); j < size; j++) {
-            float chance = chances.getFloat(j);
-            if (chance == 1) {
-                slotFillContext.bindOptionalSlot(i++, results.get(j), SLOT);
-            } else {
-                bindChanceSlot(slotFillContext, i++, results.get(j), chance);
-            }
-        }
-        for (int size = results.size(); j < size; j++) {
-            slotFillContext.bindOptionalSlot(i++, results.get(j), SLOT);
-        }
-        if (burner != null) {
-            slotFillContext.bindSlot(i++, burner);
-        }
-        if (cake != null) {
-            slotFillContext.bindSlot(i++, cake);
-        }
-        return i;
+    private SlotBuilder addOutputSlot(SlotPlacementDefinition builder, int y, int i) {
+        return builder.addItemSlot(i % 2 == 0 ? 128 : 147, y - 19 * (i / 2)).bindSlot(results.get(i));
+    }
+
+    private SlotBuilder addLastOutputSlot(SlotPlacementDefinition builder, int y, int i) {
+        return builder.addItemSlot(i % 2 == 0 ? 138 : 147, y - 19 * (i / 2)).bindSlot(results.get(i));
     }
 
     @Override

@@ -31,11 +31,6 @@ public class SandPaperPolishingCategory extends CreateCategory {
     }
 
     @Override
-    public int getSlotCount() {
-        return 2;
-    }
-
-    @Override
     public ItemStack getIcon() {
         return AllItems.SAND_PAPER.getDefaultInstance();
     }

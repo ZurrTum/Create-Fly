@@ -2,8 +2,8 @@ package com.zurrtum.create.client.compat.rrv.view;
 
 import cc.cassian.rrv.api.client.RecipeScreenContext;
 import cc.cassian.rrv.api.recipe.ReliableClientRecipeType;
-import cc.cassian.rrv.common.recipe.inventory.RecipeViewMenu.SlotDefinition;
-import cc.cassian.rrv.common.recipe.inventory.RecipeViewMenu.SlotFillContext;
+import cc.cassian.rrv.api.recipe.SlotBuilder;
+import cc.cassian.rrv.api.recipe.SlotPlacementDefinition;
 import cc.cassian.rrv.common.recipe.inventory.SlotContent;
 import com.zurrtum.create.AllItemTags;
 import com.zurrtum.create.client.compat.rrv.CreateView;
@@ -15,13 +15,11 @@ import com.zurrtum.create.content.kinetics.deployer.ItemApplicationRecipe;
 import com.zurrtum.create.content.processing.recipe.ProcessingOutput;
 import it.unimi.dsi.fastutil.floats.FloatArrayList;
 import it.unimi.dsi.fastutil.floats.FloatList;
-import it.unimi.dsi.fastutil.floats.FloatListIterator;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.resources.Identifier;
 import org.joml.Matrix3x2f;
 
 import java.util.ArrayList;
-import java.util.Iterator;
 import java.util.List;
 
 public class DeployingView extends CreateView {
@@ -78,40 +76,20 @@ public class DeployingView extends CreateView {
     }
 
     @Override
-    public int placeViewSlots(SlotDefinition slotDefinition) {
-        int i = 0;
-        slotDefinition.addItemSlot(i++, 51, 7);
-        slotDefinition.addItemSlot(i++, 27, 53);
+    public void addSlots(SlotPlacementDefinition builder) {
+        SlotBuilder slotBuilder = builder.addItemSlot(51, 7).bindSlot(ingredient).addSlotBackground(SLOT);
+        if (keepHeldItem) {
+            slotBuilder.addAdditionalStackModifier(NOT_CONSUMED);
+        }
+        builder.addItemSlot(27, 53).bindSlot(target).addSlotBackground(SLOT);
         int size = results.size();
         if (size == 1) {
-            slotDefinition.addItemSlot(i++, 132, 53);
+            bindChanceSlot(builder.addItemSlot(132, 53).bindSlot(results.getFirst()), chances.getFloat(0));
         } else {
-            for (int j = 0; j < size; j++) {
-                slotDefinition.addItemSlot(i++, j % 2 == 0 ? 122 : 141, 53 + j / 2 * -19);
+            for (int i = 0; i < size; i++) {
+                bindChanceSlot(builder.addItemSlot(i % 2 == 0 ? 122 : 141, 53 + i / 2 * -19), chances.getFloat(i));
             }
         }
-        return i;
-    }
-
-    @Override
-    public int bindViewSlots(SlotFillContext slotFillContext) {
-        int i = 0;
-        if (keepHeldItem) {
-            slotFillContext.addAdditionalStackModifier(i, NOT_CONSUMED);
-        }
-        slotFillContext.bindOptionalSlot(i++, ingredient, SLOT);
-        slotFillContext.bindOptionalSlot(i++, target, SLOT);
-        Iterator<SlotContent> resultIterator = results.iterator();
-        FloatListIterator chanceIterator = chances.iterator();
-        while (resultIterator.hasNext()) {
-            float chance = chanceIterator.nextFloat();
-            if (chance == 1) {
-                slotFillContext.bindOptionalSlot(i++, resultIterator.next(), SLOT);
-            } else {
-                bindChanceSlot(slotFillContext, i++, resultIterator.next(), chance);
-            }
-        }
-        return i;
     }
 
     @Override
