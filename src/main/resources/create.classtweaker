@@ -31,7 +31,9 @@ accessible field net/minecraft/client/gui/components/CommandSuggestions suggesti
 accessible field net/minecraft/client/gui/components/debug/DebugScreenEntries ENTRIES_BY_ID Ljava/util/Map;
 accessible field net/minecraft/client/gui/components/EditBox font Lnet/minecraft/client/gui/Font;
 accessible field net/minecraft/client/gui/components/EditBox highlightPos I
+accessible field net/minecraft/client/gui/components/EditBox preeditOverlay Lnet/minecraft/client/gui/components/IMEPreeditOverlay;
 accessible field net/minecraft/client/gui/components/EditBox value Ljava/lang/String;
+accessible field net/minecraft/client/gui/components/IMEPreeditOverlay inputHeight I
 accessible field net/minecraft/client/gui/Font provider Lnet/minecraft/client/gui/Font$Provider;
 accessible field net/minecraft/client/gui/Font random Lnet/minecraft/util/RandomSource;
 accessible field net/minecraft/client/gui/GuiGraphicsExtractor guiRenderState Lnet/minecraft/client/renderer/state/gui/GuiRenderState;

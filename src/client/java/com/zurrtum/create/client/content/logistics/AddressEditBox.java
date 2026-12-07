@@ -9,10 +9,12 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.EditBox;
+import net.minecraft.client.gui.components.IMEPreeditOverlay;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.client.input.MouseButtonInfo;
+import net.minecraft.client.input.PreeditEvent;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.Mth;
 import org.jspecify.annotations.Nullable;
@@ -25,6 +27,7 @@ public class AddressEditBox extends EditBox {
     private final DestinationSuggestions destinationSuggestions;
     private final Consumer<String> mainResponder;
     private String prevValue = "=)";
+    private IMEPreeditOverlay emptyOverlay;
 
     public AddressEditBox(Screen screen, Font pFont, int pX, int pY, int pWidth, int pHeight, boolean anchorToBottom) {
         this(screen, pFont, pX, pY, pWidth, pHeight, anchorToBottom, null);
@@ -41,6 +44,7 @@ public class AddressEditBox extends EditBox {
         @Nullable String localAddress
     ) {
         super(pFont, pX, pY, pWidth, pHeight, Component.empty());
+        emptyOverlay = new EmptyPreeditOverlay(pFont, this::canConsumeInput, 10);
         destinationSuggestions = AddressEditBoxHelper.createSuggestions(screen, this, anchorToBottom, localAddress);
         destinationSuggestions.setAllowSuggestions(true);
         destinationSuggestions.updateCommandInfo();
@@ -59,6 +63,12 @@ public class AddressEditBox extends EditBox {
         setFocused(false);
         mouseClicked(new MouseButtonEvent(0, 0, new MouseButtonInfo(InputConstants.MOUSE_BUTTON_LEFT, 0)), false);
         setMaxLength(25);
+    }
+
+    @Override
+    public boolean preeditUpdated(final @Nullable PreeditEvent event) {
+        preeditOverlay = event != null ? new IMEPreeditOverlay(event, font, 10) : emptyOverlay;
+        return true;
     }
 
     @Override
@@ -114,6 +124,7 @@ public class AddressEditBox extends EditBox {
         super.setFocused(focused);
     }
 
+    @SuppressWarnings("DataFlowIssue")
     @Override
     public void extractWidgetRenderState(
         GuiGraphicsExtractor pGuiGraphics,
@@ -122,6 +133,9 @@ public class AddressEditBox extends EditBox {
         float pPartialTick
     ) {
         super.extractWidgetRenderState(pGuiGraphics, pMouseX, pMouseY, pPartialTick);
+        if (isVisible() && preeditOverlay == emptyOverlay) {
+            pGuiGraphics.setPreeditOverlay(null);
+        }
         destinationSuggestions.extractRenderState(pGuiGraphics, pMouseX, pMouseY);
 
         if (!destinationSuggestions.isEmpty()) {
