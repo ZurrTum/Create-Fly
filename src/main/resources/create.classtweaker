@@ -284,3 +284,5 @@ accessible field net/minecraft/client/renderer/block/BlockModelLighter cache Lne
 accessible field net/minecraft/client/renderer/block/BlockModelLighter scratchPos Lnet/minecraft/core/BlockPos$MutableBlockPos;
 accessible field net/minecraft/tags/TagEntry tag Z
 accessible field net/minecraft/tags/TagEntry id Lnet/minecraft/resources/Identifier;
+accessible field net/minecraft/client/gui/components/EditBox preeditOverlay Lnet/minecraft/client/gui/components/IMEPreeditOverlay;
+accessible field net/minecraft/client/gui/components/IMEPreeditOverlay inputHeight I

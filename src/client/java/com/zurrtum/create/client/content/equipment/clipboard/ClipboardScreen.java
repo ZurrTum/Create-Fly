@@ -16,6 +16,7 @@ import com.zurrtum.create.infrastructure.component.ClipboardType;
 import com.zurrtum.create.infrastructure.packet.c2s.ClipboardEditPacket;
 import it.unimi.dsi.fastutil.ints.IntArrayList;
 import it.unimi.dsi.fastutil.ints.IntList;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.StringSplitter;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -589,27 +590,22 @@ public class ClipboardScreen extends AbstractSimiScreen {
     }
 
     private void renderCursor(GuiGraphicsExtractor graphics, Pos2i pCursorPos, boolean pIsEndOfText) {
+        Pos2i pos = convertLocalToScreen(pCursorPos);
+        int x = pos.x;
+        int y = pos.y;
         if (frameTick / 6 % 2 == 0) {
-            Pos2i pos = convertLocalToScreen(pCursorPos);
-            int x = pos.x;
-            int y = pos.y;
             if (!pIsEndOfText) {
                 graphics.fill(x, y - 1, x + 1, y + 9, -16777216);
             } else {
                 graphics.text(font, "_", x, y, 0xFF000000, false);
             }
-            if (preeditOverlay != null) {
-                submitPreeditOverlay(graphics, preeditOverlay, x, y);
-            }
-        } else if (preeditOverlay != null) {
-            Pos2i pos = convertLocalToScreen(pCursorPos);
-            submitPreeditOverlay(graphics, preeditOverlay, pos.x, pos.y);
         }
-    }
-
-    private static void submitPreeditOverlay(GuiGraphicsExtractor graphics, IMEPreeditOverlay overlay, int x, int y) {
-        overlay.updateInputPosition(x, y);
-        graphics.setPreeditOverlay(overlay);
+        if (preeditOverlay != null) {
+            preeditOverlay.updateInputPosition(x, y);
+            graphics.setPreeditOverlay(preeditOverlay);
+        } else {
+            Minecraft.getInstance().textInputManager().setTextInputArea(x - 2, y + 17, x + 3, y + 25);
+        }
     }
 
     private void renderHighlight(GuiGraphicsExtractor graphics, Rect2i[] pSelected) {
