@@ -17,14 +17,17 @@ import com.zurrtum.create.infrastructure.component.ClipboardType;
 import com.zurrtum.create.infrastructure.packet.c2s.ClipboardEditPacket;
 import it.unimi.dsi.fastutil.ints.IntArrayList;
 import it.unimi.dsi.fastutil.ints.IntList;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.StringSplitter;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.components.IMEPreeditOverlay;
 import net.minecraft.client.gui.font.TextFieldHelper;
 import net.minecraft.client.gui.screens.inventory.PageButton;
 import net.minecraft.client.input.CharacterEvent;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
+import net.minecraft.client.input.PreeditEvent;
 import net.minecraft.client.multiplayer.ClientPacketListener;
 import net.minecraft.client.renderer.Rect2i;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
@@ -67,6 +70,7 @@ public class ClipboardScreen extends AbstractSimiScreen {
 
     @Nullable DisplayCache displayCache = DisplayCache.EMPTY;
     TextFieldHelper editContext;
+    @Nullable IMEPreeditOverlay preeditOverlay;
 
     IconButton closeBtn;
     @Nullable IconButton clearBtn;
@@ -369,6 +373,16 @@ public class ClipboardScreen extends AbstractSimiScreen {
     }
 
     @Override
+    public boolean preeditUpdated(@Nullable PreeditEvent event) {
+        if (event != null) {
+            preeditOverlay = new IMEPreeditOverlay(event, font, 10);
+        } else {
+            preeditOverlay = null;
+        }
+        return true;
+    }
+
+    @Override
     public void removed() {
         if (editingIndex != -1) {
             minecraft.onTextInputFocusChange(this, false);
@@ -577,14 +591,21 @@ public class ClipboardScreen extends AbstractSimiScreen {
     }
 
     private void renderCursor(GuiGraphicsExtractor graphics, Pos2i pCursorPos, boolean pIsEndOfText) {
-        if (frameTick / 6 % 2 != 0) {
-            return;
+        Pos2i pos = convertLocalToScreen(pCursorPos);
+        int x = pos.x;
+        int y = pos.y;
+        if (frameTick / 6 % 2 == 0) {
+            if (!pIsEndOfText) {
+                graphics.fill(x, y - 1, x + 1, y + 9, -16777216);
+            } else {
+                graphics.text(font, "_", x, y, 0xFF000000, false);
+            }
         }
-        pCursorPos = convertLocalToScreen(pCursorPos);
-        if (!pIsEndOfText) {
-            graphics.fill(pCursorPos.x, pCursorPos.y - 1, pCursorPos.x + 1, pCursorPos.y + 9, -16777216);
+        if (preeditOverlay != null) {
+            preeditOverlay.updateInputPosition(x, y);
+            graphics.setPreeditOverlay(preeditOverlay);
         } else {
-            graphics.text(font, "_", pCursorPos.x, pCursorPos.y, 0xFF000000, false);
+            Minecraft.getInstance().textInputManager().setTextInputArea(x, y + 14, x + 1, y + 23);
         }
     }
 
