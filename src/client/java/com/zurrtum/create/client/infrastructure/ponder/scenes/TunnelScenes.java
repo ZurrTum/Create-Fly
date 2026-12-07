@@ -82,6 +82,12 @@ public class TunnelScenes {
         scene.world().showSection(util.select().position(2, 2, 2), Direction.DOWN);
         scene.idle(10);
         scene.world().cycleBlockProperty(util.grid().at(2, 1, 2), BeltBlock.CASING);
+        scene.world().modifyBlockEntityNBT(
+            util.select().position(2, 1, 2),
+            BeltBlockEntity.class,
+            nbt -> nbt.store("Casing", BeltBlockEntity.CasingType.CODEC, BeltBlockEntity.CasingType.ANDESITE),
+            true
+        );
 
         scene.overlay().showText(60).attachKeyFrame()
             .pointAt(util.vector().blockSurface(util.grid().at(2, 2, 2), Direction.NORTH)).placeNearTarget()
@@ -155,6 +161,12 @@ public class TunnelScenes {
         scene.world().showSection(util.select().position(3, 2, 2), Direction.DOWN);
         scene.idle(10);
         scene.world().cycleBlockProperty(util.grid().at(3, 1, 2), BeltBlock.CASING);
+        scene.world().modifyBlockEntityNBT(
+            util.select().position(3, 1, 2),
+            BeltBlockEntity.class,
+            nbt -> nbt.store("Casing", BeltBlockEntity.CasingType.CODEC, BeltBlockEntity.CasingType.BRASS),
+            true
+        );
         scene.idle(10);
 
         BlockPos tunnelPos = util.grid().at(3, 2, 2);
