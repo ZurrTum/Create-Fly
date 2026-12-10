@@ -25,6 +25,7 @@ import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.vehicle.minecart.AbstractMinecart;
 import net.minecraft.world.entity.vehicle.minecart.MinecartFurnace;
+import net.minecraft.world.entity.vehicle.minecart.NewMinecartBehavior;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.RailShape;
@@ -83,7 +84,7 @@ public class CartAssemblerBlockEntity extends SmartBlockEntity {
             assemble(level, worldPosition, cart);
         }
         if (action.shouldDisassemble()) {
-            disassemble(level, worldPosition, cart);
+            disassemble(level, worldPosition, cart, action == CartAssemblerBlock.CartAssemblerAction.DISASSEMBLE_BRAKE);
         }
         if (action == CartAssemblerBlock.CartAssemblerAction.ASSEMBLE_ACCELERATE) {
             if (cart.getDeltaMovement().length() > 1 / 128.0f) {
@@ -186,7 +187,7 @@ public class CartAssemblerBlockEntity extends SmartBlockEntity {
         }
     }
 
-    protected void disassemble(Level world, BlockPos pos, AbstractMinecart cart) {
+    protected void disassemble(Level world, BlockPos pos, AbstractMinecart cart, boolean brake) {
         if (cart.getPassengers().isEmpty()) {
             return;
         }
@@ -197,6 +198,12 @@ public class CartAssemblerBlockEntity extends SmartBlockEntity {
         UUID couplingId = contraption.getCouplingId();
 
         if (couplingId == null) {
+            // Experimental minecarts can leave the assembler before this block entity ticks.
+            if (brake && AbstractMinecart.useExperimentalMovement(world) && !cart.blockPosition().equals(pos)) {
+                cart.setPos(Vec3.atBottomCenterOf(pos).add(0, NewMinecartBehavior.ON_RAIL_Y_OFFSET, 0));
+                cart.setDeltaMovement(Vec3.ZERO);
+                cart.positionRider(contraption);
+            }
             contraption.yaw = CartAssemblerBlock.getHorizontalDirection(getBlockState()).toYRot();
             disassembleCart(cart);
             return;
