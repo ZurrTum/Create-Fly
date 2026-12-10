@@ -316,7 +316,7 @@ public class DeployerMovementBehaviour extends MovementBehaviour {
     }
 
     @Nullable
-    private DeployerPlayer getPlayer(MovementContext context) {
+    static DeployerPlayer getPlayer(MovementContext context) {
         if (!(context.temporaryData instanceof DeployerPlayer) && context.world instanceof ServerLevel) {
             RegistryAccess registryManager = context.world.registryAccess();
             UUID owner = context.blockEntityData.read("Owner", UUIDUtil.CODEC).orElse(null);
