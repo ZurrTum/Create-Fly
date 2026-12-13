@@ -151,8 +151,8 @@ public class OrientedContraptionEntity extends AbstractContraptionEntity {
 
         view.read("InitialOrientation", Direction.CODEC).ifPresent(this::setInitialOrientation);
 
-        yaw = view.getFloatOr("Yaw", 0);
-        pitch = view.getFloatOr("Pitch", 0);
+        targetYaw = prevYaw = yaw = view.getFloatOr("Yaw", getInitialYaw());
+        prevPitch = pitch = view.getFloatOr("Pitch", 0);
         manuallyPlaced = view.getBooleanOr("Placed", false);
 
         float forceYaw = view.getFloatOr("ForceYaw", -1);
@@ -162,7 +162,7 @@ public class OrientedContraptionEntity extends AbstractContraptionEntity {
 
         view.read("CachedMotion", Vec3.CODEC).ifPresent(motion -> {
             motionBeforeStall = motion;
-            if (!motionBeforeStall.equals(Vec3.ZERO)) {
+            if (!spawnPacket && !motionBeforeStall.equals(Vec3.ZERO)) {
                 targetYaw = prevYaw = yaw += yawFromVector(motionBeforeStall);
             }
             setDeltaMovement(Vec3.ZERO);
@@ -194,14 +194,6 @@ public class OrientedContraptionEntity extends AbstractContraptionEntity {
 
         if (getCouplingId() != null) {
             view.store("OnCoupling", UUIDUtil.CODEC, getCouplingId());
-        }
-    }
-
-    @Override
-    public void onSyncedDataUpdated(EntityDataAccessor<?> key) {
-        super.onSyncedDataUpdated(key);
-        if (INITIAL_ORIENTATION.equals(key) && isInitialOrientationPresent() && !manuallyPlaced) {
-            startAtInitialYaw();
         }
     }
 
