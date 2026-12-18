@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "id": "milk",
+  "version": "//version//",
+  "name": "Milk Lib",
+  "description": "//description//",
+  "icon": "assets/milk/icon.png",
+  "mixins": [
+    "milk.mixins.json",
+    "dripstone_fluid_lib.mixins.json"
+  ],
+  "accessWidener": "milk.accesswidener",
+  "entrypoints": {
+    "main": [
+      "io.github.tropheusj.milk.Milk"
+    ],
+    "client": [
+      "io.github.tropheusj.milk.MilkClient"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "fabric": ">=0.102.0+1.21",
+    "minecraft": [
+      "1.21",
+      "1.21.1"
+    ],
+    "java": ">=21"
+  }
+}

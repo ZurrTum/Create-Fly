@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "id": "registrate-fabric",
+  "version": "1.6.0",
+  "name": "Registrate for Fabric",
+  "description": "//description//",
+
+  "icon": "assets/registrate-fabric/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "client": [
+      "com.tterrag.registrate.fabric.ClientInit"
+    ],
+    "preLaunch": [
+      "com.llamalad7.mixinextras.MixinExtrasBootstrap::init"
+    ]
+  },
+  "mixins": [
+    "registrate_fabric.mixins.json"
+  ],
+  "accessWidener": "registrate_fabric.accesswidener",
+  "depends": {
+	"minecraft": [
+      "1.21",
+      "1.21.1"
+    ],
+    "fabricloader": ">=0.16.0",
+    "fabric-api": ">=0.100.7+1.21"
+  },
+  "custom": {
+    "modmenu": {
+      "badges": [
+        "library"
+      ]
+    }
+  }
+}

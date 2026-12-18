@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "template",
+  "version": "${version}",
+  "name": "TEMPLATE",
+  "description": "TEMPLATE",
+  "depends": {
+    "fabricloader": ">=${loader_version}",
+    "fabric": ">=${fabric_version}",
+    "minecraft": "${minecraft_dependency}",
+    "java": ">=21"
+  },
+  "custom": {
+    "modmenu": {
+      "parent": {
+        "id": "createnavport",
+        "name": "Create Navport",
+        "description": "//discription here//",
+  	"icon": "assets/createnavport/logo.png"
+      }
+    }
+  }
+}
