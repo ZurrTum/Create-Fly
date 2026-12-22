@@ -195,7 +195,7 @@ public class CogWheelBlock extends AbstractSimpleShaftBlock implements ICogWheel
 
     @Override
     public BlockState getStateForPlacement(BlockPlaceContext context) {
-        boolean shouldWaterlog = context.getLevel().getFluidState(context.getClickedPos()).getType() == Fluids.WATER;
+        boolean shouldWaterlog = context.getLevel().getFluidState(context.getClickedPos()).isSourceOfType(Fluids.WATER);
         return defaultBlockState().setValue(AXIS, getAxisForPlacement(context))
             .setValue(BlockStateProperties.WATERLOGGED, shouldWaterlog);
     }

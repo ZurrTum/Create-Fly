@@ -62,12 +62,12 @@ public class GlassFluidPipeBlock extends AxisPipeBlock implements IBE<StraightPi
         FluidState ifluidstate = context.getLevel().getFluidState(context.getClickedPos());
         BlockState state = super.getStateForPlacement(context);
         return state == null ? null :
-            state.setValue(BlockStateProperties.WATERLOGGED, ifluidstate.getType() == Fluids.WATER);
+            state.setValue(BlockStateProperties.WATERLOGGED, ifluidstate.isSourceOfType(Fluids.WATER));
     }
 
     @Override
     public FluidState getFluidState(BlockState state) {
-        return state.getValue(BlockStateProperties.WATERLOGGED) ? Fluids.WATER.getSource(false) :
+        return state.getValue(BlockStateProperties.WATERLOGGED) ? Fluids.WATER.getSource() :
             Fluids.EMPTY.defaultFluidState();
     }
 

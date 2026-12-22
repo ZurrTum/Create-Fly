@@ -106,13 +106,19 @@ public class LayerPattern {
         }
 
         public static class Builder {
-            private static final RuleTest STONE_ORE_REPLACEABLES = RuleTest.either(
-                new TagMatchTest(BlockTags.HEIGHT_SPECIFIC_ORE_REPLACEABLES),
+            private static RuleTest heightSpecific(RuleTest height, RuleTest replaceables) {
+                RuleTest heightSpecific = new TagMatchTest(BlockTags.HEIGHT_SPECIFIC_ORE_REPLACEABLES);
+                return RuleTest.anyOf(
+                    RuleTest.allOf(heightSpecific, height),
+                    RuleTest.allOf(RuleTest.not(heightSpecific), replaceables)
+                );
+            }
+
+            private static final RuleTest STONE_ORE_REPLACEABLES = heightSpecific(
                 HeightMatchTest.min(0),
                 new TagMatchTest(BlockTags.STONE_ORE_REPLACEABLES)
             );
-            private static final RuleTest DEEPSLATE_ORE_REPLACEABLES = RuleTest.either(
-                new TagMatchTest(BlockTags.HEIGHT_SPECIFIC_ORE_REPLACEABLES),
+            private static final RuleTest DEEPSLATE_ORE_REPLACEABLES = heightSpecific(
                 HeightMatchTest.max(8),
                 new TagMatchTest(BlockTags.DEEPSLATE_ORE_REPLACEABLES)
             );

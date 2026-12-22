@@ -103,7 +103,7 @@ public class FlapDisplayBlock extends HorizontalKineticBlock implements IBE<Flap
         return updateColumn(
             level,
             clickedPos,
-            stateForPlacement.setValue(WATERLOGGED, ifluidstate.getType() == Fluids.WATER),
+            stateForPlacement.setValue(WATERLOGGED, ifluidstate.isSourceOfType(Fluids.WATER)),
             true
         );
     }
@@ -318,7 +318,7 @@ public class FlapDisplayBlock extends HorizontalKineticBlock implements IBE<Flap
 
     @Override
     public FluidState getFluidState(BlockState state) {
-        return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource(false) : Fluids.EMPTY.defaultFluidState();
+        return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource() : Fluids.EMPTY.defaultFluidState();
     }
 
     protected boolean canConnect(BlockState state, BlockState other) {

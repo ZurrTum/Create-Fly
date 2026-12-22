@@ -102,12 +102,11 @@ public class SchematicItem extends Item {
     }
 
     public static StructureTemplate loadSchematic(Level level, ItemStack blueprint) {
-        StructureTemplate t = new StructureTemplate();
         String owner = blueprint.get(AllDataComponents.SCHEMATIC_OWNER);
         String schematic = blueprint.get(AllDataComponents.SCHEMATIC_FILE);
 
         if (owner == null || schematic == null || !schematic.endsWith(".nbt")) {
-            return t;
+            return StructureTemplate.EMPTY;
         }
 
         Path dir;
@@ -124,7 +123,7 @@ public class SchematicItem extends Item {
 
         Path path = dir.resolve(file).normalize();
         if (!path.startsWith(dir)) {
-            return t;
+            return StructureTemplate.EMPTY;
         }
 
         try (DataInputStream stream = new DataInputStream(new BufferedInputStream(new GZIPInputStream(Files.newInputStream(path,
@@ -132,12 +131,11 @@ public class SchematicItem extends Item {
         ))))) {
             CompoundTag nbt = NbtIo.read(stream, NbtAccounter.create(0x20000000L));
             CompoundTag updated = updateToCurrentVersion(nbt, clientSide, dir, path);
-            t.load(level.holderLookup(Registries.BLOCK), updated);
+            return StructureTemplate.load(level.holderLookup(Registries.BLOCK), updated);
         } catch (IOException e) {
             LOGGER.warn("Failed to read schematic", e);
+            return StructureTemplate.EMPTY;
         }
-
-        return t;
     }
 
     private static CompoundTag updateToCurrentVersion(CompoundTag nbt, boolean clientSide, Path dir, Path file) {

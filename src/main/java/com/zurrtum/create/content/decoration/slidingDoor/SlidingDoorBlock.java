@@ -1,5 +1,6 @@
 package com.zurrtum.create.content.decoration.slidingDoor;
 
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import com.zurrtum.create.AllBlockEntityTypes;
 import com.zurrtum.create.content.equipment.wrench.IWrenchable;
 import com.zurrtum.create.foundation.block.IBE;
@@ -16,7 +17,6 @@ import net.minecraft.world.level.*;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.DoorBlock;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
@@ -35,12 +35,11 @@ import java.util.function.Supplier;
 public class SlidingDoorBlock extends DoorBlock implements IWrenchable, IBE<SlidingDoorBlockEntity> {
 
     public static final Supplier<BlockSetType> TRAIN_SET_TYPE = () -> new BlockSetType(
-        "create:train",
         true,
         true,
         true,
         BlockSetType.PressurePlateSensitivity.EVERYTHING,
-        SoundType.NETHERITE_BLOCK,
+        BlockSoundSets.NETHERITE_BLOCK,
         SoundEvents.IRON_DOOR_CLOSE,
         SoundEvents.IRON_DOOR_OPEN,
         SoundEvents.IRON_TRAPDOOR_CLOSE,
@@ -52,12 +51,11 @@ public class SlidingDoorBlock extends DoorBlock implements IWrenchable, IBE<Slid
     );
 
     public static final Supplier<BlockSetType> GLASS_SET_TYPE = () -> new BlockSetType(
-        "create:glass",
         true,
         true,
         true,
         BlockSetType.PressurePlateSensitivity.EVERYTHING,
-        SoundType.GLASS,
+        BlockSoundSets.GLASS,
         SoundEvents.IRON_DOOR_CLOSE,
         SoundEvents.IRON_DOOR_OPEN,
         SoundEvents.IRON_TRAPDOOR_CLOSE,
@@ -68,12 +66,11 @@ public class SlidingDoorBlock extends DoorBlock implements IWrenchable, IBE<Slid
         SoundEvents.STONE_BUTTON_CLICK_ON
     );
     public static final Supplier<BlockSetType> STONE_SET_TYPE = () -> new BlockSetType(
-        "create:stone",
         true,
         true,
         true,
         BlockSetType.PressurePlateSensitivity.EVERYTHING,
-        SoundType.STONE,
+        BlockSoundSets.STONE,
         SoundEvents.IRON_DOOR_CLOSE,
         SoundEvents.IRON_DOOR_OPEN,
         SoundEvents.IRON_TRAPDOOR_CLOSE,

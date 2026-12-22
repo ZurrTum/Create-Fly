@@ -273,7 +273,7 @@ public class ServerFactoryPanelBehaviour extends ServerFilteringBehaviour implem
         // Tell player
         player.sendOverlayMessage(Component.translatable("create.factory_panel.relocated")
             .withStyle(ChatFormatting.GREEN));
-        player.level().playSound(null, newPos.pos(), SoundEvents.COPPER_BREAK, SoundSource.BLOCKS, 1.0f, 1.0f);
+        player.level().playSound(null, newPos.pos(), SoundEvents.COPPER.breakSound().orElseThrow().value(), SoundSource.BLOCKS, 1.0f, 1.0f);
     }
 
     private void moveToSlot(PanelSlot slot) {

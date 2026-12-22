@@ -67,7 +67,7 @@ public class ToolboxBlock extends HorizontalDirectionalBlock implements SimpleWa
 
     @Override
     public FluidState getFluidState(BlockState state) {
-        return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource(false) : Fluids.EMPTY.defaultFluidState();
+        return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource() : Fluids.EMPTY.defaultFluidState();
     }
 
     @Override
@@ -201,7 +201,7 @@ public class ToolboxBlock extends HorizontalDirectionalBlock implements SimpleWa
     public BlockState getStateForPlacement(BlockPlaceContext context) {
         FluidState ifluidstate = context.getLevel().getFluidState(context.getClickedPos());
         return super.getStateForPlacement(context).setValue(FACING, context.getHorizontalDirection().getOpposite())
-            .setValue(WATERLOGGED, ifluidstate.getType() == Fluids.WATER);
+            .setValue(WATERLOGGED, ifluidstate.isSourceOfType(Fluids.WATER));
     }
 
     @Override

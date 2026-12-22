@@ -1,5 +1,6 @@
 package com.zurrtum.create.foundation.blockEntity.behaviour.scrollValue;
 
+import com.zurrtum.create.catnip.math.MathHelper;
 import com.zurrtum.create.api.behaviour.BlockEntityBehaviour;
 import com.zurrtum.create.api.entity.FakePlayerHandler;
 import com.zurrtum.create.foundation.blockEntity.SmartBlockEntity;
@@ -7,7 +8,6 @@ import com.zurrtum.create.foundation.blockEntity.behaviour.BehaviourType;
 import com.zurrtum.create.foundation.blockEntity.behaviour.ValueSettings;
 import com.zurrtum.create.foundation.blockEntity.behaviour.ValueSettingsHandleBehaviour;
 import net.minecraft.core.Direction;
-import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.storage.ValueInput;
@@ -34,7 +34,7 @@ public class ServerScrollValueBehaviour extends BlockEntityBehaviour<SmartBlockE
     }
 
     public void setValue(int value) {
-        value = Mth.clamp(value, min, max);
+        value = MathHelper.clamp(value, min, max);
         if (value == this.value) {
             return;
         }

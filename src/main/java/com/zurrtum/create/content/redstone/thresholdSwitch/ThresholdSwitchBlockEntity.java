@@ -1,5 +1,6 @@
 package com.zurrtum.create.content.redstone.thresholdSwitch;
 
+import com.zurrtum.create.catnip.math.MathHelper;
 import com.zurrtum.create.AllBlockEntityTypes;
 import com.zurrtum.create.api.behaviour.BlockEntityBehaviour;
 import com.zurrtum.create.catnip.math.BlockFace;
@@ -17,7 +18,6 @@ import com.zurrtum.create.foundation.item.ItemHelper;
 import com.zurrtum.create.infrastructure.fluids.FluidInventory;
 import com.zurrtum.create.infrastructure.fluids.FluidStack;
 import net.minecraft.core.BlockPos;
-import net.minecraft.util.Mth;
 import net.minecraft.world.Clearable;
 import net.minecraft.world.Container;
 import net.minecraft.world.item.ItemStack;
@@ -199,7 +199,7 @@ public class ThresholdSwitchBlockEntity extends SmartBlockEntity implements Clea
             return;
         }
 
-        currentLevel = Mth.clamp(currentLevel, currentMinLevel, currentMaxLevel);
+        currentLevel = MathHelper.clamp(currentLevel, currentMinLevel, currentMaxLevel);
         changed = currentLevel != prevLevel;
 
         boolean previouslyPowered = redstoneState;

@@ -1,5 +1,6 @@
 package com.zurrtum.create.content.kinetics.belt;
 
+import com.zurrtum.create.catnip.math.MathHelper;
 import com.zurrtum.create.AllItemTags;
 import com.zurrtum.create.catnip.math.VecHelper;
 import com.zurrtum.create.foundation.fluid.FluidHelper;
@@ -9,7 +10,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Vec3i;
 import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.server.packs.resources.ResourceManagerReloadListener;
-import net.minecraft.util.Mth;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
@@ -82,7 +82,7 @@ public class BeltHelper {
 
         return pos.offset(
             offset * vec.getX(),
-            Mth.clamp(offset, 0, controller.beltLength - 1) * verticality,
+            MathHelper.clamp(offset, 0, controller.beltLength - 1) * verticality,
             offset * vec.getZ()
         );
     }

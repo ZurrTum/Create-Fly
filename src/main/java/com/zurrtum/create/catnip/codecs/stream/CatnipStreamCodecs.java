@@ -42,7 +42,10 @@ public interface CatnipStreamCodecs {
         tag -> (CompoundTag) tag
     );
     StreamCodec<ByteBuf, ListTag> COMPOUND_LIST_TAG = COMPOUND_AS_TAG.apply(ByteBufCodecs.collection(i -> new ListTag()));
-    StreamCodec<ByteBuf, BlockState> BLOCK_STATE = ByteBufCodecs.idMapper(Block.BLOCK_STATE_REGISTRY);
+    StreamCodec<ByteBuf, BlockState> BLOCK_STATE = ByteBufCodecs.idMapper(
+        Block.BLOCK_STATE_REGISTRY::byIdOrThrow,
+        Block.BLOCK_STATE_REGISTRY::getIdOrThrow
+    );
     StreamCodec<ByteBuf, BlockPos> NULLABLE_BLOCK_POS = CatnipStreamCodecBuilders.nullable(BlockPos.STREAM_CODEC);
     StreamCodec<ByteBuf, Direction.Axis> AXIS = CatnipStreamCodecBuilders.ofEnum(Direction.Axis.class);
     StreamCodec<ByteBuf, Mirror> MIRROR = CatnipStreamCodecBuilders.ofEnum(Mirror.class);

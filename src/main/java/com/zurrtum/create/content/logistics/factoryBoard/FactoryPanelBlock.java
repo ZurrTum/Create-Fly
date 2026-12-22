@@ -230,7 +230,8 @@ public class FactoryPanelBlock extends FaceAttachedHorizontalDirectionalBlock im
                     return;
                 }
                 player.sendOverlayMessage(Component.translatable("create.logistically_linked.connected"));
-                level.playSound(null, pos, soundType.getPlaceSound(), SoundSource.BLOCKS);
+                state.getSounds(level).placeSound()
+                    .ifPresent(sound -> level.playSound(null, pos, sound, SoundSource.BLOCKS));
                 if (player.isCreative()) {
                     return;
                 }

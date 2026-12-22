@@ -76,15 +76,15 @@ public class DrillBlockEntity extends BlockBreakingKineticBlockEntity {
         }
 
         if (inv != null) {
-            for (ItemStack stack : Block.getDrops(stateToBreak, sl, breakingPos, null)) {
+            for (ItemStack stack : Block.getDrops(stateToBreak, sl, breakingPos, null, null, ItemStack.EMPTY)) {
                 inv.handleInsertion(stack, Direction.UP, false);
             }
         } else if (blockEntityBelow instanceof HopperBlockEntity hbe) {
-            for (ItemStack stack : Block.getDrops(stateToBreak, sl, breakingPos, null)) {
+            for (ItemStack stack : Block.getDrops(stateToBreak, sl, breakingPos, null, null, ItemStack.EMPTY)) {
                 hbe.insertExist(stack);
             }
         } else if (blockEntityAbove instanceof ChuteBlockEntity chute && chute.getItemMotion() > 0) {
-            for (ItemStack stack : Block.getDrops(stateToBreak, sl, breakingPos, null)) {
+            for (ItemStack stack : Block.getDrops(stateToBreak, sl, breakingPos, null, null, ItemStack.EMPTY)) {
                 if (chute.getItem().isEmpty()) {
                     chute.setItem(stack, 0);
                 }

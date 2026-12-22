@@ -1,5 +1,6 @@
 package com.zurrtum.create.content.kinetics.crafter;
 
+import com.zurrtum.create.catnip.math.MathHelper;
 import com.zurrtum.create.*;
 import com.zurrtum.create.api.behaviour.BlockEntityBehaviour;
 import com.zurrtum.create.api.contraption.transformable.TransformableBlockEntity;
@@ -289,7 +290,7 @@ public class MechanicalCrafterBlockEntity extends KineticBlockEntity implements 
         if (getSpeed() == 0) {
             return 0;
         }
-        return Mth.clamp((int) Math.abs(getSpeed()), 4, 250);
+        return MathHelper.clamp((int) Math.abs(getSpeed()), 4, 250);
     }
 
     @Override

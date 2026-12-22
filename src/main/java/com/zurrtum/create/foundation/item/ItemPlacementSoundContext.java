@@ -1,5 +1,8 @@
 package com.zurrtum.create.foundation.item;
 
+import net.minecraft.core.Holder;
+import java.util.Optional;
+import net.minecraft.world.level.block.sounds.BlockSoundSet;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.sounds.SoundEvent;
@@ -15,7 +18,7 @@ import org.jspecify.annotations.Nullable;
 public class ItemPlacementSoundContext extends BlockPlaceContext {
     private final float volume;
     private final float pitch;
-    private final @Nullable SoundEvent sound;
+    private final @Nullable Holder<SoundEvent> sound;
 
     public ItemPlacementSoundContext(
         Level world,
@@ -25,7 +28,7 @@ public class ItemPlacementSoundContext extends BlockPlaceContext {
         BlockHitResult blockHitResult,
         float volume,
         float pitch,
-        @Nullable SoundEvent sound
+        @Nullable Holder<SoundEvent> sound
     ) {
         super(world, playerEntity, hand, itemStack, blockHitResult);
         this.volume = volume;
@@ -33,24 +36,23 @@ public class ItemPlacementSoundContext extends BlockPlaceContext {
         this.sound = sound;
     }
 
-    public ItemPlacementSoundContext(BlockPlaceContext context, float volume, float pitch, @Nullable SoundEvent sound) {
+    public ItemPlacementSoundContext(BlockPlaceContext context, float volume, float pitch, @Nullable Holder<SoundEvent> sound) {
         super(context);
         this.volume = volume;
         this.pitch = pitch;
         this.sound = sound;
     }
 
-    public float getVolume() {
-        return volume;
-    }
-
-    public float getPitch() {
-        return pitch;
-    }
-
-    @Nullable
-    public SoundEvent getSound() {
-        return sound;
+    public BlockSoundSet replaceSounds(BlockSoundSet sounds) {
+        return new BlockSoundSet(
+            volume,
+            pitch,
+            sounds.breakSound(),
+            sounds.stepSound(),
+            sound == null ? sounds.placeSound() : Optional.of(sound),
+            sounds.hitSound(),
+            sounds.fallSound()
+        );
     }
 
     public ItemPlacementSoundContext offset(BlockPos pos, Direction side) {

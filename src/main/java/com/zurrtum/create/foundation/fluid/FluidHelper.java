@@ -27,7 +27,6 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.material.FlowingFluid;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.material.Fluids;
@@ -44,11 +43,11 @@ public class FluidHelper {
     }
 
     public static boolean isWater(Fluid fluid) {
-        return convertToStill(fluid) == Fluids.WATER;
+        return fluid == Fluids.WATER;
     }
 
     public static boolean isLava(Fluid fluid) {
-        return convertToStill(fluid) == Fluids.LAVA;
+        return fluid == Fluids.LAVA;
     }
 
     public static boolean isSame(FluidStack fluidStack, FluidStack fluidStack2) {
@@ -59,9 +58,8 @@ public class FluidHelper {
         return fluidStack.getFluid() == fluid;
     }
 
-    @SuppressWarnings("deprecation")
     public static boolean isTag(Fluid fluid, TagKey<Fluid> tag) {
-        return fluid.is(tag);
+        return fluid.builtInRegistryHolder().is(tag);
     }
 
     public static boolean isTag(FluidState fluid, TagKey<Fluid> tag) {
@@ -105,20 +103,6 @@ public class FluidHelper {
         FluidStack copy = fs.copy();
         copy.setAmount(amount);
         return copy;
-    }
-
-    public static Fluid convertToFlowing(Fluid fluid) {
-        if (fluid instanceof FlowingFluid flowableFluid) {
-            return flowableFluid.getFlowing();
-        }
-        return fluid;
-    }
-
-    public static Fluid convertToStill(Fluid fluid) {
-        if (fluid instanceof FlowingFluid flowableFluid) {
-            return flowableFluid.getSource();
-        }
-        return fluid;
     }
 
     @Nullable

@@ -1,5 +1,6 @@
 package com.zurrtum.create.content.trains.track;
 
+import com.zurrtum.create.catnip.math.MathHelper;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import com.zurrtum.create.AllBlocks;
@@ -609,7 +610,7 @@ public class BezierConnection implements Iterable<BezierConnection.Segment> {
         Vec3[] samples = new Vec3[segCount];
 
         for (int i = 0; i < segCount; i++) {
-            float t = Mth.clamp((i + 0.5f) * lut[i] / segCount, 0, 1);
+            float t = MathHelper.clamp((i + 0.5f) * lut[i] / segCount, 0, 1);
             Vec3 result = VecHelper.bezier(end1, end2, finish1, finish2, t);
             Vec3 derivative = VecHelper.bezierDerivative(end1, end2, finish1, finish2, t).normalize();
             Vec3 faceNormal =

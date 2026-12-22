@@ -1,5 +1,7 @@
 package com.zurrtum.create.content.kinetics.press;
 
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
+import com.zurrtum.create.catnip.math.MathHelper;
 import com.zurrtum.create.AllSoundEvents;
 import com.zurrtum.create.catnip.math.VecHelper;
 import com.zurrtum.create.content.kinetics.belt.behaviour.BeltProcessingBehaviour;
@@ -17,7 +19,6 @@ import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.AABB;
@@ -103,9 +104,9 @@ public class PressingBehaviour extends BeltProcessingBehaviour {
         int runningTicks = Math.abs(this.runningTicks);
         float ticks = Mth.lerp(partialTicks, prevRunningTicks, runningTicks);
         if (runningTicks < CYCLE * 2 / 3) {
-            return (float) Mth.clamp(Math.pow(ticks / CYCLE * 2, 3), 0, 1);
+            return (float) MathHelper.clamp(Math.pow(ticks / CYCLE * 2, 3), 0, 1);
         }
-        return Mth.clamp((CYCLE - ticks) / CYCLE * 3, 0, 1);
+        return MathHelper.clamp((CYCLE - ticks) / CYCLE * 3, 0, 1);
     }
 
     public void start(Mode mode) {
@@ -183,7 +184,7 @@ public class PressingBehaviour extends BeltProcessingBehaviour {
                 applyOnBasin();
             }
 
-            if (level.getBlockState(worldPosition.below(2)).getSoundType() == SoundType.WOOL) {
+            if (level.getBlockState(worldPosition.below(2)).getSounds().filter(BlockSoundSets.WOOL::equals).isPresent()) {
                 AllSoundEvents.MECHANICAL_PRESS_ACTIVATION_ON_BELT.playOnServer(level, worldPosition);
             } else {
                 AllSoundEvents.MECHANICAL_PRESS_ACTIVATION.playOnServer(
@@ -265,7 +266,7 @@ public class PressingBehaviour extends BeltProcessingBehaviour {
         if (speed == 0) {
             return 0;
         }
-        return (int) Mth.lerp(Mth.clamp(Math.abs(speed) / 512.0f, 0, 1), 1, 60);
+        return (int) Mth.lerp(MathHelper.clamp(Math.abs(speed) / 512.0f, 0, 1), 1, 60);
     }
 
     protected void spawnParticles() {

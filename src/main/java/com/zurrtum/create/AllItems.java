@@ -1,5 +1,6 @@
 package com.zurrtum.create;
 
+import net.minecraft.core.dispenser.DispenseBehaviorIds;
 import com.zurrtum.create.content.contraptions.actors.roller.RollerBlockItem;
 import com.zurrtum.create.content.contraptions.bearing.BlankSailBlockItem;
 import com.zurrtum.create.content.contraptions.glue.SuperGlueItem;
@@ -60,7 +61,6 @@ import com.zurrtum.create.foundation.item.TagDependentIngredientItem;
 import com.zurrtum.create.foundation.item.UncontainableBlockItem;
 import net.minecraft.core.HolderSet;
 import net.minecraft.core.component.DataComponents;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.references.BlockItemId;
 import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvents;
@@ -1955,12 +1955,12 @@ public class AllItems {
         AllBlocks.COPYCAT_PANEL
     );
 
-    public static final BucketItem HONEY_BUCKET = AllFluidEntries.HONEY.bucket = (BucketItem) registerItem(
+    public static final BucketItem HONEY_BUCKET = (BucketItem) registerItem(
         AllItemIds.HONEY_BUCKET,
         AllFluids::honeyBucket,
         new Properties().craftRemainder(Items.BUCKET).stacksTo(1)
     );
-    public static final BucketItem CHOCOLATE_BUCKET = AllFluidEntries.CHOCOLATE.bucket = (BucketItem) registerItem(
+    public static final BucketItem CHOCOLATE_BUCKET = (BucketItem) registerItem(
         AllItemIds.CHOCOLATE_BUCKET,
         AllFluids::chocolateBucket,
         new Properties().craftRemainder(Items.BUCKET).stacksTo(1)
@@ -1975,6 +1975,7 @@ public class AllItems {
         GogglesItem::new,
         new Properties().stacksTo(1)
             .component(DataComponents.EQUIPPABLE, Equippable.builder(EquipmentSlot.HEAD).build())
+            .dispensed(DispenseBehaviorIds.EQUIPMENT)
     );
     public static final Item BRASS_HAND = registerItem(AllItemIds.BRASS_HAND);
     public static final Item ANDESITE_ALLOY = registerItem(AllItemIds.ANDESITE_ALLOY);
@@ -2287,17 +2288,15 @@ public class AllItems {
         CardboardSwordItem::new,
         new Properties().cookingFuel(AllFuelTimes.CARDBOARD).durability(AllToolMaterials.CARDBOARD.durability())
             .repairable(AllToolMaterials.CARDBOARD.repairItems())
-            .enchantable(AllToolMaterials.CARDBOARD.enchantmentValue()).component(
-                DataComponents.TOOL, new Tool(
+            .enchantable(AllToolMaterials.CARDBOARD.enchantmentValue()).delayedComponent(
+                DataComponents.TOOL, context -> new Tool(
                     List.of(
                         Rule.minesAndDrops(HolderSet.direct(Blocks.COBWEB.builtInRegistryHolder()), 15.0F),
                         Rule.overrideSpeed(
-                            BuiltInRegistries.acquireBootstrapRegistrationLookup(BuiltInRegistries.BLOCK)
-                                .getOrThrow(BlockTags.SWORD_INSTANTLY_MINES), Float.MAX_VALUE
+                            context.getOrThrow(BlockTags.SWORD_INSTANTLY_MINES), Float.MAX_VALUE
                         ),
                         Rule.overrideSpeed(
-                            BuiltInRegistries.acquireBootstrapRegistrationLookup(BuiltInRegistries.BLOCK)
-                                .getOrThrow(BlockTags.SWORD_EFFICIENT), 1.5F
+                            context.getOrThrow(BlockTags.SWORD_EFFICIENT), 1.5F
                         )
                     ), 1.0F, 2, false
                 )

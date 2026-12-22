@@ -2,8 +2,8 @@ package com.zurrtum.create.foundation.block;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.LevelReader;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSet;
 
 public interface SoundControlBlock {
-    SoundType getSoundGroup(LevelReader level, BlockPos pos);
+    BlockSoundSet getSoundGroup(LevelReader level, BlockPos pos);
 }

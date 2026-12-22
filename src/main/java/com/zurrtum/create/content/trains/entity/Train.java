@@ -1,5 +1,6 @@
 package com.zurrtum.create.content.trains.entity;
 
+import com.zurrtum.create.catnip.math.MathHelper;
 import com.mojang.serialization.*;
 import com.zurrtum.create.AllAdvancements;
 import com.zurrtum.create.Create;
@@ -424,7 +425,7 @@ public class Train {
         }
 
         if (!stalled && speedBeforeStall != null) {
-            speed = Mth.clamp(speedBeforeStall, -1, 1);
+            speed = MathHelper.clamp(speedBeforeStall, -1, 1);
             speedBeforeStall = null;
         }
 
@@ -809,7 +810,7 @@ public class Train {
         if (derailed) {
             return;
         }
-        speed = -Mth.clamp(speed, -0.5, 0.5);
+        speed = -MathHelper.clamp(speed, -0.5, 0.5);
         derailed = true;
         graph = null;
         status.crash();

@@ -117,7 +117,7 @@ public class DeployerHandler {
 
         if (held.getItem() instanceof BucketItem bucketItem) {
             Fluid fluid = bucketItem.content;
-            if (fluid != Fluids.EMPTY && world.getFluidState(targetPos).getType() == fluid) {
+            if (fluid != Fluids.EMPTY && world.getFluidState(targetPos).isSourceOfType(fluid)) {
                 return false;
             }
         }
@@ -296,7 +296,7 @@ public class DeployerHandler {
                 before = blockBreakingProgress.getValue();
             }
             progress += before;
-            level.playSound(null, clickedPos, clickedState.getSoundType().getHitSound(), SoundSource.NEUTRAL, 0.25f, 1);
+            BlockHelper.playHitSound(level, clickedPos, clickedState, SoundSource.NEUTRAL);
 
             if (progress >= 1) {
                 tryHarvestBlock(player, player.getInteractionManager(), clickedPos);
@@ -469,7 +469,7 @@ public class DeployerHandler {
             blockstate.getBlock().playerWillDestroy(world, pos, blockstate, player.cast());
             if (!world.setBlock(
                 pos,
-                world.getFluidState(pos).getType().defaultFluidState().createLegacyBlock(),
+                world.getFluidState(pos).createLegacyBlock(),
                 world.isClientSide() ? 11 : 3
             )) {
                 return true;
@@ -483,7 +483,7 @@ public class DeployerHandler {
 
         net.minecraft.world.level.block.Block.getDrops(blockstate, world, pos, blockEntity, player.cast(), prevHeldItem)
             .forEach(item -> serverPlayer.getInventory().placeItemBackInInventory(item, Prediction.SERVER_ONLY));
-        blockstate.spawnAfterBreak(world, pos, prevHeldItem, true);
+        blockstate.spawnAfterBreak(world, pos, prevHeldItem, true, serverPlayer);
         return true;
     }
 

@@ -12,7 +12,6 @@ import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.tags.TagKey;
-import net.minecraft.world.level.material.FlowingFluid;
 import net.minecraft.world.level.material.Fluid;
 
 import java.util.List;
@@ -27,11 +26,7 @@ public record FluidTagIngredient(TagKey<Fluid> tag, int amount) implements Fluid
     public List<Fluid> getMatchingFluids() {
         ImmutableList.Builder<Fluid> builder = ImmutableList.builder();
         for (Holder<Fluid> holder : BuiltInRegistries.FLUID.getTagOrEmpty(tag)) {
-            Fluid fluid = holder.value();
-            if (fluid instanceof FlowingFluid flowing) {
-                fluid = flowing.getSource();
-            }
-            builder.add(fluid);
+            builder.add(holder.value());
         }
         return builder.build();
     }
@@ -40,11 +35,7 @@ public record FluidTagIngredient(TagKey<Fluid> tag, int amount) implements Fluid
     public List<FluidStack> getMatchingFluidStacks() {
         ImmutableList.Builder<FluidStack> builder = ImmutableList.builder();
         for (Holder<Fluid> holder : BuiltInRegistries.FLUID.getTagOrEmpty(tag)) {
-            Fluid fluid = holder.value();
-            if (fluid instanceof FlowingFluid flowing) {
-                fluid = flowing.getSource();
-            }
-            builder.add(new FluidStack(fluid, amount));
+            builder.add(new FluidStack(holder.value(), amount));
         }
         return builder.build();
     }

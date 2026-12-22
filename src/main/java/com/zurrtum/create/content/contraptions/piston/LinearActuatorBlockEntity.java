@@ -1,5 +1,6 @@
 package com.zurrtum.create.content.contraptions.piston;
 
+import com.zurrtum.create.catnip.math.MathHelper;
 import com.zurrtum.create.AllAdvancements;
 import com.zurrtum.create.AllClientHandle;
 import com.zurrtum.create.api.behaviour.BlockEntityBehaviour;
@@ -9,7 +10,6 @@ import com.zurrtum.create.content.kinetics.transmission.sequencer.SequencerInstr
 import com.zurrtum.create.foundation.advancement.CreateTrigger;
 import com.zurrtum.create.foundation.blockEntity.behaviour.scrollValue.ServerScrollOptionBehaviour;
 import net.minecraft.core.BlockPos;
-import net.minecraft.util.Mth;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
@@ -182,11 +182,11 @@ public abstract class LinearActuatorBlockEntity extends KineticBlockEntity imple
     }
 
     protected int getGridOffset(float offset) {
-        return Mth.clamp((int) (offset + 0.5f), 0, getExtensionRange());
+        return MathHelper.clamp((int) (offset + 0.5f), 0, getExtensionRange());
     }
 
     public float getInterpolatedOffset(float partialTicks) {
-        return Mth.clamp(offset + (partialTicks - 0.5f) * getMovementSpeed(), 0, getExtensionRange());
+        return MathHelper.clamp(offset + (partialTicks - 0.5f) * getMovementSpeed(), 0, getExtensionRange());
     }
 
     @Override
@@ -349,12 +349,12 @@ public abstract class LinearActuatorBlockEntity extends KineticBlockEntity imple
     }
 
     public float getMovementSpeed() {
-        float movementSpeed = Mth.clamp(convertToLinear(getSpeed()), -0.49f, 0.49f) + clientOffsetDiff / 2.0f;
+        float movementSpeed = MathHelper.clamp(convertToLinear(getSpeed()), -0.49f, 0.49f) + clientOffsetDiff / 2.0f;
         if (level.isClientSide()) {
             movementSpeed *= AllClientHandle.INSTANCE.getServerSpeed();
         }
         if (sequencedOffsetLimit >= 0) {
-            movementSpeed = (float) Mth.clamp(movementSpeed, -sequencedOffsetLimit, sequencedOffsetLimit);
+            movementSpeed = (float) MathHelper.clamp(movementSpeed, -sequencedOffsetLimit, sequencedOffsetLimit);
         }
         return movementSpeed;
     }

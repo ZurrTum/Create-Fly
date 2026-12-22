@@ -1,5 +1,6 @@
 package com.zurrtum.create.content.kinetics.fan;
 
+import com.zurrtum.create.catnip.math.MathHelper;
 import com.zurrtum.create.AllAdvancements;
 import com.zurrtum.create.AllBlockTags;
 import com.zurrtum.create.AllClientHandle;
@@ -15,7 +16,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Vec3i;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
@@ -87,14 +87,14 @@ public class AirCurrent {
             Vec3 previousMotion = entity.getDeltaMovement();
             float maxAcceleration = 5;
 
-            double xIn = Mth.clamp(flow.getX() * acceleration - previousMotion.x, -maxAcceleration, maxAcceleration);
-            double yIn = Mth.clamp(flow.getY() * acceleration - previousMotion.y, -maxAcceleration, maxAcceleration);
-            double zIn = Mth.clamp(flow.getZ() * acceleration - previousMotion.z, -maxAcceleration, maxAcceleration);
+            double xIn = MathHelper.clamp(flow.getX() * acceleration - previousMotion.x, -maxAcceleration, maxAcceleration);
+            double yIn = MathHelper.clamp(flow.getY() * acceleration - previousMotion.y, -maxAcceleration, maxAcceleration);
+            double zIn = MathHelper.clamp(flow.getZ() * acceleration - previousMotion.z, -maxAcceleration, maxAcceleration);
 
             entity.setDeltaMovement(previousMotion.add(new Vec3(xIn, yIn, zIn).scale(1 / 8.0f)));
             entity.fallDistance = 0;
             if (world != null && world.isClientSide()) {
-                AllClientHandle.INSTANCE.enableClientPlayerSound(entity, Mth.clamp(speed / 128.0f * 0.4f, 0.01f, 0.4f));
+                AllClientHandle.INSTANCE.enableClientPlayerSound(entity, MathHelper.clamp(speed / 128.0f * 0.4f, 0.01f, 0.4f));
             }
 
             if (entity instanceof ServerPlayer serverPlayer) {

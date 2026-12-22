@@ -1,5 +1,6 @@
 package com.zurrtum.create.content.logistics.box;
 
+import net.minecraft.world.item.component.TypedEntityData;
 import com.zurrtum.create.AllDataComponents;
 import com.zurrtum.create.AllEntityTypes;
 import com.zurrtum.create.AllSoundEvents;
@@ -320,7 +321,7 @@ public class PackageItem extends Item implements EntityItem {
                 }
 
                 if (itemstack.getItem() instanceof SpawnEggItem && worldIn instanceof ServerLevel sl) {
-                    EntityType<?> entitytype = SpawnEggItem.getType(itemstack);
+                    EntityType<?> entitytype = TypedEntityData.getType(itemstack);
                     if (entitytype != null) {
                         Entity entity = entitytype.spawn(
                             sl,

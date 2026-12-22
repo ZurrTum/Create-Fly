@@ -39,8 +39,8 @@ public abstract class MountedItemStorage implements ItemInventory {
 
     @SuppressWarnings("deprecation")
     public static final StreamCodec<RegistryFriendlyByteBuf, MountedItemStorage> STREAM_CODEC = StreamCodec.ofMember(
-        (b, t) -> t.writeWithCodec(RegistryOps.create(NbtOps.INSTANCE, t.registryAccess()), CODEC, b),
-        b -> b.readWithCodecTrusted(RegistryOps.create(NbtOps.INSTANCE, b.registryAccess()), CODEC)
+        (b, t) -> t.writeWithCodec(RegistryOps.create(NbtOps.INSTANCE, t.registries()), CODEC, b),
+        b -> b.readWithCodecTrusted(RegistryOps.create(NbtOps.INSTANCE, b.registries()), CODEC)
     );
 
     public final MountedItemStorageType<? extends MountedItemStorage> type;

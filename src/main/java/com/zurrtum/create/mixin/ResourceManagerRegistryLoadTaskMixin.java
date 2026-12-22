@@ -27,7 +27,7 @@ public abstract class ResourceManagerRegistryLoadTaskMixin<T> extends RegistryLo
         super(data, lifecycle, loadingErrors);
     }
 
-    @ModifyArg(method = "lambda$load$1(Lnet/minecraft/resources/RegistryOps$RegistryInfoLookup;Lnet/minecraft/resources/FileToIdConverter;Ljava/util/concurrent/Executor;Ljava/util/Map;)Ljava/util/concurrent/CompletionStage;", at = @At(value = "INVOKE", target = "Lnet/minecraft/util/thread/ParallelMapTransform;schedule(Ljava/util/Map;Ljava/util/function/BiFunction;Ljava/util/concurrent/Executor;)Ljava/util/concurrent/CompletableFuture;"), index = 1)
+    @ModifyArg(method = "lambda$load$1(Lnet/minecraft/core/HolderGetter$Provider;Lnet/minecraft/resources/FileToIdConverter;Ljava/util/concurrent/Executor;Ljava/util/Map;)Ljava/util/concurrent/CompletionStage;", at = @At(value = "INVOKE", target = "Lnet/minecraft/util/thread/ParallelMapTransform;schedule(Ljava/util/Map;Ljava/util/function/BiFunction;Ljava/util/concurrent/Executor;)Ljava/util/concurrent/CompletableFuture;"), index = 1)
     private <V> BiFunction<Identifier, Resource, V> replace(
         BiFunction<Identifier, Resource, V> operation
     ) {

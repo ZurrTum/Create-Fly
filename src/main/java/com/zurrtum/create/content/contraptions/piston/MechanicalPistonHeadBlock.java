@@ -94,7 +94,7 @@ public class MechanicalPistonHeadBlock extends WrenchableDirectionalBlock implem
 
     @Override
     public FluidState getFluidState(BlockState state) {
-        return state.getValue(BlockStateProperties.WATERLOGGED) ? Fluids.WATER.getSource(false) :
+        return state.getValue(BlockStateProperties.WATERLOGGED) ? Fluids.WATER.getSource() :
             Fluids.EMPTY.defaultFluidState();
     }
 
@@ -119,7 +119,7 @@ public class MechanicalPistonHeadBlock extends WrenchableDirectionalBlock implem
     public BlockState getStateForPlacement(BlockPlaceContext context) {
         FluidState FluidState = context.getLevel().getFluidState(context.getClickedPos());
         return super.getStateForPlacement(context)
-            .setValue(BlockStateProperties.WATERLOGGED, FluidState.getType() == Fluids.WATER);
+            .setValue(BlockStateProperties.WATERLOGGED, FluidState.isSourceOfType(Fluids.WATER));
     }
 
     @Override
