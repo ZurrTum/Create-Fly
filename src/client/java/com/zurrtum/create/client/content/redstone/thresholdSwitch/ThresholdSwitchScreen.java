@@ -1,5 +1,6 @@
 package com.zurrtum.create.client.content.redstone.thresholdSwitch;
 
+import com.zurrtum.create.catnip.math.MathHelper;
 import com.zurrtum.create.AllItems;
 import com.zurrtum.create.catnip.data.Iterate;
 import com.zurrtum.create.client.catnip.gui.AbstractSimiScreen;
@@ -25,7 +26,6 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
-import net.minecraft.util.Mth;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
@@ -337,17 +337,17 @@ public class ThresholdSwitchScreen extends AbstractSimiScreen {
         ThresholdType typeOfCurrentTarget = blockEntity.getTypeOfCurrentTarget();
         boolean forItems = typeOfCurrentTarget == ThresholdType.ITEM;
         final int valueStep = getValueStep();
-        inStacks.active = inStacks.visible = forItems;
+        inStacks.active = forItems;        inStacks.setVisible(forItems);
         onAbove.setWidth(forItems ? 48 : 103);
         offBelow.setWidth(forItems ? 48 : 103);
 
-        onAbove.visible = typeOfCurrentTarget != ThresholdType.UNSUPPORTED;
-        offBelow.visible = typeOfCurrentTarget != ThresholdType.UNSUPPORTED;
+        onAbove.setVisible(typeOfCurrentTarget != ThresholdType.UNSUPPORTED);
+        offBelow.setVisible(typeOfCurrentTarget != ThresholdType.UNSUPPORTED);
 
         int min = blockEntity.currentMinLevel + valueStep;
         int max = blockEntity.currentMaxLevel;
         onAbove.withRange(min, max + 1);
-        int roundedState = Mth.clamp(onAbove.getState() / valueStep * valueStep, min, max);
+        int roundedState = MathHelper.clamp(onAbove.getState() / valueStep * valueStep, min, max);
         if (roundedState != onAbove.getState()) {
             onAbove.setState(roundedState);
             onAbove.onChanged();
@@ -356,7 +356,7 @@ public class ThresholdSwitchScreen extends AbstractSimiScreen {
         min = blockEntity.currentMinLevel;
         max = blockEntity.currentMaxLevel - valueStep;
         offBelow.withRange(min, max + 1);
-        roundedState = Mth.clamp(offBelow.getState() / valueStep * valueStep, min, max);
+        roundedState = MathHelper.clamp(offBelow.getState() / valueStep * valueStep, min, max);
         if (roundedState != offBelow.getState()) {
             offBelow.setState(roundedState);
             offBelow.onChanged();

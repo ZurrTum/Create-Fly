@@ -1,6 +1,7 @@
 package com.zurrtum.create.client;
 
-import com.mojang.renderpearl.backend.opengl.GlStateManager;
+import com.mojang.blaze3d.systems.RenderSystem;
+import com.zurrtum.create.catnip.math.MathHelper;
 import com.zurrtum.create.*;
 import com.zurrtum.create.AllParticleTypes;
 import com.zurrtum.create.catnip.animation.LerpedFloat;
@@ -133,7 +134,6 @@ import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.PacketUtils;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.protocol.game.ServerGamePacketListener;
-import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.Entity;
@@ -151,7 +151,6 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.Shapes;
 import org.jspecify.annotations.Nullable;
-import org.lwjgl.opengl.GL11;
 
 import java.util.*;
 import java.util.concurrent.atomic.AtomicReference;
@@ -907,8 +906,8 @@ public class AllHandle extends AllClientHandle {
     public void buildDebugInfo() {
         DebugInfoSection.builder("Graphics").put("Flywheel Version", DebugInformation.getVersionOfMod(Flywheel.MOD_ID))
             .put("Flywheel Backend", () -> Backend.REGISTRY.getIdOrThrow(BackendManager.currentBackend()).toString())
-            .put("OpenGL Renderer", GlStateManager._getString(GL11.GL_RENDERER))
-            .put("OpenGL Version", GlStateManager._getString(GL11.GL_VERSION)).put(
+            .put("Graphics Device", () -> RenderSystem.getDevice().getDeviceInfo().name())
+            .put("Graphics Driver", () -> RenderSystem.getDevice().getDeviceInfo().driverInfo()).put(
                 "Transparency",
                 () -> Minecraft.getInstance().options.improvedTransparency().get() ? "shader" : "regular"
             ).buildTo(DebugInformation::registerClientInfo);
@@ -1129,7 +1128,7 @@ public class AllHandle extends AllClientHandle {
         if (totalUnits == 0) {
             return;
         }
-        float fluidLevel = Mth.clamp(totalUnits / 162000, 0, 1);
+        float fluidLevel = MathHelper.clamp(totalUnits / 162000, 0, 1);
         float rim = 2 / 16.0f;
         float space = 12 / 16.0f;
         BlockPos pos = blockEntity.getBlockPos();

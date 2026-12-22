@@ -1,7 +1,8 @@
 package com.zurrtum.create.client.catnip.gui.render;
 
+import com.zurrtum.create.client.catnip.render.PonderRenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import com.mojang.blaze3d.vertex.VertexConsumer;
-import com.mojang.renderpearl.api.pipeline.RenderPipeline;
 import com.zurrtum.create.catnip.theme.Color;
 import net.minecraft.client.gui.navigation.ScreenRectangle;
 import net.minecraft.client.gui.render.TextureSetup;
@@ -13,7 +14,6 @@ import org.jspecify.annotations.Nullable;
 
 import java.util.List;
 
-import static com.zurrtum.create.client.catnip.render.PonderRenderPipelines.POSITION_COLOR_STRIP;
 
 public record RadialSectorRenderState(Matrix3x2f pose, List<Vec2> innerPoints, List<Vec2> outerPoints, int outerColor,
                                       int innerColor, ScreenRectangle bounds) implements GuiElementRenderState {
@@ -42,8 +42,8 @@ public record RadialSectorRenderState(Matrix3x2f pose, List<Vec2> innerPoints, L
     }
 
     @Override
-    public RenderPipeline pipeline() {
-        return POSITION_COLOR_STRIP;
+    public GuiPipeline pipeline() {
+        return PonderRenderPipelines.GUI_TRIANGLE_STRIP;
     }
 
     @Override

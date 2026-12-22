@@ -1,5 +1,6 @@
 package com.zurrtum.create.client.ponder.foundation.content;
 
+import net.minecraft.core.particles.BubbleColumnUpParticleOptions;
 import com.zurrtum.create.catnip.math.Pointing;
 import com.zurrtum.create.client.ponder.api.ParticleEmitter;
 import com.zurrtum.create.client.ponder.api.PonderPalette;
@@ -168,7 +169,7 @@ public class DebugScenes {
         ParticleEmitter emitter = scene.effects()
             .simpleParticleEmitter(ParticleTypes.LAVA, util.vector().of(0, 0.1, 0));
         ParticleEmitter rotation = scene.effects()
-            .simpleParticleEmitter(ParticleTypes.BUBBLE_COLUMN_UP, util.vector().of(0, 0.1, 0));
+            .simpleParticleEmitter(BubbleColumnUpParticleOptions.HALF_POP, util.vector().of(0, 0.1, 0));
 
         scene.overlay().showText(20).text("Incoming...").pointAt(emitterPos);
         scene.idle(30);

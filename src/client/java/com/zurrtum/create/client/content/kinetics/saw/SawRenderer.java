@@ -1,5 +1,6 @@
 package com.zurrtum.create.client.content.kinetics.saw;
 
+import com.zurrtum.create.catnip.math.MathHelper;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.PoseStack.Pose;
 import com.mojang.math.Axis;
@@ -211,8 +212,8 @@ public class SawRenderer implements BlockEntityRenderer<SawBlockEntity, SawRende
             float duration = inventory.recipeDuration;
             if (duration != 0) {
                 offset = inventory.remainingTime / duration;
-                float processingSpeed = Mth.clamp(Math.abs(speed) / 32, 1, 128);
-                offset = Mth.clamp(offset + (-partialTicks + 0.5f) * processingSpeed / duration, 0.125f, 1.0f);
+                float processingSpeed = MathHelper.clamp(Math.abs(speed) / 32, 1, 128);
+                offset = MathHelper.clamp(offset + (-partialTicks + 0.5f) * processingSpeed / duration, 0.125f, 1.0f);
                 if (!inventory.appliedRecipe) {
                     offset += 1;
                 }

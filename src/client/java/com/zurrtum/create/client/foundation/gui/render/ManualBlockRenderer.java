@@ -1,5 +1,6 @@
 package com.zurrtum.create.client.foundation.gui.render;
 
+import net.minecraft.client.gui.GuiPipeline;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.PoseStack.Pose;
@@ -9,7 +10,6 @@ import com.zurrtum.create.client.catnip.gui.render.GpuTexture;
 import com.zurrtum.create.client.catnip.render.CachedBuffers;
 import com.zurrtum.create.client.content.kinetics.base.Radians;
 import net.minecraft.client.gui.render.TextureSetup;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.feature.FeatureRenderDispatcher;
 import net.minecraft.client.renderer.state.gui.BlitRenderState;
@@ -61,7 +61,7 @@ public class ManualBlockRenderer extends GuiBlockRenderer<ManualBlockRenderState
         matrices.popPose();
         renderAllFeatures(texture, featureRenderDispatcher);
         state.addBlitToCurrentLayer(new BlitRenderState(
-            RenderPipelines.GUI_TEXTURED_PREMULTIPLIED_ALPHA,
+            GuiPipeline.TEXTURED_PREMULTIPLIED_ALPHA,
             TextureSetup.singleTexture(
                 texture.textureView(),
                 RenderSystem.getSamplerCache().getRepeat(FilterMode.NEAREST)

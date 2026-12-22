@@ -1,10 +1,10 @@
 package com.zurrtum.create.client.vanillin.visuals;
 
+import com.zurrtum.create.catnip.math.MathHelper;
 import com.zurrtum.create.client.flywheel.api.visualization.VisualizationContext;
 import com.zurrtum.create.client.flywheel.lib.instance.TransformedInstance;
 import net.minecraft.client.model.geom.ModelLayers;
 import net.minecraft.client.renderer.texture.OverlayTexture;
-import net.minecraft.util.Mth;
 import net.minecraft.world.entity.vehicle.minecart.MinecartTNT;
 import org.joml.Matrix4f;
 
@@ -20,7 +20,7 @@ public class TntMinecartVisual<T extends MinecartTNT> extends MinecartVisual<T> 
         int fuseTime = entity.getFuse();
         if (fuseTime > -1 && fuseTime - partialTick + 1.0F < 10.0F) {
             float f = 1.0F - (fuseTime - partialTick + 1.0F) / 10.0F;
-            f = Mth.clamp(f, 0.0F, 1.0F);
+            f = MathHelper.clamp(f, 0.0F, 1.0F);
             f *= f;
             f *= f;
             float scale = 1.0F + f * 0.3F;

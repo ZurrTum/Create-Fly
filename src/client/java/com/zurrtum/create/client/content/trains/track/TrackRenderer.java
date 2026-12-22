@@ -1,5 +1,6 @@
 package com.zurrtum.create.client.content.trains.track;
 
+import com.zurrtum.create.catnip.math.MathHelper;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.PoseStack.Pose;
 import com.zurrtum.create.catnip.data.Couple;
@@ -155,7 +156,7 @@ public class TrackRenderer implements BlockEntityRenderer<TrackBlockEntity, Trac
             signum = yawPitchNormal.distanceToSqr(normal) < 0.5f ? -1 : 1;
         }
         double dot = diff.cross(normal).normalize().dot(yawPitchNormal);
-        double roll = Math.acos(Mth.clamp(dot, -1, 1)) * signum;
+        double roll = Math.acos(MathHelper.clamp(dot, -1, 1)) * signum;
         return new Vec3(pitch, yaw, roll);
     }
 

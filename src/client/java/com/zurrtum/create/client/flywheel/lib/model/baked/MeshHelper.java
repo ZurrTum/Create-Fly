@@ -17,12 +17,12 @@ public final class MeshHelper {
     public static SimpleQuadMesh blockVerticesToMesh(MeshData data, @Nullable String meshDescriptor) {
         MeshData.DrawState drawState = data.drawState();
         int vertexCount = drawState.vertexCount();
-        long srcStride = drawState.format().getVertexSize();
+        ByteBuffer src = data.vertexBuffer();
+        long srcStride = src.remaining() / vertexCount;
 
         VertexView vertexView = new FullVertexView();
         long dstStride = vertexView.stride();
 
-        ByteBuffer src = data.vertexBuffer();
         MemoryBlock dst = MemoryBlock.mallocTracked(vertexCount * dstStride);
         long srcPtr = MemoryUtil.memAddress(src);
         long dstPtr = dst.ptr();

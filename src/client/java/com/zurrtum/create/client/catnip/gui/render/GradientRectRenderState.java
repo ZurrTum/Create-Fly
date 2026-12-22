@@ -1,11 +1,11 @@
 package com.zurrtum.create.client.catnip.gui.render;
 
+import com.zurrtum.create.client.catnip.render.PonderRenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import com.mojang.blaze3d.vertex.VertexConsumer;
-import com.mojang.renderpearl.api.pipeline.RenderPipeline;
 import com.zurrtum.create.catnip.theme.Color;
 import net.minecraft.client.gui.navigation.ScreenRectangle;
 import net.minecraft.client.gui.render.TextureSetup;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.renderer.state.gui.GuiElementRenderState;
 import org.joml.Matrix3x2f;
 import org.jspecify.annotations.Nullable;
@@ -43,8 +43,8 @@ public record GradientRectRenderState(Matrix3x2f pose, float left, float top, fl
     }
 
     @Override
-    public RenderPipeline pipeline() {
-        return RenderPipelines.DEBUG_QUADS;
+    public GuiPipeline pipeline() {
+        return PonderRenderPipelines.GUI_QUADS;
     }
 
     @Override

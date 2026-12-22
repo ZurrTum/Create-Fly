@@ -57,14 +57,10 @@ public class AllFluidConfigs {
     public static void fog(FlowableFluid fluid, Vector3fc fogColor, FogDistanceSupplier fogDistance) {
         FOG_COLOR.put(fluid, fogColor);
         FOG_DISTANCE.put(fluid, fogDistance);
-        Fluid flowing = fluid.getFlowing();
-        FOG_COLOR.put(flowing, fogColor);
-        FOG_DISTANCE.put(flowing, fogDistance);
     }
 
     public static void tint(FlowableFluid fluid, FluidTintSource tint) {
         TINT.put(fluid, tint);
-        TINT.put(fluid.getFlowing(), tint);
     }
 
     public static int getTint(

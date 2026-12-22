@@ -1,8 +1,8 @@
 package com.zurrtum.create.client.content.trains.entity;
 
+import net.minecraft.client.gui.GuiPipeline;
 import com.zurrtum.create.content.trains.entity.TrainIconType;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.resources.Identifier;
 
 import static com.zurrtum.create.Create.MOD_ID;
@@ -15,7 +15,7 @@ public record TrainIcon(TrainIconType type, Identifier sheet, int x, int y) {
     public int render(int lengthOrEngine, GuiGraphicsExtractor graphics, int x, int y) {
         int offset = getIconOffset(lengthOrEngine);
         int width = getIconWidth(lengthOrEngine);
-        graphics.blit(RenderPipelines.GUI_TEXTURED, sheet, x, y, this.x + offset, this.y, width, 10, 256, 256);
+        graphics.blit(GuiPipeline.TEXTURED, sheet, x, y, this.x + offset, this.y, width, 10, 256, 256);
         return width;
     }
 

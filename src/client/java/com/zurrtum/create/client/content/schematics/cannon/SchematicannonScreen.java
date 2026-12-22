@@ -1,5 +1,7 @@
 package com.zurrtum.create.client.content.schematics.cannon;
 
+import net.minecraft.client.gui.components.inventory.SlotWidget;
+import net.minecraft.client.gui.GuiPipeline;
 import com.google.common.collect.ImmutableList;
 import com.zurrtum.create.AllItems;
 import com.zurrtum.create.client.catnip.gui.element.GuiGameElement;
@@ -23,7 +25,6 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.renderer.Rect2i;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.CommonComponents;
@@ -110,7 +111,7 @@ public class SchematicannonScreen extends AbstractSimiContainerScreen<Schematica
             entity.problemPath(),
             LOGGER
         )) {
-            ValueInput view = TagValueInput.create(logging, extraData.registryAccess(), extraData.readNbt());
+            ValueInput view = TagValueInput.create(logging, extraData.registries(), extraData.readNbt());
             entity.readClient(view);
             return type.create(SchematicannonScreen::new, syncId, inventory, title, entity);
         }
@@ -325,8 +326,8 @@ public class SchematicannonScreen extends AbstractSimiContainerScreen<Schematica
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
-        super.extractBackground(graphics, mouseX, mouseY, partialTicks);
+    public void extractBackground(GuiGraphicsExtractor graphics) {
+        super.extractBackground(graphics);
         int invX = getLeftOfCentered(AllGuiTextures.PLAYER_INVENTORY.getWidth());
         int invY = topPos + BG_TOP.getHeight() + BG_BOTTOM.getHeight() + 2;
         renderPlayerInventory(graphics, invX, invY);
@@ -377,7 +378,7 @@ public class SchematicannonScreen extends AbstractSimiContainerScreen<Schematica
         progress = Math.min(progress, 1);
         AllGuiTextures sprite = AllGuiTextures.SCHEMATICANNON_PROGRESS;
         graphics.blit(
-            RenderPipelines.GUI_TEXTURED,
+            GuiPipeline.TEXTURED,
             sprite.location,
             x + 44,
             y + 64,
@@ -393,7 +394,7 @@ public class SchematicannonScreen extends AbstractSimiContainerScreen<Schematica
     protected void renderChecklistPrinterProgress(GuiGraphicsExtractor graphics, int x, int y, float progress) {
         AllGuiTextures sprite = AllGuiTextures.SCHEMATICANNON_CHECKLIST_PROGRESS;
         graphics.blit(
-            RenderPipelines.GUI_TEXTURED,
+            GuiPipeline.TEXTURED,
             sprite.location,
             x + 154,
             y + 20,
@@ -413,7 +414,7 @@ public class SchematicannonScreen extends AbstractSimiContainerScreen<Schematica
             return;
         }
         graphics.blit(
-            RenderPipelines.GUI_TEXTURED,
+            GuiPipeline.TEXTURED,
             sprite.location,
             x + 36,
             y + 19,
@@ -436,8 +437,9 @@ public class SchematicannonScreen extends AbstractSimiContainerScreen<Schematica
             graphics.setComponentTooltipForNextFrame(font, tooltip, mouseX, mouseY);
         }
 
-        if (hoveredSlot != null && !hoveredSlot.hasItem()) {
-            String tooltipKey = switch (hoveredSlot.index) {
+        SlotWidget hovered = getHoveredSlot();
+        if (hovered != null && !hovered.slot().hasItem()) {
+            String tooltipKey = switch (hovered.slot().index) {
                 case 0 -> _slotSchematic;
                 case 2 -> _slotListPrinter;
                 case 4 -> _slotGunpowder;

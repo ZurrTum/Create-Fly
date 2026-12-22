@@ -99,6 +99,7 @@ public class EntityBlockLayer extends AbstractEntityBlockLayer {
         matrices.pushPose();
         SuperByteBuffer.mul(matrices.last(), pose);
         queue.submitCustomGeometry(matrices, type, this);
+        CrumblingLayer.submit(matrices, queue, type, this);
         matrices.popPose();
     }
 
@@ -109,6 +110,7 @@ public class EntityBlockLayer extends AbstractEntityBlockLayer {
         SuperByteBuffer.mul(entry, transform);
         SuperByteBuffer.mul(entry, pose);
         queue.submitCustomGeometry(matrices, type, this);
+        CrumblingLayer.submit(matrices, queue, type, this);
         matrices.popPose();
     }
 
@@ -117,6 +119,7 @@ public class EntityBlockLayer extends AbstractEntityBlockLayer {
         matrices.pushPose();
         SuperByteBuffer.mul(matrices.last(), pose);
         queue.submitCustomGeometry(matrices, type, this);
+        CrumblingLayer.submit(matrices, queue, type, this);
         matrices.popPose();
     }
 

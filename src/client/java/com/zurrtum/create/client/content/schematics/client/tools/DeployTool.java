@@ -1,5 +1,6 @@
 package com.zurrtum.create.client.content.schematics.client.tools;
 
+import com.zurrtum.create.catnip.math.MathHelper;
 import com.mojang.blaze3d.platform.InputConstants;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.PoseStack.Pose;
@@ -27,7 +28,7 @@ public class DeployTool extends PlacementToolBase {
     public void updateSelection(Minecraft mc) {
         if (schematicHandler.isActive() && selectionRange == -1) {
             selectionRange = (int) (schematicHandler.getBounds().getCenter().length() / 2);
-            selectionRange = Mth.clamp(selectionRange, 1, 100);
+            selectionRange = MathHelper.clamp(selectionRange, 1, 100);
         }
         selectIgnoreBlocks = InputConstants.isKeyDown(InputConstants.KEY_LCONTROL);
         super.updateSelection(mc);
@@ -78,7 +79,7 @@ public class DeployTool extends PlacementToolBase {
             return super.handleMouseWheel(delta);
         }
         selectionRange += delta;
-        selectionRange = Mth.clamp(selectionRange, 1, 100);
+        selectionRange = MathHelper.clamp(selectionRange, 1, 100);
         return true;
     }
 

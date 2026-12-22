@@ -1,5 +1,8 @@
 package com.zurrtum.create.client;
 
+import net.minecraft.client.core.registries.BuiltInClientRegistries;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.Registry;
 import com.zurrtum.create.AllBlockEntityTypes;
 import com.zurrtum.create.client.content.contraptions.actors.contraptionControls.ContraptionControlsRenderer;
 import com.zurrtum.create.client.content.contraptions.actors.contraptionControls.ContraptionControlsVisual;
@@ -141,7 +144,6 @@ import com.zurrtum.create.client.flywheel.lib.visualization.SimpleBlockEntityVis
 import com.zurrtum.create.client.foundation.blockEntity.renderer.FilterBlockEntityRenderer;
 import com.zurrtum.create.client.foundation.blockEntity.renderer.LinkBlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
-import net.minecraft.client.renderer.blockentity.BlockEntityRenderers;
 import net.minecraft.client.renderer.blockentity.state.BlockEntityRenderState;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -171,7 +173,7 @@ public class AllBlockEntityRenders {
         Factory<P> visualizerFactory,
         Predicate<P> skipVanillaRender
     ) {
-        BlockEntityRenderers.register(type, rendererFactory);
+        Registry.register(BuiltInClientRegistries.BLOCK_ENTITY_RENDERER, BuiltInRegistries.BLOCK_ENTITY_TYPE.getKey(type), rendererFactory);
         SimpleBlockEntityVisualizer.builder(type).factory(visualizerFactory).skipVanillaRender(skipVanillaRender)
             .apply();
     }
@@ -180,7 +182,7 @@ public class AllBlockEntityRenders {
         BlockEntityType<P> type,
         BlockEntityRendererProvider<T, S> rendererFactory
     ) {
-        BlockEntityRenderers.register(type, rendererFactory);
+        Registry.register(BuiltInClientRegistries.BLOCK_ENTITY_RENDERER, BuiltInRegistries.BLOCK_ENTITY_TYPE.getKey(type), rendererFactory);
     }
 
     public static void register() {

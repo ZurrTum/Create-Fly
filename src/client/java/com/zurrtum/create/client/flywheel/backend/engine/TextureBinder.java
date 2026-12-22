@@ -1,12 +1,12 @@
 package com.zurrtum.create.client.flywheel.backend.engine;
 
+import com.zurrtum.create.client.flywheel.backend.gl.GlState;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.renderpearl.api.textures.FilterMode;
 import com.mojang.renderpearl.api.textures.GpuSampler;
 import com.mojang.renderpearl.api.textures.GpuTextureView;
 import com.mojang.renderpearl.backend.opengl.GlConst;
 import com.mojang.renderpearl.backend.opengl.GlSampler;
-import com.mojang.renderpearl.backend.opengl.GlStateManager;
 import com.mojang.renderpearl.backend.opengl.GlTexture;
 import com.zurrtum.create.client.flywheel.backend.Samplers;
 import com.zurrtum.create.client.flywheel.backend.gl.GlTextureUnit;
@@ -34,11 +34,11 @@ public class TextureBinder {
             GL11.glBindTexture(target, texture.glId());
         } else {
             target = GlConst.GL_TEXTURE_2D;
-            GlStateManager._bindTexture(texture.glId());
+            GlState.manager()._bindTexture(texture.glId());
         }
         GL33C.glBindSampler(unit.number, ((GlSampler) sampler).getId());
         int mipLevel = textureView.baseMipLevel();
-        GlStateManager._texParameter(target, GL12.GL_TEXTURE_BASE_LEVEL, mipLevel);
-        GlStateManager._texParameter(target, GL12.GL_TEXTURE_MAX_LEVEL, mipLevel + textureView.mipLevels() - 1);
+        GL33C.glTexParameteri(target, GL12.GL_TEXTURE_BASE_LEVEL, mipLevel);
+        GL33C.glTexParameteri(target, GL12.GL_TEXTURE_MAX_LEVEL, mipLevel + textureView.mipLevels() - 1);
     }
 }

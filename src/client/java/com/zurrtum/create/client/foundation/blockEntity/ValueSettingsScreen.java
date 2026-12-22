@@ -1,5 +1,8 @@
 package com.zurrtum.create.client.foundation.blockEntity;
 
+import com.zurrtum.create.client.catnip.animation.AnimationTickHolder;
+import net.minecraft.core.Holder;
+import com.zurrtum.create.catnip.math.MathHelper;
 import com.mojang.blaze3d.platform.Window;
 import com.zurrtum.create.AllSoundEvents;
 import com.zurrtum.create.client.catnip.gui.AbstractSimiScreen;
@@ -153,7 +156,7 @@ public class ValueSettingsScreen extends AbstractSimiScreen {
             "gui.value_settings.release_to_confirm",
             Component.keybind("key.use")
         );
-        double fadeIn = Math.pow(Mth.clamp((ticksOpen + partialTicks) / 4.0, 0, 1), 1);
+        double fadeIn = Math.pow(MathHelper.clamp((ticksOpen + partialTicks) / 4.0, 0, 1), 1);
 
         int fattestLabel = Math.max(font.width(tip), font.width(title));
         if (iconMode) {
@@ -271,7 +274,7 @@ public class ValueSettingsScreen extends AbstractSimiScreen {
                 float pitch = closest.value() / (float) board.maxValue();
                 pitch = Mth.lerp(pitch, 1.15f, 1.5f);
                 minecraft.getSoundManager()
-                    .play(SimpleSoundInstance.forUI(AllSoundEvents.SCROLL_VALUE.getMainEvent(), pitch, 0.25F));
+                    .play(SimpleSoundInstance.forUI(Holder.direct(AllSoundEvents.SCROLL_VALUE.getMainEvent()), pitch, 0.25F));
                 ScrollValueHandler.wrenchCog.bump(3, -(closest.value() - lastHovered.value()) * 10);
                 soundCoolDown = 1;
             }
@@ -332,7 +335,8 @@ public class ValueSettingsScreen extends AbstractSimiScreen {
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor graphics, int pMouseX, int pMouseY, float pPartialTick) {
+    public void extractBackground(GuiGraphicsExtractor graphics) {
+        float pPartialTick = AnimationTickHolder.getPartialTicksUI(minecraft.getDeltaTracker());
         int a = (int) (0x50 * Math.min(1, (ticksOpen + pPartialTick) / 20.0f)) << 24;
         graphics.fillGradient(0, 0, width, height, 0x101010 | a, 0x101010 | a);
     }
@@ -351,7 +355,7 @@ public class ValueSettingsScreen extends AbstractSimiScreen {
         boolean milestonesOnly = minecraft.hasShiftDown();
         ValueSettings closest = getClosestCoordinate(milestonesOnly, (int) pMouseX, (int) pMouseY);
         int column = closest.value() + (int) Math.signum(pScrollY) * (milestonesOnly ? board.milestoneInterval() : 1);
-        column = Mth.clamp(column, 0, board.maxValue());
+        column = MathHelper.clamp(column, 0, board.maxValue());
         if (column == closest.value()) {
             return false;
         }
@@ -363,8 +367,8 @@ public class ValueSettingsScreen extends AbstractSimiScreen {
     public boolean keyReleased(KeyEvent input) {
         if (minecraft.options.keyUse.matches(input)) {
             Window window = minecraft.getWindow();
-            double x = minecraft.mouseHandler.xpos() * window.getGuiScaledWidth() / window.getScreenWidth();
-            double y = minecraft.mouseHandler.ypos() * window.getGuiScaledHeight() / window.getScreenHeight();
+            double x = minecraft.mouseHandler.getScaledXPos(window);
+            double y = minecraft.mouseHandler.getScaledYPos(window);
             saveAndClose(input, x, y);
             return true;
         }
