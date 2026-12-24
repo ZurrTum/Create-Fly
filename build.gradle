@@ -18,8 +18,6 @@ repositories {
         }
     }
     addGroup("https://maven.blamejared.com", "mezz.jei", "net.mezzdev.config")
-    addGroup("https://maven.shedaniel.me", "me.shedaniel", "me.shedaniel.cloth", "dev.architectury")
-    addGroup("https://maven.cassian.cc", "cc.cassian.rrv")
     addGroup("https://maven.squiddev.cc", "cc.tweaked")
     addGroup("https://maven.nucleoid.xyz/releases", "eu.pb4")
     addGroup("https://api.modrinth.com/maven", "maven.modrinth")
@@ -88,6 +86,16 @@ tasks.build {
     dependsOn tasks.serverJar
 }
 
+// Modrinth distributes Cloth Config with basic-math nested inside the mod.
+def clothConfig = configurations.create("clothConfig") {
+    transitive = false
+}
+def extractBasicMath = tasks.register("extractBasicMath", Sync) {
+    from(zipTree(clothConfig.elements.map { it.iterator().next().asFile }))
+    include "META-INF/jars/basic-math-*.jar"
+    into layout.buildDirectory.dir("clothConfig")
+}
+
 dependencies {
     minecraft "com.mojang:minecraft:${project.minecraft_version}"
     implementation "net.fabricmc:fabric-loader:${project.loader_version}"
@@ -103,15 +111,19 @@ dependencies {
     } else {
         implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
     }
-    compileOnly "me.shedaniel:RoughlyEnoughItems-fabric:${project.rei_version}"
-    compileOnly "me.shedaniel.cloth:cloth-config-fabric:${project.cloth_version}"
-    compileOnly "dev.architectury:architectury-fabric:${project.architectury_version}"
+    compileOnly "maven.modrinth:rei:${project.rei_version}"
+    add("clothConfig", "maven.modrinth:cloth-config:${project.cloth_version}")
+    compileOnly files(clothConfig)
+    clientCompileOnly files(extractBasicMath).asFileTree.matching { include "**/*.jar" }
+    compileOnly "maven.modrinth:architectury-api:${project.architectury_version}"
     if (project.compile_only_rei.equals("false")) {
-        clientRuntimeOnly "me.shedaniel:RoughlyEnoughItems-fabric:${project.rei_version}"
+        clientRuntimeOnly files(clothConfig)
+        clientRuntimeOnly "maven.modrinth:architectury-api:${project.architectury_version}"
+        clientRuntimeOnly "maven.modrinth:rei:${project.rei_version}"
     }
     clientCompileOnly "mezz.jei:jei-${project.jei_version}"
 //    modCompileOnly "maven.modrinth:eiv:${project.eiv_version}"
-    compileOnly "cc.cassian.rrv:reliable-recipe-viewer-fabric:${rrv_version}"
+    compileOnly "maven.modrinth:rrv:${rrv_version}"
     compileOnly "cc.tweaked:cc-tweaked-${project.cct_version}"
     clientCompileOnly "eu.pb4:trinkets:${project.trinkets_version}"
     clientCompileOnly "maven.modrinth:sodium:${project.sodium_version}"
