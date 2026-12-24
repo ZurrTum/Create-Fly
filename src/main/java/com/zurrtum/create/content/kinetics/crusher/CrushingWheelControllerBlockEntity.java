@@ -1,5 +1,6 @@
 package com.zurrtum.create.content.kinetics.crusher;
 
+import com.zurrtum.create.catnip.math.MathHelper;
 import com.zurrtum.create.AllBlockEntityTypes;
 import com.zurrtum.create.AllDamageSources;
 import com.zurrtum.create.AllRecipeTypes;
@@ -22,7 +23,6 @@ import net.minecraft.core.particles.ItemParticleOption;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.Clearable;
 import net.minecraft.world.Containers;
@@ -127,7 +127,7 @@ public class CrushingWheelControllerBlockEntity extends SmartBlockEntity impleme
 
         if (!hasEntity()) {
 
-            float processingSpeed = Mth.clamp(
+            float processingSpeed = MathHelper.clamp(
                 speed / (!inventory.appliedRecipe ?
                     (float) Math.log(inventory.getItem(0).getCount()) / (float) Math.log(2) : 1), 0.25f, 20
             );

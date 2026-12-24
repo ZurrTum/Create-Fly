@@ -256,7 +256,7 @@ public class LayeredOreFeature implements Feature {
             return true;
         }
 
-        return !AbstractOreFeature.isAdjacentToAir(pAdjacentStateAccessor, pMatablePos);
+        return !AbstractOreFeature.checkNeighbors(pAdjacentStateAccessor, pMatablePos, BlockState::isAir);
     }
 
     private record TemporaryLayerEntry(Layer layer, float size) {

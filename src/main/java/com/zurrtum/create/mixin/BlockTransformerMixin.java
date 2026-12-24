@@ -17,22 +17,20 @@ import org.spongepowered.asm.mixin.injection.At;
 
 @Mixin(BlockTransformer.class)
 public class BlockTransformerMixin {
-    @WrapOperation(method = "Lnet/minecraft/core/component/BlockTransformer;transformBlock(Lnet/minecraft/world/item/context/UseOnContext;)Lnet/minecraft/world/InteractionResult;", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/Level;playSound(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/core/BlockPos;Lnet/minecraft/sounds/SoundEvent;Lnet/minecraft/sounds/SoundSource;FF)V"))
+    @WrapOperation(method = "Lnet/minecraft/core/component/BlockTransformer;transformBlock(Lnet/minecraft/world/item/context/UseOnContext;)Lnet/minecraft/world/InteractionResult;", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/Level;playSound(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/core/BlockPos;Lnet/minecraft/sounds/SoundEvent;Lnet/minecraft/sounds/SoundSource;)V"))
     private void playe(
         Level level,
         Entity except,
         BlockPos pos,
         SoundEvent sound,
         SoundSource source,
-        float volume,
-        float pitch,
         Operation<Void> original,
         @Local ItemStack itemInHand
     ) {
         if (itemInHand.getItem() instanceof CustomTransformSoundItem item) {
-            item.playSound(level, (Player) except, pos, sound, source, volume, pitch);
+            item.playSound(level, (Player) except, pos, sound, source, 1.0F, 1.0F);
         } else {
-            original.call(level, except, pos, sound, source, volume, pitch);
+            original.call(level, except, pos, sound, source);
         }
     }
 }

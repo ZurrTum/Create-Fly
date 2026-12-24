@@ -1,5 +1,6 @@
 package com.zurrtum.create;
 
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import com.zurrtum.create.content.contraptions.actors.contraptionControls.ContraptionControlsBlock;
 import com.zurrtum.create.content.contraptions.actors.harvester.HarvesterBlock;
 import com.zurrtum.create.content.contraptions.actors.plough.PloughBlock;
@@ -168,12 +169,12 @@ public class AllBlocks {
     public static final CogWheelBlock COGWHEEL = (CogWheelBlock) register(
         AllBlockItemIds.COGWHEEL,
         CogWheelBlock::small,
-        Properties.ofFullCopy(Blocks.ANDESITE).sound(SoundType.WOOD).mapColor(MapColor.DIRT)
+        Properties.ofFullCopy(Blocks.ANDESITE).sound(BlockSoundSets.WOOD).mapColor(MapColor.DIRT)
     );
     public static final CogWheelBlock LARGE_COGWHEEL = (CogWheelBlock) register(
         AllBlockItemIds.LARGE_COGWHEEL,
         CogWheelBlock::large,
-        Properties.ofFullCopy(Blocks.ANDESITE).sound(SoundType.WOOD).mapColor(MapColor.DIRT)
+        Properties.ofFullCopy(Blocks.ANDESITE).sound(BlockSoundSets.WOOD).mapColor(MapColor.DIRT)
     );
     @SuppressWarnings("deprecation")
     public static final ShaftBlock SHAFT = (ShaftBlock) register(
@@ -240,37 +241,37 @@ public class AllBlocks {
     public static final CasingBlock ANDESITE_CASING = (CasingBlock) register(
         AllBlockItemIds.ANDESITE_CASING,
         CasingBlock::new,
-        Properties.ofFullCopy(Blocks.ANDESITE).mapColor(MapColor.PODZOL).sound(SoundType.WOOD)
+        Properties.ofFullCopy(Blocks.ANDESITE).mapColor(MapColor.PODZOL).sound(BlockSoundSets.WOOD)
     );
     public static final CasingBlock BRASS_CASING = (CasingBlock) register(
         AllBlockItemIds.BRASS_CASING,
         CasingBlock::new,
-        Properties.ofFullCopy(Blocks.ANDESITE).mapColor(MapColor.TERRACOTTA_BROWN).sound(SoundType.WOOD)
+        Properties.ofFullCopy(Blocks.ANDESITE).mapColor(MapColor.TERRACOTTA_BROWN).sound(BlockSoundSets.WOOD)
     );
     public static final CasingBlock COPPER_CASING = (CasingBlock) register(
         AllBlockItemIds.COPPER_CASING,
         CasingBlock::new,
-        Properties.ofFullCopy(Blocks.ANDESITE).mapColor(MapColor.TERRACOTTA_LIGHT_GRAY).sound(SoundType.COPPER)
+        Properties.ofFullCopy(Blocks.ANDESITE).mapColor(MapColor.TERRACOTTA_LIGHT_GRAY).sound(BlockSoundSets.COPPER)
     );
     public static final CasingBlock SHADOW_STEEL_CASING = (CasingBlock) register(
         AllBlockItemIds.SHADOW_STEEL_CASING,
         CasingBlock::new,
-        Properties.ofFullCopy(Blocks.ANDESITE).mapColor(MapColor.COLOR_BLACK).sound(SoundType.WOOD)
+        Properties.ofFullCopy(Blocks.ANDESITE).mapColor(MapColor.COLOR_BLACK).sound(BlockSoundSets.WOOD)
     );
     public static final CasingBlock REFINED_RADIANCE_CASING = (CasingBlock) register(
         AllBlockItemIds.REFINED_RADIANCE_CASING,
         CasingBlock::new,
-        Properties.ofFullCopy(Blocks.ANDESITE).mapColor(MapColor.SNOW).sound(SoundType.WOOD).lightLevel(_ -> 12)
+        Properties.ofFullCopy(Blocks.ANDESITE).mapColor(MapColor.SNOW).sound(BlockSoundSets.WOOD).lightLevel(_ -> 12)
     );
     public static final CasingBlock RAILWAY_CASING = (CasingBlock) register(
         AllBlockItemIds.RAILWAY_CASING,
         CasingBlock::new,
-        Properties.ofFullCopy(Blocks.ANDESITE).mapColor(MapColor.TERRACOTTA_CYAN).sound(SoundType.NETHERITE_BLOCK)
+        Properties.ofFullCopy(Blocks.ANDESITE).mapColor(MapColor.TERRACOTTA_CYAN).sound(BlockSoundSets.NETHERITE_BLOCK)
     );
     public static final ItemVaultBlock ITEM_VAULT = (ItemVaultBlock) register(
         AllBlockItemIds.ITEM_VAULT,
         ItemVaultBlock::new,
-        Properties.ofFullCopy(Blocks.GOLD_BLOCK).sound(SoundType.NETHERITE_BLOCK).mapColor(MapColor.TERRACOTTA_BLUE)
+        Properties.ofFullCopy(Blocks.GOLD_BLOCK).sound(BlockSoundSets.NETHERITE_BLOCK).mapColor(MapColor.TERRACOTTA_BLUE)
             .explosionResistance(1200)
     );
     public static final ArmBlock MECHANICAL_ARM = (ArmBlock) register(
@@ -286,7 +287,7 @@ public class AllBlocks {
     public static final BeltBlock BELT = (BeltBlock) register(
         AllBlockItemIds.BELT,
         BeltBlock::new,
-        Properties.of().sound(SoundType.WOOL).strength(0.8f).mapColor(MapColor.COLOR_GRAY)
+        Properties.of().sound(BlockSoundSets.WOOL).strength(0.8f).mapColor(MapColor.COLOR_GRAY)
     );
     public static final ClutchBlock CLUTCH = (ClutchBlock) register(
         AllBlockItemIds.CLUTCH,
@@ -357,7 +358,7 @@ public class AllBlocks {
         AllBlockItemIds.VALVE_HANDLE,
         Blocks::register,
         ValveHandleBlock::new,
-        color -> Properties.ofFullCopy(Blocks.COPPER_BLOCK.weathering().unaffected()).mapColor(color.getMapColor())
+        color -> Properties.ofFullCopy(Blocks.COPPER_BLOCK.weathering().unaffected()).mapColor(MapColor.DYE_TO_DEFAULT_COLOR.pick(color))
     );
     public static final RadialChassisBlock RADIAL_CHASSIS = (RadialChassisBlock) register(
         AllBlockItemIds.RADIAL_CHASSIS,
@@ -410,20 +411,20 @@ public class AllBlocks {
             .overrideLootTable(Optional.of(ResourceKey.create(
                 Registries.LOOT_TABLE,
                 Identifier.fromNamespaceAndPath(MOD_ID, "blocks/piston_extension_pole")
-            ))).sound(SoundType.SCAFFOLDING).mapColor(MapColor.DIRT).pushReaction(PushReaction.PUSH_PULL).forceSolidOn()
+            ))).sound(BlockSoundSets.SCAFFOLDING).mapColor(MapColor.DIRT).pushReaction(PushReaction.PUSH_PULL).forceSolidOn()
     );
     public static final SailBlock SAIL_FRAME = (SailBlock) register(
         AllBlockItemIds.SAIL_FRAME,
         SailBlock::frame,
-        Properties.ofFullCopy(Blocks.STRIPPED_SPRUCE_WOOD).mapColor(MapColor.DIRT).sound(SoundType.SCAFFOLDING)
+        Properties.ofFullCopy(Blocks.STRIPPED_SPRUCE_WOOD).mapColor(MapColor.DIRT).sound(BlockSoundSets.SCAFFOLDING)
             .noOcclusion()
     );
     public static final ColorCollection<SailBlock> SAIL = (ColorCollection) ColorCollection.registerBlocks(
         AllBlockItemIds.SAIL,
         Blocks::register,
         SailBlock::new,
-        color -> Properties.ofFullCopy(Blocks.STRIPPED_SPRUCE_WOOD).sound(SoundType.SCAFFOLDING).noOcclusion()
-            .bounceRestitution(0.26f).mapColor(color.getMapColor())
+        color -> Properties.ofFullCopy(Blocks.STRIPPED_SPRUCE_WOOD).sound(BlockSoundSets.SCAFFOLDING).noOcclusion()
+            .bounceRestitution(0.26f).mapColor(MapColor.DYE_TO_DEFAULT_COLOR.pick(color))
     );
     @SuppressWarnings("deprecation")
     public static final FluidPipeBlock FLUID_PIPE = (FluidPipeBlock) register(
@@ -488,7 +489,7 @@ public class AllBlocks {
     public static final RopeBlock ROPE = (RopeBlock) register(
         AllBlockItemIds.ROPE,
         RopeBlock::new,
-        Properties.of().sound(SoundType.WOOL).mapColor(MapColor.COLOR_BROWN).pushReaction(PushReaction.IMMOVEABLE)
+        Properties.of().sound(BlockSoundSets.WOOL).mapColor(MapColor.COLOR_BROWN).pushReaction(PushReaction.IMMOVEABLE)
     );
     public static final MagnetBlock PULLEY_MAGNET = (MagnetBlock) register(
         AllBlockItemIds.PULLEY_MAGNET,
@@ -508,23 +509,23 @@ public class AllBlocks {
     public static final PeculiarBellBlock PECULIAR_BELL = (PeculiarBellBlock) register(
         AllBlockItemIds.PECULIAR_BELL,
         PeculiarBellBlock::new,
-        Properties.ofFullCopy(Blocks.GOLD_BLOCK).mapColor(MapColor.GOLD).sound(SoundType.ANVIL).noOcclusion()
+        Properties.ofFullCopy(Blocks.GOLD_BLOCK).mapColor(MapColor.GOLD).sound(BlockSoundSets.ANVIL).noOcclusion()
             .forceSolidOn()
     );
     public static final HauntedBellBlock HAUNTED_BELL = (HauntedBellBlock) register(
         AllBlockItemIds.HAUNTED_BELL,
         HauntedBellBlock::new,
-        Properties.ofFullCopy(Blocks.GOLD_BLOCK).mapColor(MapColor.SAND).sound(SoundType.ANVIL).noOcclusion()
+        Properties.ofFullCopy(Blocks.GOLD_BLOCK).mapColor(MapColor.SAND).sound(BlockSoundSets.ANVIL).noOcclusion()
             .forceSolidOn()
     );
     public static final Block INDUSTRIAL_IRON_BLOCK = register(
         AllBlockItemIds.INDUSTRIAL_IRON_BLOCK,
-        Properties.ofFullCopy(Blocks.GOLD_BLOCK).mapColor(MapColor.COLOR_GRAY).sound(SoundType.NETHERITE_BLOCK)
+        Properties.ofFullCopy(Blocks.GOLD_BLOCK).mapColor(MapColor.COLOR_GRAY).sound(BlockSoundSets.NETHERITE_BLOCK)
             .requiresCorrectToolForDrops()
     );
     public static final Block WEATHERED_IRON_BLOCK = register(
         AllBlockItemIds.WEATHERED_IRON_BLOCK,
-        Properties.ofFullCopy(Blocks.GOLD_BLOCK).mapColor(MapColor.COLOR_GRAY).sound(SoundType.NETHERITE_BLOCK)
+        Properties.ofFullCopy(Blocks.GOLD_BLOCK).mapColor(MapColor.COLOR_GRAY).sound(BlockSoundSets.NETHERITE_BLOCK)
             .requiresCorrectToolForDrops()
     );
     public static final WindowBlock INDUSTRIAL_IRON_WINDOW = (WindowBlock) register(
@@ -557,7 +558,7 @@ public class AllBlocks {
     public static final BasinBlock BASIN = (BasinBlock) register(
         AllBlockItemIds.BASIN,
         BasinBlock::new,
-        Properties.ofFullCopy(Blocks.ANDESITE).mapColor(MapColor.COLOR_GRAY).sound(SoundType.NETHERITE_BLOCK)
+        Properties.ofFullCopy(Blocks.ANDESITE).mapColor(MapColor.COLOR_GRAY).sound(BlockSoundSets.NETHERITE_BLOCK)
     );
     public static final AndesiteFunnelBlock ANDESITE_FUNNEL = (AndesiteFunnelBlock) register(
         AllBlockItemIds.ANDESITE_FUNNEL,
@@ -592,13 +593,13 @@ public class AllBlocks {
     public static final ChuteBlock CHUTE = (ChuteBlock) register(
         AllBlockItemIds.CHUTE,
         ChuteBlock::new,
-        Properties.ofFullCopy(Blocks.GOLD_BLOCK).mapColor(MapColor.COLOR_GRAY).sound(SoundType.NETHERITE_BLOCK)
+        Properties.ofFullCopy(Blocks.GOLD_BLOCK).mapColor(MapColor.COLOR_GRAY).sound(BlockSoundSets.NETHERITE_BLOCK)
             .noOcclusion().isSuffocating(Blocks::never)
     );
     public static final SmartChuteBlock SMART_CHUTE = (SmartChuteBlock) register(
         AllBlockItemIds.SMART_CHUTE,
         SmartChuteBlock::new,
-        Properties.ofFullCopy(Blocks.GOLD_BLOCK).mapColor(MapColor.COLOR_GRAY).sound(SoundType.NETHERITE_BLOCK)
+        Properties.ofFullCopy(Blocks.GOLD_BLOCK).mapColor(MapColor.COLOR_GRAY).sound(BlockSoundSets.NETHERITE_BLOCK)
             .noOcclusion().isSuffocating(Blocks::never).isRedstoneConductor(Blocks::never)
     );
     public static final ControllerRailBlock CONTROLLER_RAIL = (ControllerRailBlock) register(
@@ -739,12 +740,12 @@ public class AllBlocks {
     public static final Block ZINC_ORE = register(
         AllBlockItemIds.ZINC_ORE,
         Properties.ofFullCopy(Blocks.GOLD_ORE).mapColor(MapColor.METAL).requiresCorrectToolForDrops()
-            .sound(SoundType.STONE)
+            .sound(BlockSoundSets.STONE)
     );
     public static final Block DEEPSLATE_ZINC_ORE = register(
         AllBlockItemIds.DEEPSLATE_ZINC_ORE,
         Properties.ofFullCopy(Blocks.DEEPSLATE_GOLD_ORE).mapColor(MapColor.STONE).requiresCorrectToolForDrops()
-            .sound(SoundType.DEEPSLATE)
+            .sound(BlockSoundSets.DEEPSLATE)
     );
     public static final Block BRASS_BLOCK = register(
         AllBlockItemIds.BRASS_BLOCK,
@@ -770,33 +771,33 @@ public class AllBlocks {
         Blocks::register,
         NixieTubeBlock::new,
         color -> Properties.ofFullCopy(Blocks.GOLD_BLOCK).lightLevel(_ -> 5).forceSolidOn()
-            .mapColor(color.getMapColor())
+            .mapColor(MapColor.DYE_TO_DEFAULT_COLOR.pick(color))
     );
     public static final BracketBlock WOODEN_BRACKET = (BracketBlock) register(
         AllBlockItemIds.WOODEN_BRACKET,
         BracketBlock::new,
-        Properties.of().sound(SoundType.SCAFFOLDING)
+        Properties.of().sound(BlockSoundSets.SCAFFOLDING)
     );
     public static final BracketBlock METAL_BRACKET = (BracketBlock) register(
         AllBlockItemIds.METAL_BRACKET,
         BracketBlock::new,
-        Properties.of().sound(SoundType.NETHERITE_BLOCK)
+        Properties.of().sound(BlockSoundSets.NETHERITE_BLOCK)
     );
     public static final GirderBlock METAL_GIRDER = (GirderBlock) register(
         AllBlockItemIds.METAL_GIRDER,
         GirderBlock::new,
-        Properties.ofFullCopy(Blocks.GOLD_BLOCK).mapColor(MapColor.COLOR_GRAY).sound(SoundType.NETHERITE_BLOCK)
+        Properties.ofFullCopy(Blocks.GOLD_BLOCK).mapColor(MapColor.COLOR_GRAY).sound(BlockSoundSets.NETHERITE_BLOCK)
     );
     public static final GirderEncasedShaftBlock METAL_GIRDER_ENCASED_SHAFT = (GirderEncasedShaftBlock) register(
         AllBlockItemIds.METAL_GIRDER_ENCASED_SHAFT,
         GirderEncasedShaftBlock::new,
-        Properties.ofFullCopy(Blocks.GOLD_BLOCK).mapColor(MapColor.COLOR_GRAY).sound(SoundType.NETHERITE_BLOCK)
+        Properties.ofFullCopy(Blocks.GOLD_BLOCK).mapColor(MapColor.COLOR_GRAY).sound(BlockSoundSets.NETHERITE_BLOCK)
     );
     public static final FluidValveBlock FLUID_VALVE = (FluidValveBlock) register(
         AllBlockItemIds.FLUID_VALVE,
         FluidValveBlock::new,
         Properties.ofFullCopy(Blocks.COPPER_BLOCK.weathering().unaffected()).mapColor(MapColor.COLOR_GRAY)
-            .sound(SoundType.NETHERITE_BLOCK)
+            .sound(BlockSoundSets.NETHERITE_BLOCK)
     );
     public static final SmartFluidPipeBlock SMART_FLUID_PIPE = (SmartFluidPipeBlock) register(
         AllBlockItemIds.SMART_FLUID_PIPE,
@@ -935,7 +936,7 @@ public class AllBlocks {
     public static final TrackBlock TRACK = (TrackBlock) register(
         AllBlockItemIds.TRACK,
         TrackBlock::andesite,
-        Properties.ofFullCopy(Blocks.ANDESITE).mapColor(MapColor.METAL).strength(0.8F).sound(SoundType.METAL)
+        Properties.ofFullCopy(Blocks.ANDESITE).mapColor(MapColor.METAL).strength(0.8F).sound(BlockSoundSets.METAL)
             .noOcclusion().forceSolidOn().pushReaction(PushReaction.IMMOVEABLE)
     );
     public static final FakeTrackBlock FAKE_TRACK = (FakeTrackBlock) register(
@@ -947,41 +948,41 @@ public class AllBlocks {
         AllBlockItemIds.TRACK_SIGNAL,
         SignalBlock::new,
         Properties.ofFullCopy(Blocks.GOLD_BLOCK).mapColor(MapColor.PODZOL).noOcclusion()
-            .sound(SoundType.NETHERITE_BLOCK)
+            .sound(BlockSoundSets.NETHERITE_BLOCK)
     );
     public static final StandardBogeyBlock SMALL_BOGEY = (StandardBogeyBlock) register(
         AllBlockItemIds.SMALL_BOGEY,
         StandardBogeyBlock::small,
-        Properties.ofFullCopy(Blocks.GOLD_BLOCK).mapColor(MapColor.PODZOL).sound(SoundType.NETHERITE_BLOCK)
+        Properties.ofFullCopy(Blocks.GOLD_BLOCK).mapColor(MapColor.PODZOL).sound(BlockSoundSets.NETHERITE_BLOCK)
             .noOcclusion()
     );
     public static final StandardBogeyBlock LARGE_BOGEY = (StandardBogeyBlock) register(
         AllBlockItemIds.LARGE_BOGEY,
         StandardBogeyBlock::large,
-        Properties.ofFullCopy(Blocks.GOLD_BLOCK).mapColor(MapColor.PODZOL).sound(SoundType.NETHERITE_BLOCK)
+        Properties.ofFullCopy(Blocks.GOLD_BLOCK).mapColor(MapColor.PODZOL).sound(BlockSoundSets.NETHERITE_BLOCK)
             .noOcclusion()
     );
     public static final ControlsBlock TRAIN_CONTROLS = (ControlsBlock) register(
         AllBlockItemIds.TRAIN_CONTROLS,
         ControlsBlock::new,
-        Properties.ofFullCopy(Blocks.GOLD_BLOCK).mapColor(MapColor.TERRACOTTA_BROWN).sound(SoundType.NETHERITE_BLOCK)
+        Properties.ofFullCopy(Blocks.GOLD_BLOCK).mapColor(MapColor.TERRACOTTA_BROWN).sound(BlockSoundSets.NETHERITE_BLOCK)
     );
     public static final StationBlock TRACK_STATION = (StationBlock) register(
         AllBlockItemIds.TRACK_STATION,
         StationBlock::new,
-        Properties.ofFullCopy(Blocks.GOLD_BLOCK).mapColor(MapColor.PODZOL).sound(SoundType.NETHERITE_BLOCK)
+        Properties.ofFullCopy(Blocks.GOLD_BLOCK).mapColor(MapColor.PODZOL).sound(BlockSoundSets.NETHERITE_BLOCK)
     );
     public static final TrackObserverBlock TRACK_OBSERVER = (TrackObserverBlock) register(
         AllBlockItemIds.TRACK_OBSERVER,
         TrackObserverBlock::new,
         Properties.ofFullCopy(Blocks.GOLD_BLOCK).mapColor(MapColor.PODZOL).noOcclusion()
-            .sound(SoundType.NETHERITE_BLOCK)
+            .sound(BlockSoundSets.NETHERITE_BLOCK)
     );
     public static final ColorCollection<SeatBlock> SEAT = (ColorCollection) ColorCollection.registerBlocks(
         AllBlockItemIds.SEAT,
         Blocks::register,
         SeatBlock::new,
-        color -> Properties.ofFullCopy(Blocks.STRIPPED_SPRUCE_WOOD).mapColor(color.getMapColor())
+        color -> Properties.ofFullCopy(Blocks.STRIPPED_SPRUCE_WOOD).mapColor(MapColor.DYE_TO_DEFAULT_COLOR.pick(color))
             .bounceRestitution(0.66f)
     );
     public static final RollerBlock MECHANICAL_ROLLER = (RollerBlock) register(
@@ -998,40 +999,40 @@ public class AllBlocks {
         AllBlockItemIds.PACKAGER,
         PackagerBlock::new,
         Properties.ofFullCopy(Blocks.GOLD_BLOCK).noOcclusion().isRedstoneConductor(Blocks::never)
-            .mapColor(MapColor.TERRACOTTA_BLUE).sound(SoundType.NETHERITE_BLOCK)
+            .mapColor(MapColor.TERRACOTTA_BLUE).sound(BlockSoundSets.NETHERITE_BLOCK)
     );
     public static final CardboardBlock CARDBOARD_BLOCK = (CardboardBlock) register(
         AllBlockItemIds.CARDBOARD_BLOCK,
         CardboardBlock::new,
-        Properties.ofFullCopy(Blocks.MUSHROOM_STEM).mapColor(MapColor.COLOR_BROWN).sound(SoundType.CHISELED_BOOKSHELF)
+        Properties.ofFullCopy(Blocks.MUSHROOM_STEM).mapColor(MapColor.COLOR_BROWN).sound(BlockSoundSets.CHISELED_BOOKSHELF)
             .ignitedByLava()
     );
     public static final PackagerLinkBlock STOCK_LINK = (PackagerLinkBlock) register(
         AllBlockItemIds.STOCK_LINK,
         PackagerLinkBlock::new,
-        Properties.ofFullCopy(Blocks.GOLD_BLOCK).mapColor(MapColor.TERRACOTTA_BLUE).sound(SoundType.NETHERITE_BLOCK)
+        Properties.ofFullCopy(Blocks.GOLD_BLOCK).mapColor(MapColor.TERRACOTTA_BLUE).sound(BlockSoundSets.NETHERITE_BLOCK)
     );
     public static final RedstoneRequesterBlock REDSTONE_REQUESTER = (RedstoneRequesterBlock) register(
         AllBlockItemIds.REDSTONE_REQUESTER,
         RedstoneRequesterBlock::new,
-        Properties.ofFullCopy(Blocks.ANDESITE).sound(SoundType.NETHERITE_BLOCK).noOcclusion()
+        Properties.ofFullCopy(Blocks.ANDESITE).sound(BlockSoundSets.NETHERITE_BLOCK).noOcclusion()
     );
     public static final RepackagerBlock REPACKAGER = (RepackagerBlock) register(
         AllBlockItemIds.REPACKAGER,
         RepackagerBlock::new,
         Properties.ofFullCopy(Blocks.GOLD_BLOCK).noOcclusion().isRedstoneConductor(Blocks::never)
-            .mapColor(MapColor.TERRACOTTA_BLUE).sound(SoundType.NETHERITE_BLOCK)
+            .mapColor(MapColor.TERRACOTTA_BLUE).sound(BlockSoundSets.NETHERITE_BLOCK)
     );
     public static final StockTickerBlock STOCK_TICKER = (StockTickerBlock) register(
         AllBlockItemIds.STOCK_TICKER,
         StockTickerBlock::new,
-        Properties.ofFullCopy(Blocks.GOLD_BLOCK).sound(SoundType.GLASS)
+        Properties.ofFullCopy(Blocks.GOLD_BLOCK).sound(BlockSoundSets.GLASS)
     );
     public static final ColorCollection<TableClothBlock> TABLE_CLOTH = (ColorCollection) ColorCollection.registerBlocks(
         AllBlockItemIds.TABLE_CLOTH,
         Blocks::register,
         TableClothBlock::new,
-        color -> Properties.ofFullCopy(Blocks.CARPET.black()).mapColor(color.getMapColor())
+        color -> Properties.ofFullCopy(Blocks.CARPET.black()).mapColor(MapColor.DYE_TO_DEFAULT_COLOR.pick(color))
     );
     public static final TableClothBlock ANDESITE_TABLE_CLOTH = (TableClothBlock) register(
         AllBlockItemIds.ANDESITE_TABLE_CLOTH,
@@ -1052,13 +1053,13 @@ public class AllBlocks {
         AllBlockItemIds.POSTBOX,
         Blocks::register,
         PostboxBlock::new,
-        color -> Properties.ofFullCopy(Blocks.STRIPPED_SPRUCE_WOOD).mapColor(color.getMapColor())
+        color -> Properties.ofFullCopy(Blocks.STRIPPED_SPRUCE_WOOD).mapColor(MapColor.DYE_TO_DEFAULT_COLOR.pick(color))
     );
     public static final FrogportBlock PACKAGE_FROGPORT = (FrogportBlock) register(
         AllBlockItemIds.PACKAGE_FROGPORT,
         FrogportBlock::new,
         Properties.ofFullCopy(Blocks.GOLD_BLOCK).noOcclusion().mapColor(MapColor.TERRACOTTA_BLUE)
-            .sound(SoundType.NETHERITE_BLOCK)
+            .sound(BlockSoundSets.NETHERITE_BLOCK)
     );
     public static final FactoryPanelBlock FACTORY_GAUGE = (FactoryPanelBlock) register(
         AllBlockItemIds.FACTORY_GAUGE,
@@ -1073,7 +1074,7 @@ public class AllBlocks {
     public static final ItemHatchBlock ITEM_HATCH = (ItemHatchBlock) register(
         AllBlockItemIds.ITEM_HATCH,
         ItemHatchBlock::new,
-        Properties.ofFullCopy(Blocks.GOLD_BLOCK).mapColor(MapColor.TERRACOTTA_BLUE).sound(SoundType.NETHERITE_BLOCK)
+        Properties.ofFullCopy(Blocks.GOLD_BLOCK).mapColor(MapColor.TERRACOTTA_BLUE).sound(BlockSoundSets.NETHERITE_BLOCK)
     );
     public static final PlacardBlock PLACARD = (PlacardBlock) register(
         AllBlockItemIds.PLACARD,
@@ -1084,7 +1085,7 @@ public class AllBlocks {
         AllBlockItemIds.TOOLBOX,
         Blocks::register,
         ToolboxBlock::new,
-        color -> Properties.ofFullCopy(Blocks.STRIPPED_SPRUCE_WOOD).forceSolidOn().mapColor(color.getMapColor())
+        color -> Properties.ofFullCopy(Blocks.STRIPPED_SPRUCE_WOOD).forceSolidOn().mapColor(MapColor.DYE_TO_DEFAULT_COLOR.pick(color))
     );
     public static final SchematicTableBlock SCHEMATIC_TABLE = (SchematicTableBlock) register(
         AllBlockItemIds.SCHEMATIC_TABLE,
@@ -1106,47 +1107,47 @@ public class AllBlocks {
     public static final MetalLadderBlock ANDESITE_LADDER = (MetalLadderBlock) register(
         AllBlockItemIds.ANDESITE_LADDER,
         MetalLadderBlock::new,
-        Properties.ofFullCopy(Blocks.LADDER).mapColor(MapColor.STONE).sound(SoundType.COPPER)
+        Properties.ofFullCopy(Blocks.LADDER).mapColor(MapColor.STONE).sound(BlockSoundSets.COPPER)
     );
     public static final MetalLadderBlock BRASS_LADDER = (MetalLadderBlock) register(
         AllBlockItemIds.BRASS_LADDER,
         MetalLadderBlock::new,
-        Properties.ofFullCopy(Blocks.LADDER).mapColor(MapColor.TERRACOTTA_YELLOW).sound(SoundType.COPPER)
+        Properties.ofFullCopy(Blocks.LADDER).mapColor(MapColor.TERRACOTTA_YELLOW).sound(BlockSoundSets.COPPER)
     );
     public static final MetalLadderBlock COPPER_LADDER = (MetalLadderBlock) register(
         AllBlockItemIds.COPPER_LADDER,
         MetalLadderBlock::new,
-        Properties.ofFullCopy(Blocks.LADDER).mapColor(MapColor.COLOR_ORANGE).sound(SoundType.COPPER)
+        Properties.ofFullCopy(Blocks.LADDER).mapColor(MapColor.COLOR_ORANGE).sound(BlockSoundSets.COPPER)
     );
     public static final MetalScaffoldingBlock ANDESITE_SCAFFOLD = (MetalScaffoldingBlock) register(
         AllBlockItemIds.ANDESITE_SCAFFOLD,
         MetalScaffoldingBlock::new,
-        Properties.ofFullCopy(Blocks.SCAFFOLDING).sound(SoundType.COPPER).mapColor(MapColor.STONE)
+        Properties.ofFullCopy(Blocks.SCAFFOLDING).sound(BlockSoundSets.COPPER).mapColor(MapColor.STONE)
     );
     public static final MetalScaffoldingBlock BRASS_SCAFFOLD = (MetalScaffoldingBlock) register(
         AllBlockItemIds.BRASS_SCAFFOLD,
         MetalScaffoldingBlock::new,
-        Properties.ofFullCopy(Blocks.SCAFFOLDING).sound(SoundType.COPPER).mapColor(MapColor.TERRACOTTA_YELLOW)
+        Properties.ofFullCopy(Blocks.SCAFFOLDING).sound(BlockSoundSets.COPPER).mapColor(MapColor.TERRACOTTA_YELLOW)
     );
     public static final MetalScaffoldingBlock COPPER_SCAFFOLD = (MetalScaffoldingBlock) register(
         AllBlockItemIds.COPPER_SCAFFOLD,
         MetalScaffoldingBlock::new,
-        Properties.ofFullCopy(Blocks.SCAFFOLDING).sound(SoundType.COPPER).mapColor(MapColor.COLOR_ORANGE)
+        Properties.ofFullCopy(Blocks.SCAFFOLDING).sound(BlockSoundSets.COPPER).mapColor(MapColor.COLOR_ORANGE)
     );
     public static final IronBarsBlock ANDESITE_BARS = (IronBarsBlock) register(
         AllBlockItemIds.ANDESITE_BARS,
         IronBarsBlock::new,
-        Properties.ofFullCopy(Blocks.IRON_BARS).sound(SoundType.COPPER).mapColor(MapColor.STONE)
+        Properties.ofFullCopy(Blocks.IRON_BARS).sound(BlockSoundSets.COPPER).mapColor(MapColor.STONE)
     );
     public static final IronBarsBlock BRASS_BARS = (IronBarsBlock) register(
         AllBlockItemIds.BRASS_BARS,
         IronBarsBlock::new,
-        Properties.ofFullCopy(Blocks.IRON_BARS).sound(SoundType.COPPER).mapColor(MapColor.TERRACOTTA_YELLOW)
+        Properties.ofFullCopy(Blocks.IRON_BARS).sound(BlockSoundSets.COPPER).mapColor(MapColor.TERRACOTTA_YELLOW)
     );
     public static final IronBarsBlock COPPER_BARS = (IronBarsBlock) register(
         AllBlockItemIds.COPPER_BARS,
         IronBarsBlock::new,
-        Properties.ofFullCopy(Blocks.IRON_BARS).sound(SoundType.COPPER).mapColor(MapColor.COLOR_ORANGE)
+        Properties.ofFullCopy(Blocks.IRON_BARS).sound(BlockSoundSets.COPPER).mapColor(MapColor.COLOR_ORANGE)
     );
     public static final TrainTrapdoorBlock TRAIN_TRAPDOOR = (TrainTrapdoorBlock) register(
         AllBlockItemIds.TRAIN_TRAPDOOR,
@@ -1165,7 +1166,7 @@ public class AllBlocks {
     public static final CardboardBlock BOUND_CARDBOARD_BLOCK = (CardboardBlock) register(
         AllBlockItemIds.BOUND_CARDBOARD_BLOCK,
         CardboardBlock::new,
-        Properties.ofFullCopy(Blocks.MUSHROOM_STEM).mapColor(MapColor.COLOR_BROWN).sound(SoundType.CHISELED_BOOKSHELF)
+        Properties.ofFullCopy(Blocks.MUSHROOM_STEM).mapColor(MapColor.COLOR_BROWN).sound(BlockSoundSets.CHISELED_BOOKSHELF)
             .ignitedByLava()
     );
     public static final ExperienceBlock EXPERIENCE_BLOCK = (ExperienceBlock) register(
@@ -1178,7 +1179,7 @@ public class AllBlocks {
         AllBlockItemIds.ROSE_QUARTZ_BLOCK,
         RotatedPillarBlock::new,
         Properties.ofFullCopy(Blocks.AMETHYST_BLOCK).mapColor(MapColor.TERRACOTTA_PINK).requiresCorrectToolForDrops()
-            .sound(SoundType.DEEPSLATE)
+            .sound(BlockSoundSets.DEEPSLATE)
     );
     public static final Block ROSE_QUARTZ_TILES = register(
         AllBlockItemIds.ROSE_QUARTZ_TILES,

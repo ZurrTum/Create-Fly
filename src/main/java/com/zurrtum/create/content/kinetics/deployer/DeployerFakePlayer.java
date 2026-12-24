@@ -102,8 +102,12 @@ public class DeployerFakePlayer extends FakePlayerEntity implements DeployerPlay
     }
 
     @Override
-    public boolean canBeAffected(MobEffectInstance effect) {
+    public boolean addEffect(MobEffectInstance effect, @Nullable Entity source) {
         return false;
+    }
+
+    @Override
+    public void forceAddEffect(MobEffectInstance effect, @Nullable Entity source) {
     }
 
     @Override

@@ -1,5 +1,6 @@
 package com.zurrtum.create.client.content.trains.track;
 
+import com.zurrtum.create.catnip.math.MathHelper;
 import com.mojang.blaze3d.platform.Window;
 import com.zurrtum.create.catnip.theme.Color;
 import com.zurrtum.create.client.foundation.utility.CreateLang;
@@ -9,7 +10,6 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
-import net.minecraft.util.Mth;
 
 public class TrackPlacementOverlay {
     public static void render(Minecraft mc, GuiGraphicsExtractor guiGraphics) {
@@ -36,7 +36,7 @@ public class TrackPlacementOverlay {
         Window window = mc.getWindow();
         int x = (window.getGuiScaledWidth() - mc.font.width(text)) / 2;
         int y = window.getGuiScaledHeight() - 61;
-        Color color = new Color(0x4ADB4A).setAlpha(Mth.clamp(
+        Color color = new Color(0x4ADB4A).setAlpha(MathHelper.clamp(
             (TrackPlacementClient.extraTipWarmup - 4) / 3.0f,
             0.1f,
             1

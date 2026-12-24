@@ -1,11 +1,12 @@
 package com.zurrtum.create.client;
 
+import net.minecraft.client.core.registries.BuiltInClientRegistries;
+import net.minecraft.core.Registry;
 import com.mojang.serialization.MapCodec;
 import com.zurrtum.create.AllBlocks;
 import com.zurrtum.create.client.infrastructure.model.*;
 import net.minecraft.client.renderer.block.dispatch.BlockStateModel.UnbakedRoot;
 import net.minecraft.client.renderer.item.ItemModel;
-import net.minecraft.client.renderer.item.ItemModels;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.ColorCollection;
@@ -50,10 +51,10 @@ public class AllModels {
     }
 
     public static <T extends ItemModel.Unbaked> void register(Identifier id, MapCodec<T> codec) {
-        ItemModels.ID_MAPPER.put(id, codec);
+        Registry.register(BuiltInClientRegistries.ITEM_MODEL_TYPE, id, codec);
     }
 
-    public static void register() {
+    public static void registerTypes() {
         register(WrenchModel.ID, WrenchModel.Unbaked.CODEC);
         register(PotatoCannonModel.ID, PotatoCannonModel.Unbaked.CODEC);
         register(ExtendoGripModel.ID, ExtendoGripModel.Unbaked.CODEC);
@@ -63,7 +64,9 @@ public class AllModels {
         register(NormalModel.ID, NormalModel.Unbaked.CODEC);
         register(SandPaperModel.ID, SandPaperModel.Unbaked.CODEC);
         register(LinkedControllerModel.ID, LinkedControllerModel.Unbaked.CODEC);
+    }
 
+    public static void register() {
         BiFunction<BlockState, UnbakedRoot, UnbakedRoot> andesiteCasing = CTModel.of(AllCTBehaviours.ANDESITE_CASING);
         BiFunction<BlockState, UnbakedRoot, UnbakedRoot> brassCasing = CTModel.of(AllCTBehaviours.BRASS_CASING);
         BiFunction<BlockState, UnbakedRoot, UnbakedRoot> copperCasing = CTModel.of(AllCTBehaviours.COPPER_CASING);

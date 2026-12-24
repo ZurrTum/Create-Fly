@@ -107,8 +107,6 @@ public class SchematicChunkSource extends ChunkSource {
                 ClockManager pClockManager,
                 EnvironmentAttributeSystem pEnvironmentAttributes,
                 boolean pIsClientSide,
-                boolean pIsDebug,
-                long pBiomeZoomSeed,
                 int pMaxChainedNeighborUpdates
             ) {
                 super(
@@ -117,8 +115,6 @@ public class SchematicChunkSource extends ChunkSource {
                     pRegistryAccess,
                     pDimensionTypeRegistration,
                     pIsClientSide,
-                    pIsDebug,
-                    pBiomeZoomSeed,
                     pMaxChainedNeighborUpdates
                 );
                 access = pRegistryAccess;
@@ -140,8 +136,6 @@ public class SchematicChunkSource extends ChunkSource {
                     level.clockManager(),
                     level.environmentAttributes(),
                     false,
-                    false,
-                    0,
                     0
                 );
             }
@@ -198,7 +192,7 @@ public class SchematicChunkSource extends ChunkSource {
             }
 
             @Override
-            public Holder<Biome> getUncachedNoiseBiome(int pX, int pY, int pZ) {
+            public Holder<Biome> getUncachedBiome(int pX, int pY, int pZ) {
                 return null;
             }
 
@@ -291,11 +285,6 @@ public class SchematicChunkSource extends ChunkSource {
                 float p_220377_,
                 long p_220378_
             ) {
-            }
-
-            @Override
-            public String gatherChunkSourceStats() {
-                return null;
             }
 
             @Override

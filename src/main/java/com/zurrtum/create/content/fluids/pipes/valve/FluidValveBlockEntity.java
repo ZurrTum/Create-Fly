@@ -1,5 +1,6 @@
 package com.zurrtum.create.content.fluids.pipes.valve;
 
+import com.zurrtum.create.catnip.math.MathHelper;
 import com.zurrtum.create.AllBlockEntityTypes;
 import com.zurrtum.create.api.behaviour.BlockEntityBehaviour;
 import com.zurrtum.create.catnip.animation.LerpedFloat;
@@ -12,7 +13,6 @@ import com.zurrtum.create.foundation.blockEntity.SmartBlockEntity;
 import com.zurrtum.create.infrastructure.fluids.FluidStack;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.util.Mth;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
@@ -61,7 +61,7 @@ public class FluidValveBlockEntity extends KineticBlockEntity {
     }
 
     private float getChaseSpeed() {
-        return Mth.clamp(Math.abs(getSpeed()) / 16 / 20, 0, 1);
+        return MathHelper.clamp(Math.abs(getSpeed()) / 16 / 20, 0, 1);
     }
 
     @Override

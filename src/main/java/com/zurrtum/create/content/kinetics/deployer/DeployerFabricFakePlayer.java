@@ -1,5 +1,6 @@
 package com.zurrtum.create.content.kinetics.deployer;
 
+import net.minecraft.world.entity.Entity;
 import com.mojang.authlib.GameProfile;
 import net.fabricmc.fabric.api.entity.FakePlayer;
 import net.minecraft.core.BlockPos;
@@ -101,8 +102,12 @@ public class DeployerFabricFakePlayer extends FakePlayer implements DeployerPlay
     }
 
     @Override
-    public boolean canBeAffected(MobEffectInstance effect) {
+    public boolean addEffect(MobEffectInstance effect, @Nullable Entity source) {
         return false;
+    }
+
+    @Override
+    public void forceAddEffect(MobEffectInstance effect, @Nullable Entity source) {
     }
 
     @Override

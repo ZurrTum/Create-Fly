@@ -1,5 +1,6 @@
 package com.zurrtum.create.client.content.kinetics.deployer;
 
+import com.zurrtum.create.catnip.math.MathHelper;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.PoseStack.Pose;
 import com.mojang.math.Axis;
@@ -179,7 +180,7 @@ public class DeployerRenderer implements BlockEntityRenderer<DeployerBlockEntity
             progress = (be.timer - partialTicks * timerSpeed) / 1000.0f;
         }
         float handLength = be.mode == Mode.PUNCH ? 0.1875f : be.heldItem.isEmpty() ? 0 : 0.25f;
-        return Math.min(Mth.clamp(progress, 0, 1) * (be.reach + handLength), 1.3125f);
+        return Math.min(MathHelper.clamp(progress, 0, 1) * (be.reach + handLength), 1.3125f);
     }
 
     static PartialModel getHandPose(Mode mode) {

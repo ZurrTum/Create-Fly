@@ -31,13 +31,11 @@ public class DrainingCategory extends CreateCategory {
             output.add(new DrainingView(entry.id().identifier(), entry.value()));
         }
         for (Fluid fluid : BuiltInRegistries.FLUID) {
-            if (fluid.isSource(fluid.defaultFluidState())) {
-                Item bucket = fluid.getBucket();
-                if (bucket == Items.AIR) {
-                    continue;
-                }
-                registerGenericItem(bucket.getDefaultInstance(), output);
+            Item bucket = BuiltInRegistries.ITEM.getValue(fluid.getBucket());
+            if (bucket == Items.AIR) {
+                continue;
             }
+            registerGenericItem(bucket.getDefaultInstance(), output);
         }
         registerGenericItem(Items.MILK_BUCKET.getDefaultInstance(), output);
     }

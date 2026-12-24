@@ -1,5 +1,6 @@
 package com.zurrtum.create.client.content.fluids.pipes;
 
+import com.zurrtum.create.catnip.math.MathHelper;
 import com.zurrtum.create.api.behaviour.BlockEntityBehaviour;
 import com.zurrtum.create.catnip.animation.LerpedFloat;
 import com.zurrtum.create.catnip.data.Iterate;
@@ -25,7 +26,6 @@ import net.minecraft.client.renderer.block.FluidModel;
 import net.minecraft.client.renderer.block.FluidStateModelSet;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.core.Direction;
-import net.minecraft.util.Mth;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.FluidState;
@@ -125,7 +125,7 @@ public class GlassPipeVisual extends AbstractBlockEntityVisual<StraightPipeBlock
             }
 
             var yStart = inbound ? 0 : 0.5f;
-            var progressOffset = Mth.clamp(progress * 0.5f, 0, 1);
+            var progressOffset = MathHelper.clamp(progress * 0.5f, 0, 1);
 
             var fluidInstance = stream.get(flowTexture);
 

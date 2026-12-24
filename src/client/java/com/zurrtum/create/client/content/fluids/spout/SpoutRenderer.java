@@ -1,5 +1,6 @@
 package com.zurrtum.create.client.content.fluids.spout;
 
+import com.zurrtum.create.catnip.math.MathHelper;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.PoseStack.Pose;
 import com.zurrtum.create.client.AllPartialModels;
@@ -98,7 +99,7 @@ public class SpoutRenderer implements BlockEntityRenderer<SpoutBlockEntity, Spou
             if (processingTicks != -1) {
                 processingPT = processingTicks - tickProgress;
                 float processingProgress = 1 - (processingPT - 5) / 10;
-                processingProgress = Mth.clamp(processingProgress, 0, 1);
+                processingProgress = MathHelper.clamp(processingProgress, 0, 1);
                 radius = (float) (Math.pow(2 * processingProgress - 1, 2) - 1);
                 AABB box = new AABB(0.5, 0.0, 0.5, 0.5, -1.2, 0.5).inflate(radius / 32.0f);
                 state.process = FluidRenderHelper.extractFluidRenderState(

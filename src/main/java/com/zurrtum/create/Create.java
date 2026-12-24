@@ -131,6 +131,7 @@ public class Create implements ModInitializer {
         AllFeatures.register();
         AllPlacedFeatures.register();
         AllPlacementModifiers.register();
+        AllDispenseBehaviors.register();
         AllMountedDispenseItemBehaviors.register();
         AllBlockSpoutingBehaviours.register();
         AllDataComponentPredicates.register();

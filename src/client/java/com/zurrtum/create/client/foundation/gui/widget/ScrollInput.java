@@ -1,5 +1,6 @@
 package com.zurrtum.create.client.foundation.gui.widget;
 
+import net.minecraft.core.Holder;
 import com.zurrtum.create.AllSoundEvents;
 import com.zurrtum.create.client.catnip.gui.widget.AbstractSimiWidget;
 import com.zurrtum.create.client.foundation.blockEntity.behaviour.scrollValue.ScrollValueBehaviour.StepContext;
@@ -151,8 +152,9 @@ public class ScrollInput extends AbstractSimiWidget {
         if (priorState != state) {
             if (!soundPlayed) {
                 mc.getSoundManager().play(SimpleSoundInstance.forUI(
-                    AllSoundEvents.SCROLL_VALUE.getMainEvent(),
-                    1.5f + 0.1f * (state - min) / (max - min)
+                    Holder.direct(AllSoundEvents.SCROLL_VALUE.getMainEvent()),
+                    1.5f + 0.1f * (state - min) / (max - min),
+                    0.25F
                 ));
             }
             soundPlayed = true;

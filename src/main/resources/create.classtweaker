@@ -1,5 +1,8 @@
 classTweaker v1 official
 accessible class com/mojang/renderpearl/backend/opengl/GlDevice
+accessible class com/mojang/renderpearl/backend/opengl/GlCommandEncoder
+accessible class com/mojang/renderpearl/backend/opengl/GlSampler
+accessible class com/mojang/renderpearl/backend/opengl/GlTexture
 accessible class net/minecraft/client/gui/GuiGraphicsExtractor$ScissorStack
 accessible class net/minecraft/client/gui/Hud$ContextualInfo
 accessible class net/minecraft/client/gui/render/GuiRenderer$Draw
@@ -23,12 +26,12 @@ accessible field com/mojang/blaze3d/platform/NativeImage MEMORY_POOL Lcom/mojang
 accessible field com/mojang/blaze3d/vertex/BufferBuilder vertices I
 accessible field com/mojang/blaze3d/vertex/PoseStack poses Ljava/util/List;
 accessible field com/mojang/blaze3d/vertex/PoseStack$Pose trustedNormals Z
-accessible field com/mojang/renderpearl/backend/opengl/GlStateManager activeTexture I
 accessible field com/mojang/renderpearl/frontend/FrontendGpuDevice backend Lcom/mojang/renderpearl/backend/api/GpuDeviceBackend;
+accessible field com/mojang/renderpearl/backend/opengl/GlStateManager activeTexture I
+accessible field com/mojang/renderpearl/backend/opengl/GlCommandEncoder lastPipeline Lcom/mojang/renderpearl/backend/opengl/GlRenderPipeline;
 accessible field net/minecraft/client/DeltaTracker$Timer deltaTickResidual F
 accessible field net/minecraft/client/gui/components/AbstractWidget tooltip Lnet/minecraft/client/gui/components/WidgetTooltipHolder;
 accessible field net/minecraft/client/gui/components/CommandSuggestions suggestions Lnet/minecraft/client/gui/components/CommandSuggestions$SuggestionsList;
-accessible field net/minecraft/client/gui/components/debug/DebugScreenEntries ENTRIES_BY_ID Ljava/util/Map;
 accessible field net/minecraft/client/gui/components/EditBox font Lnet/minecraft/client/gui/Font;
 accessible field net/minecraft/client/gui/components/EditBox highlightPos I
 accessible field net/minecraft/client/gui/components/EditBox preeditOverlay Lnet/minecraft/client/gui/components/IMEPreeditOverlay;
@@ -47,7 +50,6 @@ accessible field net/minecraft/client/gui/render/pip/PictureInPictureRenderer pr
 accessible field net/minecraft/client/gui/render/pip/PictureInPictureRenderer submitNodeStorage Lnet/minecraft/client/renderer/SubmitNodeStorage;
 accessible field net/minecraft/client/gui/render/pip/PictureInPictureRenderer texture Lcom/mojang/renderpearl/api/textures/GpuTexture;
 accessible field net/minecraft/client/gui/render/pip/PictureInPictureRenderer textureView Lcom/mojang/renderpearl/api/textures/GpuTextureView;
-accessible field net/minecraft/client/gui/screens/inventory/AbstractContainerScreen hoveredSlot Lnet/minecraft/world/inventory/Slot;
 accessible field net/minecraft/client/gui/screens/Screen renderables Ljava/util/List;
 accessible field net/minecraft/client/KeyMapping defaultKey Lcom/mojang/blaze3d/platform/InputConstants$Key;
 accessible field net/minecraft/client/KeyMapping key Lcom/mojang/blaze3d/platform/InputConstants$Key;
@@ -59,7 +61,6 @@ accessible field net/minecraft/client/multiplayer/ClientCommonPacketListenerImpl
 accessible field net/minecraft/client/multiplayer/ClientLevel minecraft Lnet/minecraft/client/Minecraft;
 accessible field net/minecraft/client/multiplayer/ClientPacketListener level Lnet/minecraft/client/multiplayer/ClientLevel;
 accessible field net/minecraft/client/multiplayer/ClientPacketListener serverChunkRadius I
-accessible field net/minecraft/client/multiplayer/ClientSuggestionProvider minecraft Lnet/minecraft/client/Minecraft;
 accessible field net/minecraft/client/particle/Particle stoppedByCollision Z
 accessible field net/minecraft/client/particle/ParticleEngine RENDER_ORDER Ljava/util/List;
 accessible field net/minecraft/client/particle/ParticleEngine resourceManager Lnet/minecraft/client/particle/ParticleResources;
@@ -86,7 +87,6 @@ accessible field net/minecraft/client/renderer/entity/ItemEntityRenderer random 
 accessible field net/minecraft/client/renderer/feature/FeatureRenderDispatcher featureRenderers Lnet/minecraft/client/renderer/feature/FeatureRendererMap;
 accessible field net/minecraft/client/renderer/fog/FogRenderer FOG_ENVIRONMENTS Ljava/util/List;
 accessible field net/minecraft/client/renderer/GameRenderer useUiLightmap Z
-accessible field net/minecraft/client/renderer/item/ItemModels ID_MAPPER Lnet/minecraft/util/ExtraCodecs$LateBoundIdMapper;
 accessible field net/minecraft/client/renderer/item/ItemStackRenderState activeLayerCount I
 accessible field net/minecraft/client/renderer/item/ItemStackRenderState cachedModelBoundingBox Lnet/minecraft/world/phys/AABB;
 accessible field net/minecraft/client/renderer/item/ItemStackRenderState displayContext Lnet/minecraft/world/item/ItemDisplayContext;
@@ -95,15 +95,8 @@ accessible field net/minecraft/client/renderer/item/ItemStackRenderState$LayerRe
 accessible field net/minecraft/client/renderer/item/ItemStackRenderState$LayerRenderState itemTransform Lnet/minecraft/client/resources/model/cuboid/ItemTransform;
 accessible field net/minecraft/client/renderer/item/ItemStackRenderState$LayerRenderState localTransform Lorg/joml/Matrix4f;
 accessible field net/minecraft/client/renderer/item/ItemStackRenderState$LayerRenderState usesBlockLight Z
-accessible field net/minecraft/client/renderer/RenderPipelines BLOCK_SNIPPET Lcom/mojang/renderpearl/api/pipeline/RenderPipeline$Snippet;
-accessible field net/minecraft/client/renderer/RenderPipelines BLOCK_SNIPPET Lcom/mojang/renderpearl/api/pipeline/RenderPipeline$Snippet;
-accessible field net/minecraft/client/renderer/RenderPipelines DEBUG_FILLED_SNIPPET Lcom/mojang/renderpearl/api/pipeline/RenderPipeline$Snippet;
-accessible field net/minecraft/client/renderer/RenderPipelines ENTITY_SNIPPET Lcom/mojang/renderpearl/api/pipeline/RenderPipeline$Snippet;
-accessible field net/minecraft/client/renderer/RenderPipelines GLOBALS_SNIPPET Lcom/mojang/renderpearl/api/pipeline/RenderPipeline$Snippet;
-accessible field net/minecraft/client/renderer/RenderPipelines GUI_SNIPPET Lcom/mojang/renderpearl/api/pipeline/RenderPipeline$Snippet;
-accessible field net/minecraft/client/renderer/RenderPipelines MATRICES_FOG_SNIPPET Lcom/mojang/renderpearl/api/pipeline/RenderPipeline$Snippet;
-accessible field net/minecraft/client/renderer/RenderPipelines PARTICLE_SNIPPET Lcom/mojang/renderpearl/api/pipeline/RenderPipeline$Snippet;
-accessible field net/minecraft/client/renderer/rendertype/RenderSetup pipeline Lcom/mojang/renderpearl/api/pipeline/RenderPipeline;
+accessible field net/minecraft/client/renderer/pipeline/RenderPipelines GLOBALS_SNIPPET Lcom/mojang/blaze3d/pipeline/RenderPipeline$Snippet;
+accessible field net/minecraft/client/renderer/pipeline/RenderPipelines MATRICES_FOG_SNIPPET Lcom/mojang/blaze3d/pipeline/RenderPipeline$Snippet;
 accessible field net/minecraft/client/renderer/rendertype/RenderSetup textures Ljava/util/Map;
 accessible field net/minecraft/client/renderer/rendertype/RenderSetup useLightmap Z
 accessible field net/minecraft/client/renderer/rendertype/RenderSetup useOverlay Z
@@ -119,12 +112,8 @@ accessible field net/minecraft/client/resources/model/cuboid/CuboidModel GSON Lc
 accessible field net/minecraft/client/resources/model/ModelBakery BREAKING_LOCATIONS Ljava/util/List;
 accessible field net/minecraft/client/resources/model/ModelBakery BREAKING_LOCATIONS_OIT Ljava/util/List;
 accessible field net/minecraft/client/resources/model/ModelBakery DESTROY_STAGE_COUNT I
-accessible field net/minecraft/commands/synchronization/ArgumentTypeInfos BY_CLASS Ljava/util/Map;
 accessible field net/minecraft/core/component/DataComponentPatch map Lit/unimi/dsi/fastutil/objects/Reference2ObjectMap;
 accessible field net/minecraft/core/component/PatchedDataComponentMap patch Lit/unimi/dsi/fastutil/objects/Reference2ObjectMap;
-accessible field net/minecraft/core/dispenser/ProjectileDispenseBehavior dispenseConfig Lnet/minecraft/world/item/ProjectileItem$DispenseConfig;
-accessible field net/minecraft/core/dispenser/ProjectileDispenseBehavior projectileItem Lnet/minecraft/world/item/ProjectileItem;
-accessible field net/minecraft/core/registries/BuiltInRegistries WRITABLE_REGISTRY Lnet/minecraft/core/WritableRegistry;
 accessible field net/minecraft/server/level/ServerLevel entityTickList Lnet/minecraft/world/level/entity/EntityTickList;
 accessible field net/minecraft/server/level/ServerPlayer containerCounter I
 accessible field net/minecraft/server/MinecraftServer storageSource Lnet/minecraft/world/level/storage/LevelStorageSource$LevelStorageAccess;
@@ -191,6 +180,10 @@ accessible field net/minecraft/world/level/lighting/LightEngine storage Lnet/min
 accessible field net/minecraft/world/level/lighting/SkyLightSectionStorage$SkyDataLayerStorageMap currentLowestY I
 accessible field net/minecraft/world/level/lighting/SkyLightSectionStorage$SkyDataLayerStorageMap topSections Lit/unimi/dsi/fastutil/longs/Long2IntOpenHashMap;
 accessible field net/minecraft/world/level/storage/TagValueOutput ops Lcom/mojang/serialization/DynamicOps;
+accessible method net/minecraft/resources/RegistryOps <init> (Lcom/mojang/serialization/DynamicOps;Lnet/minecraft/core/HolderGetter$Provider;)V
+accessible method net/minecraft/world/item/component/FireworkExplosion byFireworkTint (I)Lnet/minecraft/world/item/DyeColor;
+accessible method net/minecraft/world/level/levelgen/structure/templatesystem/StructureTemplate <init> ()V
+accessible method net/minecraft/world/level/levelgen/structure/templatesystem/StructureTemplate fillFromWorld (Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;Lnet/minecraft/core/Vec3i;ZLjava/util/List;)V
 accessible method com/mojang/blaze3d/platform/Lighting updateBuffer (Lcom/mojang/blaze3d/platform/Lighting$Entry;Lorg/joml/Vector3fc;Lorg/joml/Vector3fc;)V
 accessible method com/mojang/blaze3d/vertex/PoseStack$Pose computeNormalMatrix ()V
 accessible method net/minecraft/client/gui/components/CommandSuggestions$SuggestionsList <init> (Lnet/minecraft/client/gui/components/CommandSuggestions;IIILjava/util/List;Z)V
@@ -202,19 +195,15 @@ accessible method net/minecraft/client/gui/screens/Screen addRenderableWidget (L
 accessible method net/minecraft/client/model/geom/ModelPart compile (Lcom/mojang/blaze3d/vertex/PoseStack$Pose;Lcom/mojang/blaze3d/vertex/VertexConsumer;III)V
 accessible method net/minecraft/client/multiplayer/ClientLevel getEntities ()Lnet/minecraft/world/level/entity/LevelEntityGetter;
 accessible method net/minecraft/client/particle/ParticleEngine createParticleGroup (Lnet/minecraft/client/particle/ParticleRenderType;)Lnet/minecraft/client/particle/ParticleGroup;
-accessible method net/minecraft/client/particle/ParticleResources register (Lnet/minecraft/core/particles/ParticleType;Lnet/minecraft/client/particle/ParticleProvider;)V
-accessible method net/minecraft/client/particle/ParticleResources register (Lnet/minecraft/core/particles/ParticleType;Lnet/minecraft/client/particle/ParticleResources$SpriteParticleRegistration;)V
+accessible method net/minecraft/client/particle/ParticleResources register (Lnet/minecraft/core/WritableRegistry;Lnet/minecraft/core/particles/ParticleType;Lnet/minecraft/client/particle/ParticleProvider;)V
+accessible method net/minecraft/client/particle/ParticleResources register (Lnet/minecraft/core/WritableRegistry;Lnet/minecraft/core/particles/ParticleType;Lnet/minecraft/client/particle/ParticleResources$SpriteParticleRegistration;)V
 accessible method net/minecraft/client/player/AbstractClientPlayer getPlayerInfo ()Lnet/minecraft/client/multiplayer/PlayerInfo;
-accessible method net/minecraft/client/renderer/blockentity/BlockEntityRenderers register (Lnet/minecraft/world/level/block/entity/BlockEntityType;Lnet/minecraft/client/renderer/blockentity/BlockEntityRendererProvider;)V
 accessible method net/minecraft/client/renderer/blockentity/ChestRenderer getChestMaterial (Lnet/minecraft/world/level/block/entity/BlockEntity;Z)Lnet/minecraft/client/renderer/blockentity/state/ChestRenderState$ChestMaterialType;
 accessible method net/minecraft/client/renderer/entity/EntityRenderer affectedByCulling (Lnet/minecraft/world/entity/Entity;)Z
 accessible method net/minecraft/client/renderer/entity/EntityRenderer getBoundingBoxForCulling (Lnet/minecraft/world/entity/Entity;F)Lnet/minecraft/world/phys/AABB;
-accessible method net/minecraft/client/renderer/entity/EntityRenderers register (Lnet/minecraft/world/entity/EntityType;Lnet/minecraft/client/renderer/entity/EntityRendererProvider;)V
 accessible method net/minecraft/client/renderer/feature/ItemFeatureRenderer computeFoilDecalPose (Lnet/minecraft/world/item/ItemDisplayContext;Lcom/mojang/blaze3d/vertex/PoseStack$Pose;)Lcom/mojang/blaze3d/vertex/PoseStack$Pose;
 accessible method net/minecraft/client/renderer/feature/ItemFeatureRenderer getLayerColorSafe ([ILnet/minecraft/client/resources/model/geometry/BakedQuad$MaterialInfo;)I
-accessible method net/minecraft/client/renderer/FirstPersonHandsAndItemsRenderer renderPlayerHand (Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;ILnet/minecraft/world/entity/HumanoidArm;Lnet/minecraft/client/renderer/state/level/PlayerRenderState;)V
-accessible method net/minecraft/client/renderer/RenderPipelines register (Lcom/mojang/renderpearl/api/pipeline/RenderPipeline;)Lcom/mojang/renderpearl/api/pipeline/RenderPipeline;
-accessible method net/minecraft/client/renderer/RenderPipelines register (Lnet/minecraft/client/renderer/oit/OitPipelineSet;)Lnet/minecraft/client/renderer/oit/OitPipelineSet;
+accessible method net/minecraft/client/renderer/FirstPersonHandsAndItemsRenderer submitPlayerHand (Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;ILnet/minecraft/world/entity/HumanoidArm;Lnet/minecraft/client/renderer/state/level/PlayerRenderState;)V
 accessible method net/minecraft/client/renderer/rendertype/RenderType create (Ljava/lang/String;Lnet/minecraft/client/renderer/rendertype/RenderSetup;)Lnet/minecraft/client/renderer/rendertype/RenderType;
 accessible method net/minecraft/client/renderer/state/level/QuadParticleRenderState renderVertex (Lcom/mojang/blaze3d/vertex/VertexConsumer;Lorg/joml/Quaternionf;FFFFFFFFII)V
 accessible method net/minecraft/client/renderer/state/level/QuadParticleRenderState$Storage <init> ()V
@@ -223,7 +212,6 @@ accessible method net/minecraft/core/component/DataComponentPatch <init> (Lit/un
 accessible method net/minecraft/core/component/PatchedDataComponentMap ensureMapOwnership ()V
 accessible method net/minecraft/core/particles/SimpleParticleType <init> (Z)V
 accessible method net/minecraft/network/protocol/game/ClientboundAddEntityPacket <init> (Lnet/minecraft/network/RegistryFriendlyByteBuf;)V
-accessible method net/minecraft/resources/RegistryOps <init> (Lcom/mojang/serialization/DynamicOps;Lnet/minecraft/resources/RegistryOps$RegistryInfoLookup;)V
 accessible method net/minecraft/server/level/ServerLevel getEntities ()Lnet/minecraft/world/level/entity/LevelEntityGetter;
 accessible method net/minecraft/server/level/ServerPlayer initMenu (Lnet/minecraft/world/inventory/AbstractContainerMenu;)V
 accessible method net/minecraft/server/level/ServerPlayer nextContainerCounter ()V
@@ -257,7 +245,6 @@ accessible method net/minecraft/world/level/block/Blocks register (Lnet/minecraf
 accessible method net/minecraft/world/level/block/Blocks register (Lnet/minecraft/references/BlockItemId;Lnet/minecraft/world/level/block/state/BlockBehaviour$Properties;)Lnet/minecraft/world/level/block/Block;
 accessible method net/minecraft/world/level/block/Blocks register (Lnet/minecraft/resources/ResourceKey;Ljava/util/function/Function;Lnet/minecraft/world/level/block/state/BlockBehaviour$Properties;)Lnet/minecraft/world/level/block/Block;
 accessible method net/minecraft/world/level/block/CropBlock getAgeProperty ()Lnet/minecraft/world/level/block/state/properties/IntegerProperty;
-accessible method net/minecraft/world/level/block/DispenserBlock getDispenseMethod (Lnet/minecraft/world/level/Level;Lnet/minecraft/world/item/ItemStack;)Lnet/minecraft/core/dispenser/DispenseItemBehavior;
 accessible method net/minecraft/world/level/block/entity/BlockEntityType <init> (Lnet/minecraft/world/level/block/entity/BlockEntityType$BlockEntitySupplier;Ljava/util/Set;)V
 accessible method net/minecraft/world/level/block/IronBarsBlock <init> (Lnet/minecraft/world/level/block/state/BlockBehaviour$Properties;)V
 accessible method net/minecraft/world/level/block/StairBlock <init> (Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/block/state/BlockBehaviour$Properties;)V
@@ -272,7 +259,6 @@ accessible method net/minecraft/world/level/material/Fluids register (Lnet/minec
 accessible method net/minecraft/world/level/storage/TagValueInput <init> (Lnet/minecraft/util/ProblemReporter;Lnet/minecraft/world/level/storage/ValueInputContextHelper;Lnet/minecraft/nbt/CompoundTag;)V
 accessible method net/minecraft/world/level/storage/TagValueOutput <init> (Lnet/minecraft/util/ProblemReporter;Lcom/mojang/serialization/DynamicOps;Lnet/minecraft/nbt/CompoundTag;)V
 extendable class net/minecraft/world/item/crafting/Ingredient
-extendable method net/minecraft/client/gui/components/AbstractWidget extractRenderState (Lnet/minecraft/client/gui/GuiGraphicsExtractor;IIF)V
 extendable method net/minecraft/client/gui/screens/Screen init (II)V
 extendable method net/minecraft/network/protocol/game/ClientboundAddEntityPacket write (Lnet/minecraft/network/RegistryFriendlyByteBuf;)V
 extendable method net/minecraft/world/entity/Entity isLocalInstanceAuthoritative ()Z
@@ -288,3 +274,5 @@ transitive-inject-interface com/mojang/blaze3d/vertex/PoseStack com/zurrtum/crea
 transitive-inject-interface com/mojang/blaze3d/vertex/PoseStack$Pose com/zurrtum/create/client/infrastructure/pose/PoseAffineExtension
 transitive-inject-interface net/minecraft/world/Container com/zurrtum/create/infrastructure/items/ContainerExtension
 transitive-inject-interface net/minecraft/world/WorldlyContainer com/zurrtum/create/infrastructure/items/WorldlyContainerExtension
+accessible field net/minecraft/client/multiplayer/ClientSuggestionContext minecraft Lnet/minecraft/client/Minecraft;
+accessible field net/minecraft/commands/CommandBox dispatcher Lcom/mojang/brigadier/CommandDispatcher;

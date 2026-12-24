@@ -1,5 +1,6 @@
 package com.zurrtum.create.client.infrastructure.particle;
 
+import com.zurrtum.create.catnip.math.MathHelper;
 import com.zurrtum.create.catnip.math.VecHelper;
 import com.zurrtum.create.content.kinetics.fan.AirCurrent;
 import com.zurrtum.create.content.kinetics.fan.IAirCurrentSource;
@@ -13,7 +14,6 @@ import net.minecraft.client.particle.SpriteSet;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.util.LightCoordsUtil;
-import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.phys.Vec3;
@@ -84,7 +84,7 @@ public class AirFlowParticle extends SimpleAnimatedParticle {
             if (type == null) {
                 setColor(0xEEEEEE);
                 setAlpha(0.25f);
-                selectSprite((int) Mth.clamp(distance / airCurrent.maxDistance * 8 + random.nextInt(4), 0, 7));
+                selectSprite((int) MathHelper.clamp(distance / airCurrent.maxDistance * 8 + random.nextInt(4), 0, 7));
             } else {
                 type.morphAirFlow(access, random);
                 selectSprite(random.nextInt(3));

@@ -6,11 +6,11 @@ import com.zurrtum.create.client.catnip.gui.ScreenOpener;
 import com.zurrtum.create.client.content.equipment.goggles.GoggleConfigScreen;
 import com.zurrtum.create.client.infrastructure.config.AllConfigs;
 import com.zurrtum.create.client.infrastructure.config.CClient;
-import net.minecraft.client.multiplayer.ClientSuggestionProvider;
+import net.minecraft.client.multiplayer.ClientSuggestionContext;
 import net.minecraft.network.chat.Component;
 
 public class OverlayConfigCommand {
-    public static LiteralArgumentBuilder<ClientSuggestionProvider> register() {
+    public static LiteralArgumentBuilder<ClientSuggestionContext> register() {
         return ClientCommand.literal(
             "overlay", context -> {
                 context.getSource().minecraft.schedule(() -> ScreenOpener.open(new GoggleConfigScreen()));

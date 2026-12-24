@@ -1,12 +1,12 @@
 package com.zurrtum.create.content.redstone.displayLink.source;
 
+import com.zurrtum.create.catnip.math.MathHelper;
 import com.zurrtum.create.content.redstone.displayLink.DisplayLinkContext;
 import com.zurrtum.create.content.redstone.displayLink.target.DisplayTargetStats;
 import com.zurrtum.create.content.trains.display.FlapDisplayBlockEntity;
 import com.zurrtum.create.content.trains.display.FlapDisplaySection;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
-import net.minecraft.util.Mth;
 import net.minecraft.world.level.block.entity.SignBlockEntity;
 import org.jspecify.annotations.Nullable;
 
@@ -35,7 +35,7 @@ public abstract class PercentOrProgressBarDisplaySource extends NumericSingleLin
         }
 
         // clamp just in case - #7371
-        float currentLevel = Mth.clamp(rawProgress, 0, 1);
+        float currentLevel = MathHelper.clamp(rawProgress, 0, 1);
         int filledLength = (int) (currentLevel * length);
 
         if (length < 1) {
@@ -48,7 +48,7 @@ public abstract class PercentOrProgressBarDisplaySource extends NumericSingleLin
     }
 
     protected MutableComponent formatNumeric(DisplayLinkContext context, Float currentLevel) {
-        return Component.literal(Mth.clamp((int) (currentLevel * 100), 0, 100) + "%");
+        return Component.literal(MathHelper.clamp((int) (currentLevel * 100), 0, 100) + "%");
     }
 
     @Nullable

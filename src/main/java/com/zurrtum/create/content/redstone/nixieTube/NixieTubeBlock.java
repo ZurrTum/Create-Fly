@@ -262,7 +262,7 @@ public class NixieTubeBlock extends DoubleFaceAttachedBlock implements IBE<Nixie
 
     @Override
     public FluidState getFluidState(BlockState state) {
-        return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource(false) : Fluids.EMPTY.defaultFluidState();
+        return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource() : Fluids.EMPTY.defaultFluidState();
     }
 
     @Override
@@ -294,7 +294,7 @@ public class NixieTubeBlock extends DoubleFaceAttachedBlock implements IBE<Nixie
         }
         return state.setValue(
             WATERLOGGED,
-            context.getLevel().getFluidState(context.getClickedPos()).getType() == Fluids.WATER
+            context.getLevel().getFluidState(context.getClickedPos()).isSourceOfType(Fluids.WATER)
         );
     }
 

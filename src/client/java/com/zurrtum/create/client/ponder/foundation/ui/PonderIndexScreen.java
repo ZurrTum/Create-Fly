@@ -1,5 +1,6 @@
 package com.zurrtum.create.client.ponder.foundation.ui;
 
+import com.zurrtum.create.catnip.math.MathHelper;
 import com.mojang.blaze3d.platform.Window;
 import com.zurrtum.create.catnip.registry.RegisteredObjectsHelper;
 import com.zurrtum.create.client.catnip.gui.NavigatableSimiScreen;
@@ -15,7 +16,6 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.client.renderer.Rect2i;
 import net.minecraft.resources.Identifier;
-import net.minecraft.util.Mth;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.ItemLike;
 import org.joml.Matrix3x2fStack;
@@ -66,8 +66,8 @@ public class PonderIndexScreen extends AbstractPonderScreen {
 
         int centerX = width / 2;
         int centerY = height / 2;
-        int targetWidth = Mth.clamp(width - 180, 250, 400);
-        int targetHeight = Mth.clamp(height - 140, 150, 300);
+        int targetWidth = MathHelper.clamp(width - 180, 250, 400);
+        int targetHeight = MathHelper.clamp(height - 140, 150, 300);
 
         maxScreenArea = new Rect2i(centerX - targetWidth / 2, centerY - targetHeight / 2, targetWidth, targetHeight);
 
@@ -111,7 +111,7 @@ public class PonderIndexScreen extends AbstractPonderScreen {
         removeWidgets(paginatedWidgets);
 
         int itemCount = paginationState.getCurrentPageElementCount();
-        int actualItemRows = Mth.clamp((int) Math.ceil((double) itemCount / maxItemsPerRow), 1, maxItemRows);
+        int actualItemRows = MathHelper.clamp((int) Math.ceil((double) itemCount / maxItemsPerRow), 1, maxItemRows);
         LayoutHelper layoutHelper = LayoutHelper.centeredHorizontal(itemCount, actualItemRows, 28, 28, 8);
         usedArea = layoutHelper.getArea();
 
@@ -162,8 +162,8 @@ public class PonderIndexScreen extends AbstractPonderScreen {
 
         hoveredItem = ItemStack.EMPTY;
         Window w = minecraft.getWindow();
-        double mouseX = minecraft.mouseHandler.xpos() * w.getGuiScaledWidth() / w.getScreenWidth();
-        double mouseY = minecraft.mouseHandler.ypos() * w.getGuiScaledHeight() / w.getScreenHeight();
+        double mouseX = minecraft.mouseHandler.getScaledXPos(w);
+        double mouseY = minecraft.mouseHandler.getScaledYPos(w);
         for (GuiEventListener child : children()) {
             if (child instanceof PonderButton button) {
                 if (button.isMouseOver(mouseX, mouseY)) {

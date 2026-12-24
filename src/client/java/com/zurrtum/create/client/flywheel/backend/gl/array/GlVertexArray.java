@@ -1,7 +1,6 @@
 package com.zurrtum.create.client.flywheel.backend.gl.array;
 
 import com.zurrtum.create.client.flywheel.backend.gl.GlObject;
-import com.zurrtum.create.client.flywheel.backend.gl.GlStateTracker;
 import org.lwjgl.opengl.GL30;
 import org.lwjgl.opengl.GL32;
 
@@ -28,7 +27,7 @@ public abstract class GlVertexArray extends GlObject {
     }
 
     public void bindForDraw() {
-        GlStateTracker.bindVao(handle());
+        GL30.glBindVertexArray(handle());
     }
 
     public abstract void bindVertexBuffer(int bindingIndex, int vbo, long offset, int stride);

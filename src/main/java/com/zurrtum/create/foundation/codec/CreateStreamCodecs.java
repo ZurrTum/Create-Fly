@@ -1,7 +1,7 @@
 package com.zurrtum.create.foundation.codec;
 
 import io.netty.buffer.ByteBuf;
-import net.minecraft.core.HolderLookup;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.RegistryFriendlyByteBuf;
@@ -21,18 +21,18 @@ public interface CreateStreamCodecs {
     }
 
     static <C> StreamCodec<RegistryFriendlyByteBuf, C> ofLegacyNbtWithRegistries(
-        BiFunction<C, HolderLookup.Provider, CompoundTag> writer,
-        BiFunction<HolderLookup.Provider, CompoundTag, C> reader
+        BiFunction<C, HolderGetter.Provider, CompoundTag> writer,
+        BiFunction<HolderGetter.Provider, CompoundTag, C> reader
     ) {
         return new StreamCodec<>() {
             @Override
             public C decode(RegistryFriendlyByteBuf buffer) {
-                return reader.apply(buffer.registryAccess(), buffer.readNbt());
+                return reader.apply(buffer.registries(), buffer.readNbt());
             }
 
             @Override
             public void encode(RegistryFriendlyByteBuf buffer, C value) {
-                buffer.writeNbt(writer.apply(value, buffer.registryAccess()));
+                buffer.writeNbt(writer.apply(value, buffer.registries()));
             }
         };
     }

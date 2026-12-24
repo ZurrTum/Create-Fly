@@ -230,7 +230,7 @@ public class PulleyBlockEntity extends LinearActuatorBlockEntity implements Thre
                         level.setBlock(
                             magnetPos,
                             AllBlocks.PULLEY_MAGNET.defaultBlockState()
-                                .setValue(BlockStateProperties.WATERLOGGED, ifluidstate.getType() == Fluids.WATER),
+                                .setValue(BlockStateProperties.WATERLOGGED, ifluidstate.isSourceOfType(Fluids.WATER)),
                             Block.UPDATE_CLIENTS | Block.UPDATE_MOVE_BY_PISTON
                         );
                     }
@@ -247,7 +247,7 @@ public class PulleyBlockEntity extends LinearActuatorBlockEntity implements Thre
 
                         if (destroyPass) {
                             FluidState ifluidstate = level.getFluidState(ropePos);
-                            waterlog[i] = ifluidstate.getType() == Fluids.WATER;
+                            waterlog[i] = ifluidstate.isSourceOfType(Fluids.WATER);
                             level.destroyBlock(
                                 ropePos,
                                 level.getBlockState(ropePos).getCollisionShape(level, ropePos).isEmpty()

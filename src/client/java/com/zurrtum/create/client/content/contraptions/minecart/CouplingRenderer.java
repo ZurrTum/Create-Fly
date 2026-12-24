@@ -1,5 +1,6 @@
 package com.zurrtum.create.client.content.contraptions.minecart;
 
+import com.zurrtum.create.catnip.math.MathHelper;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.PoseStack.Pose;
 import com.mojang.math.Axis;
@@ -283,7 +284,7 @@ public class CouplingRenderer {
         int color = Color.mixColors(
             0xabf0e9,
             0xee8572,
-            (float) Mth.clamp(
+            (float) MathHelper.clamp(
                 Math.abs(first.getCouplingLength(true) - connectedCenter.distanceTo(mainCenter)) * 8,
                 0,
                 1

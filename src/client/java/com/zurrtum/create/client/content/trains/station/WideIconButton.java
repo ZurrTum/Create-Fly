@@ -1,10 +1,10 @@
 package com.zurrtum.create.client.content.trains.station;
 
+import net.minecraft.client.gui.GuiPipeline;
 import com.zurrtum.create.client.catnip.gui.element.ScreenElement;
 import com.zurrtum.create.client.foundation.gui.AllGuiTextures;
 import com.zurrtum.create.client.foundation.gui.widget.IconButton;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
 
 public class WideIconButton extends IconButton {
 
@@ -16,7 +16,7 @@ public class WideIconButton extends IconButton {
     protected void drawBg(GuiGraphicsExtractor graphics, AllGuiTextures button) {
         super.drawBg(graphics, button);
         graphics.blit(
-            RenderPipelines.GUI_TEXTURED,
+            GuiPipeline.TEXTURED,
             button.location,
             getX() + 9,
             getY(),

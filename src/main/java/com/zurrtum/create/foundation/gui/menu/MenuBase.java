@@ -49,7 +49,11 @@ public abstract class MenuBase<T> extends AbstractContainerMenu {
     }
 
     protected Slot createPlayerSlot(Inventory inventory, int index, int x, int y) {
-        return new Slot(inventory, index, x, y);
+        return new Slot(inventory, index, x, y, playerSection(index));
+    }
+
+    protected static Slot.Section playerSection(int index) {
+        return Inventory.isHotbarSlot(index) ? Slot.Section.HOTBAR : Slot.Section.INVENTORY;
     }
 
     @Override

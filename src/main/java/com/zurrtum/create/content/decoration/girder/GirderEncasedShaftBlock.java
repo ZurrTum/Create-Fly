@@ -97,7 +97,7 @@ public class GirderEncasedShaftBlock extends HorizontalAxisKineticBlock implemen
 
     @Override
     public FluidState getFluidState(BlockState state) {
-        return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource(false) : Fluids.EMPTY.defaultFluidState();
+        return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource() : Fluids.EMPTY.defaultFluidState();
     }
 
     @Override
@@ -133,7 +133,7 @@ public class GirderEncasedShaftBlock extends HorizontalAxisKineticBlock implemen
         BlockPos pos = context.getClickedPos();
         FluidState ifluidstate = level.getFluidState(pos);
         BlockState state = super.getStateForPlacement(context);
-        return state.setValue(WATERLOGGED, ifluidstate.getType() == Fluids.WATER);
+        return state.setValue(WATERLOGGED, ifluidstate.isSourceOfType(Fluids.WATER));
     }
 
     @Override

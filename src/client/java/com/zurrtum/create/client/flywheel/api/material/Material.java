@@ -1,6 +1,6 @@
 package com.zurrtum.create.client.flywheel.api.material;
 
-import net.minecraft.client.renderer.texture.AbstractTexture;
+import net.minecraft.client.renderer.texture.TextureHandle;
 import net.minecraft.client.renderer.texture.TextureManager;
 import net.minecraft.resources.Identifier;
 import org.jspecify.annotations.Nullable;
@@ -16,7 +16,7 @@ public interface Material {
 
     Identifier texture();
 
-    AbstractTexture gpuTexture();
+    TextureHandle gpuTexture();
 
     default void prepareTexture(TextureManager textureManager) {
     }

@@ -1,5 +1,6 @@
 package com.zurrtum.create.content.logistics.factoryBoard;
 
+import com.zurrtum.create.foundation.utility.BlockHelper;
 import com.zurrtum.create.AllAdvancements;
 import com.zurrtum.create.AllBlockEntityTypes;
 import com.zurrtum.create.AllBlocks;
@@ -13,12 +14,10 @@ import com.zurrtum.create.foundation.blockEntity.SmartBlockEntity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Direction.Axis;
-import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
@@ -150,15 +149,7 @@ public class FactoryPanelBlockEntity extends SmartBlockEntity {
             lastShape = null;
 
             if (activePanels() > 1) {
-                SoundType soundType = getBlockState().getSoundType();
-                level.playSound(
-                    null,
-                    worldPosition,
-                    soundType.getPlaceSound(),
-                    SoundSource.BLOCKS,
-                    (soundType.getVolume() + 1.0F) / 2.0F,
-                    soundType.getPitch() * 0.8F
-                );
+                BlockHelper.playPlaceSound(level, worldPosition, getBlockState());
             }
 
             return true;
@@ -174,15 +165,7 @@ public class FactoryPanelBlockEntity extends SmartBlockEntity {
             lastShape = null;
 
             if (activePanels() > 0) {
-                SoundType soundType = getBlockState().getSoundType();
-                level.playSound(
-                    null,
-                    worldPosition,
-                    soundType.getBreakSound(),
-                    SoundSource.BLOCKS,
-                    (soundType.getVolume() + 1.0F) / 2.0F,
-                    soundType.getPitch() * 0.8F
-                );
+                BlockHelper.playBreakSound(level, worldPosition, getBlockState());
             }
 
             return true;

@@ -15,8 +15,8 @@ public record IngredientText(IngredientTextContent content) implements Component
     }
 
     @Override
-    public <T> Optional<T> visit(ContentConsumer<T> visitor) {
-        return content.visit(visitor);
+    public <T> Optional<T> visitUnbounded(ContentConsumer<T> visitor) {
+        return content.visitUnbounded(visitor);
     }
 
     @Override
@@ -40,7 +40,7 @@ public record IngredientText(IngredientTextContent content) implements Component
     }
 
     @Override
-    public <T> Optional<T> visit(StyledContentConsumer<T> visitor, Style style) {
-        return content.visit(visitor, style);
+    public <T> Optional<T> visitUnbounded(StyledContentConsumer<T> visitor, Style style) {
+        return content.visitUnbounded(visitor, style);
     }
 }

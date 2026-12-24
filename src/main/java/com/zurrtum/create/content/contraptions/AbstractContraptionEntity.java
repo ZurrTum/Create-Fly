@@ -423,7 +423,7 @@ public abstract class AbstractContraptionEntity extends Entity {
         angle = AngleHelper.angleLerp(0.4f, prevAngle, angle);
         if (level().isClientSide()) {
             living.getInterpolation().cancel();
-            living.lerpHeadTo(0, 0);
+            living.lerpHeadTo(angle);
             living.setYRot(angle);
             living.setXRot(0);
             living.setOldRot();

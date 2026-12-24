@@ -1,14 +1,14 @@
 package com.zurrtum.create.client.catnip.gui.render;
 
+import com.zurrtum.create.client.catnip.render.PonderRenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import com.mojang.blaze3d.vertex.VertexConsumer;
-import com.mojang.renderpearl.api.pipeline.RenderPipeline;
 import net.minecraft.client.gui.navigation.ScreenRectangle;
 import net.minecraft.client.gui.render.TextureSetup;
 import net.minecraft.client.renderer.state.gui.GuiElementRenderState;
 import org.joml.Matrix3x2f;
 import org.jspecify.annotations.Nullable;
 
-import static com.zurrtum.create.client.catnip.render.PonderRenderPipelines.TRIANGLE_FAN;
 
 public record DirectionIndicatorRenderState(Matrix3x2f pose, float r, float g, float b,
                                             ScreenRectangle bounds) implements GuiElementRenderState {
@@ -17,8 +17,8 @@ public record DirectionIndicatorRenderState(Matrix3x2f pose, float r, float g, f
     }
 
     @Override
-    public RenderPipeline pipeline() {
-        return TRIANGLE_FAN;
+    public GuiPipeline pipeline() {
+        return PonderRenderPipelines.GUI_TRIANGLE_FAN;
     }
 
     @Override

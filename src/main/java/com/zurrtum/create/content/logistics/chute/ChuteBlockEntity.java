@@ -1,5 +1,6 @@
 package com.zurrtum.create.content.logistics.chute;
 
+import com.zurrtum.create.catnip.math.MathHelper;
 import com.zurrtum.create.AllAdvancements;
 import com.zurrtum.create.AllBlockEntityTypes;
 import com.zurrtum.create.AllBlocks;
@@ -638,7 +639,7 @@ public class ChuteBlockEntity extends SmartBlockEntity implements Clearable {
         final float gravity = 4.0f;
 
         float motion = (push + pull) * fanSpeedModifier;
-        return (Mth.clamp(motion, -maxItemSpeed, maxItemSpeed) + (motion <= 0 ? -gravity : 0)) / 20.0f;
+        return (MathHelper.clamp(motion, -maxItemSpeed, maxItemSpeed) + (motion <= 0 ? -gravity : 0)) / 20.0f;
     }
 
     @Override

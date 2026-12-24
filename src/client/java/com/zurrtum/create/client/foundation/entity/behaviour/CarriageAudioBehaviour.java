@@ -1,5 +1,6 @@
 package com.zurrtum.create.client.foundation.entity.behaviour;
 
+import com.zurrtum.create.catnip.math.MathHelper;
 import com.zurrtum.create.AllSoundEvents;
 import com.zurrtum.create.AllSoundEvents.SoundEntry;
 import com.zurrtum.create.api.behaviour.EntityBehaviour;
@@ -205,8 +206,8 @@ public class CarriageAudioBehaviour extends EntityBehaviour<CarriageContraptionE
 
         volume = Math.min(volume, distanceFactor.getValue() / 800);
 
-        float pitch = Mth.clamp(speedFactor.getValue() * 2 + 0.25f, 0.75f, 1.95f) - pitchModifier;
-        //		float pitch2 = Mth.clamp(speedFactor.getValue() * 2, 0.75f, 1.25f) - pitchModifier;
+        float pitch = MathHelper.clamp(speedFactor.getValue() * 2 + 0.25f, 0.75f, 1.95f) - pitchModifier;
+        //		float pitch2 = MathHelper.clamp(speedFactor.getValue() * 2, 0.75f, 1.25f) - pitchModifier;
 
         minecartEsqueSound.setPitch(pitch * 1.5f);
 
@@ -271,8 +272,8 @@ public class CarriageAudioBehaviour extends EntityBehaviour<CarriageContraptionE
 
         sharedHonkSound = playIfMissing(mc, sharedHonkSound, continuousSound.getMainEvent(), true);
         sharedHonkSound.setLocation(soundLocation);
-        float fadeout = Mth.clamp((3 - train.honkTicks) / 3.0f, 0, 1);
-        float fadein = Mth.clamp((train.honkTicks - 17) / 3.0f, 0, 1);
+        float fadeout = MathHelper.clamp((3 - train.honkTicks) / 3.0f, 0, 1);
+        float fadein = MathHelper.clamp((train.honkTicks - 17) / 3.0f, 0, 1);
         sharedHonkSound.setVolume(1 - fadeout - fadein);
         sharedHonkSound.setPitch(honkPitch);
 
@@ -346,7 +347,8 @@ public class CarriageAudioBehaviour extends EntityBehaviour<CarriageContraptionE
         private static final SubtitleOverlay OVERLAY = Minecraft.getInstance().gui.hud.subtitleOverlay;
 
         private final boolean repeatSubtitle;
-        private final WeighedSoundEvents weighedSoundEvents = getOrResolve(Minecraft.getInstance().getSoundManager());
+        private final WeighedSoundEvents weighedSoundEvents = Minecraft.getInstance().getSoundManager()
+            .getSoundEvent(identifier);
         private byte subtitleTimer;
 
         protected LoopingSound(SoundEvent soundEvent, SoundSource source, boolean repeatSubtitle) {
@@ -363,7 +365,7 @@ public class CarriageAudioBehaviour extends EntityBehaviour<CarriageContraptionE
                 subtitleTimer++;
 
                 if (subtitleTimer == 20) {
-                    OVERLAY.onPlaySound(this, weighedSoundEvents, sound.getAttenuationDistance());
+                    OVERLAY.onPlaySound(this, weighedSoundEvents, sound.getAttenuationDistance(), true);
                     subtitleTimer = 0;
                 }
             }

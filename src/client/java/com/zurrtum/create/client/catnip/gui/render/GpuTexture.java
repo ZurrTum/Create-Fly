@@ -1,5 +1,6 @@
 package com.zurrtum.create.client.catnip.gui.render;
 
+import net.minecraft.client.renderer.RenderPassLayouts;
 import com.mojang.blaze3d.ProjectionType;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.renderpearl.api.GpuFormat;
@@ -71,6 +72,7 @@ public record GpuTexture(int width, int height, com.mojang.renderpearl.api.textu
         try (FeatureRenderDispatcher.PreparedFrame frame = featureRenderDispatcher.prepareFrame(submitNodeStorage);
              RenderPass renderPass = RenderSystem.getDevice().createCommandEncoder().createRenderPass(
                  () -> "UI Item Transform texture",
+                 RenderPassLayouts.COLOR_DEPTH,
                  textureView,
                  Optional.empty(),
                  depthTextureView,

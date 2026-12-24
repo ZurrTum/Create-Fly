@@ -1,5 +1,7 @@
 package com.zurrtum.create.client.content.decoration;
 
+import java.util.Optional;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import com.zurrtum.create.catnip.data.Iterate;
 import com.zurrtum.create.client.foundation.block.connected.*;
 import net.minecraft.client.renderer.block.BlockAndTintGetter;
@@ -9,7 +11,6 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.Direction.Axis;
 import net.minecraft.util.Mth;
 import net.minecraft.world.level.block.SlabBlock;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.StairBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.Half;
@@ -109,7 +110,7 @@ public class RoofBlockCTBehaviour extends ConnectedTextureBehaviour.Base {
     protected boolean connects(BlockAndTintGetter reader, BlockPos pos, BlockState state, BlockState other) {
         double top = state.getCollisionShape(reader, pos).max(Axis.Y);
         double topOther =
-            other.getSoundType() != SoundType.COPPER ? 0 : other.getCollisionShape(reader, pos).max(Axis.Y);
+            !other.getSounds().equals(Optional.of(BlockSoundSets.COPPER)) ? 0 : other.getCollisionShape(reader, pos).max(Axis.Y);
         return Mth.equal(top, topOther);
     }
 

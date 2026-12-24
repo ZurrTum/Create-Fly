@@ -1,5 +1,6 @@
 package com.zurrtum.create.content.decoration.copycat;
 
+import net.minecraft.world.level.block.sounds.BlockSoundSet;
 import com.zurrtum.create.AllBlockEntityTypes;
 import com.zurrtum.create.AllBlockTags;
 import com.zurrtum.create.AllBlocks;
@@ -133,14 +134,8 @@ public abstract class CopycatBlock extends Block implements IBE<CopycatBlockEnti
 
                 ufte.setMaterial(material);
                 ufte.setConsumedItem(stack);
-                ufte.getLevel().playSound(
-                    null,
-                    ufte.getBlockPos(),
-                    material.getSoundType().getPlaceSound(),
-                    SoundSource.BLOCKS,
-                    1,
-                    0.75f
-                );
+                material.getSounds(level).placeSound()
+                    .ifPresent(sound -> level.playSound(null, ufte.getBlockPos(), sound, SoundSource.BLOCKS, 1, 0.75f));
 
                 if (player.isCreative()) {
                     return InteractionResult.SUCCESS;
@@ -352,8 +347,8 @@ public abstract class CopycatBlock extends Block implements IBE<CopycatBlockEnti
     // Wrapped properties
 
     @Override
-    public SoundType getSoundGroup(LevelReader level, BlockPos pos) {
-        return getMaterial(level, pos).getSoundType();
+    public BlockSoundSet getSoundGroup(LevelReader level, BlockPos pos) {
+        return getMaterial(level, pos).getSounds(level);
     }
 
     @Override

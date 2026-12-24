@@ -1,5 +1,6 @@
 package com.zurrtum.create.client.flywheel.backend;
 
+import com.mojang.renderpearl.api.textures.GpuTexture;
 import com.mojang.blaze3d.platform.NativeImage;
 import com.mojang.blaze3d.platform.TextureUtil;
 import com.mojang.blaze3d.systems.RenderSystem;
@@ -8,7 +9,7 @@ import com.mojang.renderpearl.api.device.GpuDevice;
 import com.mojang.renderpearl.api.textures.AddressMode;
 import com.mojang.renderpearl.api.textures.FilterMode;
 import com.zurrtum.create.client.flywheel.lib.util.ResourceUtil;
-import net.minecraft.client.renderer.texture.AbstractTexture;
+import net.minecraft.client.renderer.texture.TextureResources;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.util.PngInfo;
@@ -27,7 +28,7 @@ public class NoiseTextures {
     public static final Identifier NOISE_TEXTURE = ResourceUtil.rl("textures/flywheel/noise/blue.png");
 
     @UnknownNullability
-    public static AbstractTexture BLUE_NOISE;
+    public static TextureResources BLUE_NOISE;
 
     public static void reload(ResourceManager manager) {
         if (BLUE_NOISE != null) {
@@ -40,9 +41,8 @@ public class NoiseTextures {
             return;
         }
 
-        try (var is = optional.get().open()) {
-            var image = readLuminance(is);
-            BLUE_NOISE = new NoiseTexture(image);
+        try (var is = optional.get().open(); var image = readLuminance(is)) {
+            BLUE_NOISE = upload(image);
         } catch (IOException _) {
         }
     }
@@ -79,31 +79,23 @@ public class NoiseTextures {
         }
     }
 
-    private static class NoiseTexture extends AbstractTexture {
-        private final NativeImage pixels;
-
-        public NoiseTexture(NativeImage image) {
-            pixels = image;
-            GpuDevice device = RenderSystem.getDevice();
-            texture = device.createTexture(
-                () -> "Flywheel Blue Noise",
-                5,
-                GpuFormat.R8_UNORM,
-                pixels.getWidth(),
-                pixels.getHeight(),
-                1,
-                1
-            );
-            sampler = RenderSystem.getSamplerCache()
-                .getSampler(AddressMode.REPEAT, AddressMode.REPEAT, FilterMode.LINEAR, FilterMode.LINEAR, false);
-            textureView = device.createTextureView(texture);
-            device.createCommandEncoder().writeToTexture(texture, pixels);
-        }
-
-        @Override
-        public void close() {
-            pixels.close();
-            super.close();
-        }
+    private static TextureResources upload(NativeImage pixels) {
+        GpuDevice device = RenderSystem.getDevice();
+        GpuTexture texture = device.createTexture(
+            () -> "Flywheel Blue Noise",
+            5,
+            GpuFormat.R8_UNORM,
+            pixels.getWidth(),
+            pixels.getHeight(),
+            1,
+            1
+        );
+        pixels.writeToGpuTexture(device.createCommandEncoder(), texture);
+        return new TextureResources(
+            texture,
+            device.createTextureView(texture),
+            RenderSystem.getSamplerCache()
+                .getSampler(AddressMode.REPEAT, AddressMode.REPEAT, FilterMode.LINEAR, FilterMode.LINEAR, false)
+        );
     }
 }

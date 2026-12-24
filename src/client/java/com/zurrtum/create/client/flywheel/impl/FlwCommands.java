@@ -17,7 +17,7 @@ import com.zurrtum.create.client.flywheel.backend.engine.uniform.FrameUniforms;
 import com.zurrtum.create.client.infrastructure.command.ClientCommand;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.multiplayer.ClientSuggestionProvider;
+import net.minecraft.client.multiplayer.ClientSuggestionContext;
 import net.minecraft.client.multiplayer.chat.ChatListener;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.commands.CommandSource;
@@ -31,8 +31,8 @@ public final class FlwCommands {
     private FlwCommands() {
     }
 
-    public static void registerClientCommands(CommandDispatcher<ClientSuggestionProvider> dispatcher) {
-        LiteralArgumentBuilder<ClientSuggestionProvider> command = ClientCommand.literal("flywheel");
+    public static void registerClientCommands(CommandDispatcher<ClientSuggestionContext> dispatcher) {
+        LiteralArgumentBuilder<ClientSuggestionContext> command = ClientCommand.literal("flywheel");
         command.then(ClientCommand.literal(
             "backend", context -> {
                 Backend backend = BackendManager.currentBackend();
@@ -60,7 +60,7 @@ public final class FlwCommands {
                 return Command.SINGLE_SUCCESS;
             }
         )).then(ClientCommand.argument(
-            "id", BackendArgument.INSTANCE, context -> {
+            "id", BackendArgument.INSTANCE.toBrigadier(), context -> {
                 Backend requestedBackend = context.getArgument("id", Backend.class);
                 String requestedIdStr = Backend.REGISTRY.getIdOrThrow(requestedBackend).toString();
                 ConfigString backend = FabricFlwConfig.INSTANCE.client.backend;
@@ -128,7 +128,7 @@ public final class FlwCommands {
         )));
 
         command.then(ClientCommand.literal("lightSmoothness").then(ClientCommand.argument(
-            "mode", LightSmoothnessArgument.INSTANCE, context -> {
+            "mode", LightSmoothnessArgument.INSTANCE.toBrigadier(), context -> {
                 ConfigEnum<LightSmoothness> lightSmoothness = FabricFlwConfig.INSTANCE.client.flwBackends.lightSmoothness;
                 LightSmoothness newValue = context.getArgument("mode", LightSmoothness.class);
 
@@ -145,13 +145,13 @@ public final class FlwCommands {
         dispatcher.register(command);
     }
 
-    private static LiteralArgumentBuilder<ClientSuggestionProvider> createDebugCommand() {
-        LiteralArgumentBuilder<ClientSuggestionProvider> debug = ClientCommand.literal("debug");
+    private static LiteralArgumentBuilder<ClientSuggestionContext> createDebugCommand() {
+        LiteralArgumentBuilder<ClientSuggestionContext> debug = ClientCommand.literal("debug");
 
         debug.then(ClientCommand.literal("crumbling")
             .then(ClientCommand.argument("pos", BlockPosArgument.blockPos()).then(ClientCommand.argument(
                 "stage", IntegerArgumentType.integer(0, 9), context -> {
-                    ClientSuggestionProvider source = context.getSource();
+                    ClientSuggestionContext source = context.getSource();
                     Minecraft minecraft = source.minecraft;
                     LocalPlayer player = minecraft.player;
 
@@ -178,7 +178,7 @@ public final class FlwCommands {
             ))));
 
         debug.then(ClientCommand.literal("shader").then(ClientCommand.argument(
-            "mode", DebugModeArgument.INSTANCE, context -> {
+            "mode", DebugModeArgument.INSTANCE.toBrigadier(), context -> {
                 DebugMode mode = context.getArgument("mode", DebugMode.class);
                 FrameUniforms.debugMode(mode);
                 return Command.SINGLE_SUCCESS;

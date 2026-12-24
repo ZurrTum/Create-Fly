@@ -16,11 +16,11 @@
 
 package com.zurrtum.create.client.infrastructure.itemGroup;
 
+import net.minecraft.client.gui.GuiPipeline;
 import com.zurrtum.create.infrastructure.itemGroup.FabricItemGroupImpl;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -61,7 +61,7 @@ public class FabricCreativeGuiComponents {
         }
 
         @Override
-        protected void extractContents(GuiGraphicsExtractor drawContext, int mouseX, int mouseY, float delta) {
+        protected void extractContents(GuiGraphicsExtractor drawContext) {
             active = type.isEnabled.test(screen);
             visible = screen.fabric_hasAdditionalPages();
 
@@ -72,7 +72,7 @@ public class FabricCreativeGuiComponents {
             int u = active && isHovered() ? 20 : 0;
             int v = active ? 0 : 12;
             drawContext.blit(
-                RenderPipelines.GUI_TEXTURED,
+                GuiPipeline.TEXTURED,
                 BUTTON_TEX,
                 getX(),
                 getY(),
@@ -92,8 +92,8 @@ public class FabricCreativeGuiComponents {
                         screen.fabric_getCurrentPage() + 1,
                         getPageCount()
                     ),
-                    mouseX,
-                    mouseY
+                    drawContext.mouseX(),
+                    drawContext.mouseY()
                 );
             }
         }

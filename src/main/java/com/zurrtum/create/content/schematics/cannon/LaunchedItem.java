@@ -1,5 +1,6 @@
 package com.zurrtum.create.content.schematics.cannon;
 
+import com.zurrtum.create.catnip.math.MathHelper;
 import com.mojang.serialization.Codec;
 import com.zurrtum.create.AllBlocks;
 import com.zurrtum.create.Create;
@@ -16,7 +17,6 @@ import net.minecraft.core.Direction.Axis;
 import net.minecraft.core.HolderGetter;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.Identifier;
-import net.minecraft.util.Mth;
 import net.minecraft.util.ProblemReporter;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntitySpawnReason;
@@ -200,7 +200,7 @@ public abstract class LaunchedItem {
             casings = new CasingType[length];
             for (int i = 0; i < casings.length; i++) {
                 casings[i] = i >= intArray.length ? CasingType.NONE :
-                    CasingType.values()[Mth.clamp(intArray[i], 0, CasingType.values().length - 1)];
+                    CasingType.values()[MathHelper.clamp(intArray[i], 0, CasingType.values().length - 1)];
             }
             super.read(view, holderGetter);
         }

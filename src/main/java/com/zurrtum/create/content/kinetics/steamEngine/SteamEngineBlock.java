@@ -87,7 +87,7 @@ public class SteamEngineBlock extends FaceAttachedHorizontalDirectionalBlock imp
 
     @Override
     public FluidState getFluidState(BlockState state) {
-        return state.getValue(BlockStateProperties.WATERLOGGED) ? Fluids.WATER.getSource(false) :
+        return state.getValue(BlockStateProperties.WATERLOGGED) ? Fluids.WATER.getSource() :
             Fluids.EMPTY.defaultFluidState();
     }
 
@@ -168,7 +168,7 @@ public class SteamEngineBlock extends FaceAttachedHorizontalDirectionalBlock imp
         if (state == null) {
             return null;
         }
-        return state.setValue(BlockStateProperties.WATERLOGGED, ifluidstate.getType() == Fluids.WATER);
+        return state.setValue(BlockStateProperties.WATERLOGGED, ifluidstate.isSourceOfType(Fluids.WATER));
     }
 
     @Override

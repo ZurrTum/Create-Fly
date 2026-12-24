@@ -1,12 +1,12 @@
 package com.zurrtum.create.content.redstone.analogLever;
 
+import com.zurrtum.create.catnip.math.MathHelper;
 import com.zurrtum.create.AllBlockEntityTypes;
 import com.zurrtum.create.api.behaviour.BlockEntityBehaviour;
 import com.zurrtum.create.catnip.animation.LerpedFloat;
 import com.zurrtum.create.catnip.animation.LerpedFloat.Chaser;
 import com.zurrtum.create.foundation.blockEntity.SmartBlockEntity;
 import net.minecraft.core.BlockPos;
-import net.minecraft.util.Mth;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
@@ -71,7 +71,7 @@ public class AnalogLeverBlockEntity extends SmartBlockEntity {
     public void changeState(boolean back) {
         int prevState = state;
         state += back ? -1 : 1;
-        state = Mth.clamp(state, 0, 15);
+        state = MathHelper.clamp(state, 0, 15);
         if (prevState != state) {
             lastChange = 15;
         }

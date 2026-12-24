@@ -68,13 +68,13 @@ public class GenericItemFilling {
 
     private static boolean canFillGlassBottleInternally(FluidStack availableFluid) {
         Fluid fluid = availableFluid.getFluid();
-        if (fluid.isSame(Fluids.WATER)) {
+        if (fluid == Fluids.WATER) {
             return true;
         }
-        if (fluid.isSame(AllFluids.POTION)) {
+        if (fluid == AllFluids.POTION) {
             return true;
         }
-        return fluid.isSame(AllFluids.TEA);
+        return fluid == AllFluids.TEA;
     }
 
     public static ItemStack fillItem(Level world, int requiredAmount, ItemStack stack, FluidStack availableFluid) {
@@ -86,7 +86,7 @@ public class GenericItemFilling {
             Fluid fluid = toFill.getFluid();
             if (FluidHelper.isWater(fluid)) {
                 fillBottle = PotionContents.createItemStack(Items.POTION, Potions.WATER);
-            } else if (fluid.isSame(AllFluids.TEA)) {
+            } else if (fluid == AllFluids.TEA) {
                 fillBottle = AllItems.BUILDERS_TEA.getDefaultInstance();
             } else {
                 fillBottle = PotionFluidHandler.fillBottle(stack, toFill);

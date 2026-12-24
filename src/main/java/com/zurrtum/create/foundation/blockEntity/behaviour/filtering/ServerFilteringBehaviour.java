@@ -1,5 +1,6 @@
 package com.zurrtum.create.foundation.blockEntity.behaviour.filtering;
 
+import com.zurrtum.create.catnip.math.MathHelper;
 import com.zurrtum.create.AllItems;
 import com.zurrtum.create.AllSoundEvents;
 import com.zurrtum.create.api.behaviour.BlockEntityBehaviour;
@@ -18,7 +19,6 @@ import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.util.Mth;
 import net.minecraft.util.Prediction;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.item.ItemEntity;
@@ -141,7 +141,7 @@ public class ServerFilteringBehaviour extends BlockEntityBehaviour<SmartBlockEnt
         if (getValueSettings().equals(settings)) {
             return;
         }
-        count = Mth.clamp(settings.value(), 1, getMaxStackSize());
+        count = MathHelper.clamp(settings.value(), 1, getMaxStackSize());
         upTo = settings.row() == 0;
         blockEntity.setChanged();
         blockEntity.sendData();

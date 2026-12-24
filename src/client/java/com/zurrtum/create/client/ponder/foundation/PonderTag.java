@@ -1,12 +1,12 @@
 package com.zurrtum.create.client.ponder.foundation;
 
+import net.minecraft.client.gui.GuiPipeline;
 import com.google.common.base.Suppliers;
 import com.zurrtum.create.client.catnip.gui.element.GuiGameElement;
 import com.zurrtum.create.client.catnip.gui.element.GuiGameElement.GuiItemRenderBuilder;
 import com.zurrtum.create.client.catnip.gui.element.ScreenElement;
 import com.zurrtum.create.client.ponder.Ponder;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ItemStackTemplate;
@@ -40,7 +40,7 @@ public class PonderTag implements ScreenElement {
         textureIcon = textureIconLocation == null ? null : (graphics, poseStack, x, y) -> {
             poseStack.translate(x, y);
             poseStack.scale(0.25f, 0.25f);
-            graphics.blit(RenderPipelines.GUI_TEXTURED, textureIconLocation, 0, 0, 0, 0, 0, 64, 64, 64, 64);
+            graphics.blit(GuiPipeline.TEXTURED, textureIconLocation, 0, 0, 0, 0, 0, 64, 64, 64, 64);
         };
         this.mainItem = mainItem != null ? Suppliers.memoize(mainItem::create) : null;
         if (textureIconLocation == null && itemIcon != null) {

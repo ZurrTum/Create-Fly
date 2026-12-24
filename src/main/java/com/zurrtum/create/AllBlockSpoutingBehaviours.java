@@ -28,7 +28,7 @@ public class AllBlockSpoutingBehaviours {
     public static final CauldronSpoutingBehavior CAULDRON = new CauldronSpoutingBehavior();
 
     private static boolean isWater(Fluid fluid) {
-        return fluid.isSame(Fluids.WATER);
+        return fluid == Fluids.WATER;
     }
 
     public static void register() {

@@ -1,5 +1,6 @@
 package com.zurrtum.create.content.kinetics.belt;
 
+import com.zurrtum.create.foundation.utility.BlockHelper;
 import com.zurrtum.create.AllBlockEntityTypes;
 import com.zurrtum.create.AllBlocks;
 import com.zurrtum.create.AllItemTags;
@@ -145,7 +146,7 @@ public class BeltBlock extends HorizontalKineticBlock implements IBE<BeltBlockEn
     }
 
     @Override
-    public void spawnAfterBreak(BlockState state, ServerLevel worldIn, BlockPos pos, ItemStack p_220062_4_, boolean b) {
+    public void spawnAfterBreak(BlockState state, ServerLevel worldIn, BlockPos pos, ItemStack p_220062_4_, boolean b, @Nullable Entity breaker) {
         BeltBlockEntity controllerBE = BeltHelper.getControllerBE(worldIn, pos);
         if (controllerBE != null) {
             controllerBE.getInventory().ejectAll();
@@ -269,7 +270,7 @@ public class BeltBlock extends HorizontalKineticBlock implements IBE<BeltBlockEn
         boolean isShaft = stack.is(AllItems.SHAFT);
         boolean isDye = stack.is(AllItemTags.DYES);
         boolean hasWater = !stack.isEmpty() && GenericItemEmptying.emptyItem(level, stack, true).getFirst().getFluid()
-            .isSame(Fluids.WATER);
+            == Fluids.WATER;
         boolean isHand = stack.isEmpty() && hand == InteractionHand.MAIN_HAND;
 
         if (isDye || hasWater) {
@@ -352,15 +353,7 @@ public class BeltBlock extends HorizontalKineticBlock implements IBE<BeltBlockEn
             withBlockEntityDo(level, pos, be -> be.setCasingType(CasingType.BRASS));
             updateCoverProperty(level, pos, level.getBlockState(pos));
 
-            SoundType soundType = AllBlocks.BRASS_CASING.defaultBlockState().getSoundType();
-            level.playSound(
-                null,
-                pos,
-                soundType.getPlaceSound(),
-                SoundSource.BLOCKS,
-                (soundType.getVolume() + 1.0F) / 2.0F,
-                soundType.getPitch() * 0.8F
-            );
+            BlockHelper.playPlaceSound(level, pos, AllBlocks.BRASS_CASING.defaultBlockState());
 
             return InteractionResult.SUCCESS;
         }
@@ -369,15 +362,7 @@ public class BeltBlock extends HorizontalKineticBlock implements IBE<BeltBlockEn
             withBlockEntityDo(level, pos, be -> be.setCasingType(CasingType.ANDESITE));
             updateCoverProperty(level, pos, level.getBlockState(pos));
 
-            SoundType soundType = AllBlocks.ANDESITE_CASING.defaultBlockState().getSoundType();
-            level.playSound(
-                null,
-                pos,
-                soundType.getPlaceSound(),
-                SoundSource.BLOCKS,
-                (soundType.getVolume() + 1.0F) / 2.0F,
-                soundType.getPitch() * 0.8F
-            );
+            BlockHelper.playPlaceSound(level, pos, AllBlocks.ANDESITE_CASING.defaultBlockState());
 
             return InteractionResult.SUCCESS;
         }

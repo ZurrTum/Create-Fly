@@ -9,7 +9,7 @@ public class ToolboxSlot extends Slot {
     private final boolean isVisible;
 
     public ToolboxSlot(ToolboxMenu menu, Container inventory, int index, int x, int y, boolean isVisible) {
-        super(inventory, index, x, y);
+        super(inventory, index, x, y, Section.CONTAINER);
         toolboxMenu = menu;
         this.isVisible = isVisible;
     }

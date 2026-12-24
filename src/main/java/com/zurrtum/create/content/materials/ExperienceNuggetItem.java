@@ -32,7 +32,7 @@ public class ExperienceNuggetItem extends Item {
             pLevel.playSound(
                 pPlayer,
                 pPlayer.blockPosition(),
-                SoundEvents.AMETHYST_BLOCK_BREAK,
+                SoundEvents.AMETHYST_BLOCK.breakSound().orElseThrow().value(),
                 SoundSource.PLAYERS,
                 0.5f,
                 1

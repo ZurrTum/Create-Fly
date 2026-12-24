@@ -203,7 +203,7 @@ public class Face {
     }
 
     public static void write(int i, QuadInstance output, float ao, int light) {
-        output.setColor(i, ARGB.gray(ao));
+        output.setBrightness(i, (short) ARGB.as8BitChannel(ao));
         output.setLightCoords(i, light);
     }
 
@@ -757,7 +757,7 @@ public class Face {
                 z
             );
             default -> {
-                output.setColor(0);
+                output.setBrightness((short) 0);
                 output.setLightCoords(0);
             }
         }
@@ -806,7 +806,7 @@ public class Face {
             case 25 -> Three.irregularShadeEastDownNorth(level, state, pos, output, cache, p0, p1, p2, p3, x, y, z);
             case 26 -> Three.irregularShadeWestDownNorth(level, state, pos, output, cache, p0, p1, p2, p3, x, y, z);
             default -> {
-                output.setColor(0);
+                output.setBrightness((short) 0);
                 output.setLightCoords(0);
             }
         }

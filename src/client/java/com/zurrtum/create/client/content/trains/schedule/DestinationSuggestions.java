@@ -1,5 +1,6 @@
 package com.zurrtum.create.client.content.trains.schedule;
 
+import com.zurrtum.create.catnip.math.MathHelper;
 import com.mojang.brigadier.context.StringRange;
 import com.mojang.brigadier.suggestion.Suggestion;
 import com.zurrtum.create.catnip.data.IntAttached;
@@ -8,7 +9,6 @@ import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.components.CommandSuggestions;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.util.Mth;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -95,7 +95,7 @@ public class DestinationSuggestions extends CommandSuggestions {
         for (Suggestion suggestion : currentSuggestions) {
             width = Math.max(width, font.width(suggestion.getText()));
         }
-        int x = Mth.clamp(textBox.getScreenX(0), 0, textBox.getScreenX(0) + textBox.getInnerWidth() - width);
+        int x = MathHelper.clamp(textBox.getScreenX(0), 0, textBox.getScreenX(0) + textBox.getInnerWidth() - width);
         suggestions = new CommandSuggestions.SuggestionsList(x, 72 + yOffset, width, currentSuggestions, false);
     }
 

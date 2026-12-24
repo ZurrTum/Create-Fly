@@ -34,7 +34,7 @@ public class FactoryPanelSetItemMenu extends GhostItemMenu<ServerFactoryPanelBeh
         int slotY = 28;
 
         addPlayerSlots(playerX, playerY);
-        addSlot(new Slot(ghostInventory, 0, slotX, slotY));
+        addSlot(new Slot(ghostInventory, 0, slotX, slotY, Slot.Section.CONTAINER));
     }
 
     @Override

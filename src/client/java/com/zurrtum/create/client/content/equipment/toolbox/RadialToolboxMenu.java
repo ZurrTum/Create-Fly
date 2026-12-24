@@ -1,5 +1,6 @@
 package com.zurrtum.create.client.content.equipment.toolbox;
 
+import com.zurrtum.create.catnip.math.MathHelper;
 import com.mojang.blaze3d.platform.InputConstants;
 import com.mojang.blaze3d.platform.Window;
 import com.zurrtum.create.AllItems;
@@ -64,7 +65,7 @@ public class RadialToolboxMenu extends AbstractSimiScreen {
 
     @Override
     protected void renderWindow(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
-        float fade = Mth.clamp((ticksOpen + AnimationTickHolder.getPartialTicks()) / 10.0f, 1 / 512.0f, 1);
+        float fade = MathHelper.clamp((ticksOpen + AnimationTickHolder.getPartialTicks()) / 10.0f, 1 / 512.0f, 1);
 
         hoveredSlot = -1;
         Window window = minecraft.getWindow();
@@ -216,7 +217,7 @@ public class RadialToolboxMenu extends AbstractSimiScreen {
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor pGuiGraphics, int pMouseX, int pMouseY, float pPartialTick) {
+    public void extractBackground(GuiGraphicsExtractor pGuiGraphics) {
         Color color = BACKGROUND_COLOR.scaleAlpha(Math.min(
             1,
             (ticksOpen + AnimationTickHolder.getPartialTicks()) / 20.0f

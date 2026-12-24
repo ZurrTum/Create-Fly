@@ -1,5 +1,6 @@
 package com.zurrtum.create.client.ponder.foundation.ui;
 
+import com.zurrtum.create.catnip.math.MathHelper;
 import com.mojang.blaze3d.platform.Window;
 import com.zurrtum.create.catnip.registry.RegisteredObjectsHelper;
 import com.zurrtum.create.client.catnip.gui.NavigatableSimiScreen;
@@ -20,7 +21,6 @@ import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.client.renderer.Rect2i;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
-import net.minecraft.util.Mth;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.ItemLike;
 import org.joml.Matrix3x2fStack;
@@ -70,7 +70,7 @@ public class PonderTagScreen extends AbstractPonderScreen {
             items.removeIf(entry -> entry.item == tag.getMainItem().getItem());
         }
 
-        int rowCount = Mth.clamp((int) Math.ceil(items.size() / 11.0d), 1, 3);
+        int rowCount = MathHelper.clamp((int) Math.ceil(items.size() / 11.0d), 1, 3);
         LayoutHelper layout = LayoutHelper.centeredHorizontal(items.size(), rowCount, 28, 28, 8);
         itemArea = layout.getArea();
         int itemCenterX = (int) (width * itemXmult);
@@ -128,8 +128,8 @@ public class PonderTagScreen extends AbstractPonderScreen {
 
         hoveredItem = ItemStack.EMPTY;
         Window w = minecraft.getWindow();
-        int mX = (int) (minecraft.mouseHandler.xpos() * w.getGuiScaledWidth() / w.getScreenWidth());
-        int mY = (int) (minecraft.mouseHandler.ypos() * w.getGuiScaledHeight() / w.getScreenHeight());
+        int mX = (int) (minecraft.mouseHandler.getScaledXPos(w));
+        int mY = (int) (minecraft.mouseHandler.getScaledYPos(w));
         for (GuiEventListener child : children()) {
             if (child == backTrack) {
                 continue;

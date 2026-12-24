@@ -6,7 +6,7 @@ import com.zurrtum.create.content.contraptions.behaviour.MovementContext;
 import com.zurrtum.create.impl.contraption.dispenser.DispenserBehaviorConverter;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.dispenser.DispenseItemBehavior;
+import net.minecraft.core.dispenser.DispenseBehavior;
 import net.minecraft.util.Util;
 import net.minecraft.world.Container;
 import net.minecraft.world.item.Item;
@@ -15,8 +15,8 @@ import net.minecraft.world.level.block.DispenserBlock;
 import net.minecraft.world.phys.Vec3;
 
 /**
- * A parallel to {@link DispenseItemBehavior}, for use by mounted dispensers.
- * Create will attempt to wrap existing {@link DispenseItemBehavior}s, but this interface can be used to provide better or fixed behavior.
+ * A parallel to {@link DispenseBehavior}, for use by mounted dispensers.
+ * Create will attempt to wrap existing {@link DispenseBehavior}s, but this interface can be used to provide better or fixed behavior.
  *
  * @see DefaultMountedDispenseBehavior
  * @see MountedProjectileDispenseBehavior

@@ -1,5 +1,6 @@
 package com.zurrtum.create.client.content.redstone.link.controller;
 
+import net.minecraft.world.inventory.Slot;
 import com.google.common.collect.ImmutableList;
 import com.zurrtum.create.AllPackets;
 import com.zurrtum.create.client.catnip.gui.element.GuiGameElement;
@@ -23,7 +24,6 @@ import net.minecraft.world.item.ItemStack;
 import org.jspecify.annotations.Nullable;
 
 import java.util.Collections;
-import java.util.LinkedList;
 import java.util.List;
 
 import static com.zurrtum.create.client.foundation.gui.AllGuiTextures.PLAYER_INVENTORY;
@@ -102,8 +102,8 @@ public class LinkedControllerScreen extends AbstractSimiContainerScreen<LinkedCo
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
-        super.extractBackground(graphics, mouseX, mouseY, partialTicks);
+    public void extractBackground(GuiGraphicsExtractor graphics) {
+        super.extractBackground(graphics);
         int invX = getLeftOfCentered(PLAYER_INVENTORY.getWidth());
         int invY = topPos + background.getHeight() + 4;
         renderPlayerInventory(graphics, invX, invY);
@@ -122,18 +122,9 @@ public class LinkedControllerScreen extends AbstractSimiContainerScreen<LinkedCo
     }
 
     @Override
-    protected void extractTooltip(GuiGraphicsExtractor graphics, int x, int y) {
-        if (!menu.getCarried().isEmpty() || hoveredSlot == null || hoveredSlot.container == menu.playerInventory) {
-            super.extractTooltip(graphics, x, y);
-            return;
-        }
-
-        List<Component> list = new LinkedList<>();
-        if (hoveredSlot.hasItem()) {
-            list = getTooltipFromContainerItem(hoveredSlot.getItem());
-        }
-
-        graphics.setComponentTooltipForNextFrame(font, addToTooltip(list, hoveredSlot.getContainerSlot()), x, y);
+    protected List<Component> getSlotTooltip(Slot slot) {
+        List<Component> tooltip = super.getSlotTooltip(slot);
+        return slot.container == menu.playerInventory ? tooltip : addToTooltip(tooltip, slot.getContainerSlot());
     }
 
     private List<Component> addToTooltip(List<Component> list, int slot) {

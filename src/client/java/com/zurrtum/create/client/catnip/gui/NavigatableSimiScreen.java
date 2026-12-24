@@ -129,7 +129,7 @@ public abstract class NavigatableSimiScreen extends AbstractSimiScreen {
 
         poseStack.pushMatrix();
         poseStack.translate(0, 0);
-        if (backTrack.isHoveredOrFocused()) {
+        if (backTrack.isHighlighted()) {
             Component component = backTrackingComponent();
             graphics.text(
                 font,
@@ -148,9 +148,9 @@ public abstract class NavigatableSimiScreen extends AbstractSimiScreen {
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTick) {
+    public void extractBackground(GuiGraphicsExtractor guiGraphics) {
         if (!isCurrentlyRenderingPreviousScreen()) {
-            super.extractBackground(guiGraphics, mouseX, mouseY, partialTick);
+            super.extractBackground(guiGraphics);
         }
     }
 
@@ -195,8 +195,8 @@ public abstract class NavigatableSimiScreen extends AbstractSimiScreen {
 
     public void centerScalingOnMouse() {
         Window w = minecraft.getWindow();
-        double mouseX = minecraft.mouseHandler.xpos() * w.getGuiScaledWidth() / w.getScreenWidth();
-        double mouseY = minecraft.mouseHandler.ypos() * w.getGuiScaledHeight() / w.getScreenHeight();
+        double mouseX = minecraft.mouseHandler.getScaledXPos(w);
+        double mouseY = minecraft.mouseHandler.getScaledYPos(w);
         centerScalingOn((int) mouseX, (int) mouseY);
     }
 

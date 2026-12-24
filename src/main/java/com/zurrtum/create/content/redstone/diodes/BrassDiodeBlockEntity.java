@@ -1,5 +1,6 @@
 package com.zurrtum.create.content.redstone.diodes;
 
+import com.zurrtum.create.catnip.math.MathHelper;
 import com.mojang.serialization.Codec;
 import com.zurrtum.create.api.behaviour.BlockEntityBehaviour;
 import com.zurrtum.create.content.equipment.clipboard.ClipboardCloneable;
@@ -8,7 +9,6 @@ import com.zurrtum.create.foundation.blockEntity.behaviour.scrollValue.ServerBra
 import com.zurrtum.create.foundation.blockEntity.behaviour.scrollValue.ServerScrollValueBehaviour;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.block.DiodeBlock;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -44,7 +44,7 @@ public abstract class BrassDiodeBlockEntity extends SmartBlockEntity implements 
 
     public float getProgress() {
         int max = Math.max(2, maxState.getValue());
-        return Mth.clamp(state, 0, max) / (float) max;
+        return MathHelper.clamp(state, 0, max) / (float) max;
     }
 
     public boolean isIdle() {
@@ -64,7 +64,7 @@ public abstract class BrassDiodeBlockEntity extends SmartBlockEntity implements 
     protected abstract void updateState(boolean powered, boolean powering, boolean atMax, boolean atMin);
 
     private void onMaxDelayChanged(int newMax) {
-        state = Mth.clamp(state, 0, newMax);
+        state = MathHelper.clamp(state, 0, newMax);
         sendData();
     }
 

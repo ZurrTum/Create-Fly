@@ -235,11 +235,6 @@ public class JeiClientPlugin implements IModPlugin {
             AllFluids.POTION,
             PotionFluidSubtypeInterpreter.INSTANCE
         );
-        registration.registerSubtypeInterpreter(
-            FabricTypes.FLUID_STACK,
-            AllFluids.POTION.getFlowing(),
-            PotionFluidSubtypeInterpreter.INSTANCE
-        );
     }
 
     @Override

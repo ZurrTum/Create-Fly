@@ -15,7 +15,6 @@ import com.zurrtum.create.client.content.equipment.toolbox.ToolboxHandlerClient;
 import com.zurrtum.create.client.content.redstone.link.controller.LinkedControllerClientHandler;
 import com.zurrtum.create.client.content.trains.TrainHUD;
 import com.zurrtum.create.client.content.trains.track.TrackPlacementOverlay;
-import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.Hud;
@@ -36,36 +35,35 @@ public class HudMixin {
     @Final
     private Minecraft minecraft;
 
-    @WrapOperation(method = "extractHotbarAndDecorations(Lnet/minecraft/client/gui/GuiGraphicsExtractor;Lnet/minecraft/client/DeltaTracker;)V", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/Hud;nextContextualInfoState()Lnet/minecraft/client/gui/Hud$ContextualInfo;"))
+    @WrapOperation(method = "extractHotbarAndDecorations(Lnet/minecraft/client/gui/GuiGraphicsExtractor;)V", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/Hud;nextContextualInfoState()Lnet/minecraft/client/gui/Hud$ContextualInfo;"))
     private ContextualInfo renderMainHud(
         Hud instance,
         Operation<ContextualInfo> original,
-        @Local(argsOnly = true) GuiGraphicsExtractor graphics,
-        @Local(argsOnly = true) DeltaTracker deltaTracker
+        @Local(argsOnly = true) GuiGraphicsExtractor graphics
     ) {
-        if (TrainHUD.renderOverlay(minecraft, graphics, deltaTracker)) {
+        if (TrainHUD.renderOverlay(minecraft, graphics, graphics.deltaTracker())) {
             return ContextualInfo.EMPTY;
         }
         return original.call(instance);
     }
 
-    @Inject(method = "extractCrosshair(Lnet/minecraft/client/gui/GuiGraphicsExtractor;Lnet/minecraft/client/DeltaTracker;)V", at = @At("TAIL"))
-    private void extractCrosshair(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker, CallbackInfo ci) {
+    @Inject(method = "extractCrosshair(Lnet/minecraft/client/gui/GuiGraphicsExtractor;)V", at = @At("TAIL"))
+    private void extractCrosshair(GuiGraphicsExtractor graphics, CallbackInfo ci) {
         PlacementClient.onRenderCrosshairOverlay(
             minecraft,
             graphics,
-            AnimationTickHolder.getPartialTicksUI(deltaTracker)
+            AnimationTickHolder.getPartialTicksUI(graphics.deltaTracker())
         );
     }
 
-    @Inject(method = "extractItemHotbar(Lnet/minecraft/client/gui/GuiGraphicsExtractor;Lnet/minecraft/client/DeltaTracker;)V", at = @At("TAIL"))
-    private void extractItemHotbar(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker, CallbackInfo ci) {
+    @Inject(method = "extractItemHotbar(Lnet/minecraft/client/gui/GuiGraphicsExtractor;)V", at = @At("TAIL"))
+    private void extractItemHotbar(GuiGraphicsExtractor graphics, CallbackInfo ci) {
         Create.VALUE_SETTINGS_HANDLER.render(minecraft, graphics);
         TrackPlacementOverlay.render(minecraft, graphics);
-        GoggleOverlayRenderer.renderOverlay(minecraft, graphics, deltaTracker);
+        GoggleOverlayRenderer.renderOverlay(minecraft, graphics, graphics.deltaTracker());
         BlueprintOverlayRenderer.renderOverlay(minecraft, graphics);
         LinkedControllerClientHandler.renderOverlay(minecraft, graphics);
-        Create.SCHEMATIC_HANDLER.render(minecraft, graphics, deltaTracker);
+        Create.SCHEMATIC_HANDLER.render(minecraft, graphics, graphics.deltaTracker());
         ToolboxHandlerClient.renderOverlay(minecraft, graphics);
     }
 
@@ -81,18 +79,17 @@ public class HudMixin {
         RemainingAirOverlay.render(minecraft, graphics);
     }
 
-    @WrapOperation(method = "extractCameraOverlays(Lnet/minecraft/client/gui/GuiGraphicsExtractor;Lnet/minecraft/client/DeltaTracker;)V", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/Hud;extractTextureOverlay(Lnet/minecraft/client/gui/GuiGraphicsExtractor;Lnet/minecraft/resources/Identifier;F)V", ordinal = 0))
+    @WrapOperation(method = "extractCameraOverlays(Lnet/minecraft/client/gui/GuiGraphicsExtractor;)V", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/Hud;extractTextureOverlay(Lnet/minecraft/client/gui/GuiGraphicsExtractor;Lnet/minecraft/resources/Identifier;F)V", ordinal = 0))
     private void renderMiscOverlays(
         Hud instance,
         GuiGraphicsExtractor graphics,
         Identifier texture,
         float alpha,
         Operation<Void> original,
-        @Local(argsOnly = true) DeltaTracker deltaTracker,
         @Local ItemStack item
     ) {
         if (item.is(AllItems.CARDBOARD_HELMET)) {
-            original.call(instance, graphics, texture, CardboardArmorStealthOverlay.getOverlayOpacity(deltaTracker));
+            original.call(instance, graphics, texture, CardboardArmorStealthOverlay.getOverlayOpacity(graphics.deltaTracker()));
         } else {
             original.call(instance, graphics, texture, alpha);
         }

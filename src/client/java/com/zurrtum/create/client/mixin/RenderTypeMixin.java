@@ -1,5 +1,6 @@
 package com.zurrtum.create.client.mixin;
 
+import com.mojang.blaze3d.pipeline.RenderPipeline;
 import com.zurrtum.create.client.catnip.render.CustomRenderType;
 import com.zurrtum.create.client.foundation.render.CustomRenderPipeline;
 import net.minecraft.client.renderer.rendertype.RenderSetup;
@@ -17,7 +18,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public class RenderTypeMixin implements CustomRenderType {
     @Shadow
     @Final
-    public RenderSetup state;
+    private RenderPipeline nonOitPipeline;
     @Unique
     private boolean solidBlend;
     @Unique
@@ -25,7 +26,7 @@ public class RenderTypeMixin implements CustomRenderType {
 
     @Inject(method = "<init>", at = @At("TAIL"))
     private void init(String name, RenderSetup state, CallbackInfo ci) {
-        solidBlend = ((CustomRenderPipeline) state.pipeline).create$isSolidBlend();
+        solidBlend = ((CustomRenderPipeline) nonOitPipeline).create$isSolidBlend();
     }
 
     @Inject(method = "hasBlending()Z", at = @At("HEAD"), cancellable = true)

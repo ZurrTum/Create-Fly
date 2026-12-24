@@ -1,5 +1,6 @@
 package com.zurrtum.create.content.kinetics.belt.transport;
 
+import com.zurrtum.create.catnip.math.MathHelper;
 import com.zurrtum.create.content.kinetics.belt.BeltHelper;
 import com.zurrtum.create.content.logistics.funnel.BeltFunnelBlock;
 import com.zurrtum.create.content.logistics.funnel.BeltFunnelBlock.Shape;
@@ -9,7 +10,6 @@ import com.zurrtum.create.foundation.blockEntity.behaviour.inventory.InvManipula
 import com.zurrtum.create.foundation.item.ItemHelper.ExtractionCountMode;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.util.Mth;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -25,7 +25,7 @@ public class BeltFunnelInteractionHandler {
         boolean beltMovementPositive = beltInventory.beltMovementPositive;
         int firstUpcomingSegment = (int) Math.floor(currentItem.beltPosition);
         int step = beltMovementPositive ? 1 : -1;
-        firstUpcomingSegment = Mth.clamp(firstUpcomingSegment, 0, beltInventory.belt.beltLength - 1);
+        firstUpcomingSegment = MathHelper.clamp(firstUpcomingSegment, 0, beltInventory.belt.beltLength - 1);
 
         for (int segment = firstUpcomingSegment;
              beltMovementPositive ? segment <= nextOffset : segment + 1 >= nextOffset; segment += step) {

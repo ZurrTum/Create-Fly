@@ -194,7 +194,7 @@ public class OpenEndedPipe extends FlowSource {
             return true;
         }
 
-        if (!fluidState.isEmpty() && FluidHelper.convertToStill(fluidState.getType()) != fluid.getFluid()) {
+        if (!fluidState.isEmpty() && fluidState.getType() != fluid.getFluid()) {
             FluidReactions.handlePipeSpillCollision(world, outputPos, fluid.getFluid(), fluidState);
             return false;
         }

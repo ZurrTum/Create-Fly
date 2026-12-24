@@ -1,8 +1,8 @@
 package com.zurrtum.create.client.content.kinetics.fan;
 
+import com.zurrtum.create.catnip.math.MathHelper;
 import net.minecraft.client.Minecraft;
 import net.minecraft.sounds.SoundEvents;
-import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import org.jspecify.annotations.Nullable;
 
@@ -18,7 +18,7 @@ public class AirCurrentClient {
 
         isClientPlayerInAirCurrent = true;
 
-        float pitch = (float) Mth.clamp(e.getDeltaMovement().length() * 0.5f, 0.5f, 2.0f);
+        float pitch = (float) MathHelper.clamp(e.getDeltaMovement().length() * 0.5f, 0.5f, 2.0f);
 
         if (flyingSound == null || flyingSound.isStopped()) {
             flyingSound = new AirCurrentSound(SoundEvents.ELYTRA_FLYING, pitch);

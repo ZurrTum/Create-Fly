@@ -1,5 +1,6 @@
 package com.zurrtum.create.client.content.equipment.goggles;
 
+import com.zurrtum.create.catnip.math.MathHelper;
 import com.mojang.blaze3d.platform.Window;
 import com.zurrtum.create.AllBlocks;
 import com.zurrtum.create.AllItems;
@@ -36,7 +37,6 @@ import net.minecraft.core.Direction;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.FormattedText;
-import net.minecraft.util.Mth;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
@@ -195,7 +195,7 @@ public class GoggleOverlayRenderer {
         posX = Math.min(posX, width - tooltipTextWidth - 20);
         posY = Math.min(posY, height - tooltipHeight - 20);
 
-        float fade = Mth.clamp((hoverTicks + deltaTracker.getGameTimeDeltaPartialTick(false)) / 24.0f, 0, 1);
+        float fade = MathHelper.clamp((hoverTicks + deltaTracker.getGameTimeDeltaPartialTick(false)) / 24.0f, 0, 1);
         Boolean useCustom = cfg.overlayCustomColor.get();
         Color colorBackground = useCustom ? new Color(cfg.overlayBackgroundColor.get()) :
             BoxElement.COLOR_VANILLA_BACKGROUND.scaleAlpha(0.75f);
@@ -244,8 +244,8 @@ public class GoggleOverlayRenderer {
         MouseHandler mouseHandler = mc.mouseHandler;
         Window window = mc.getWindow();
         double guiScale = window.getGuiScale();
-        double cursorX = mouseHandler.xpos();
-        double cursorY = mouseHandler.ypos();
+        double cursorX = mouseHandler.xpos;
+        double cursorY = mouseHandler.ypos;
         mouseHandler.xpos = Math.round(cursorX / guiScale) * guiScale;
         mouseHandler.ypos = Math.round(cursorY / guiScale) * guiScale;
 

@@ -1,7 +1,7 @@
 package com.zurrtum.create.client.flywheel.backend.engine.indirect;
 
+import com.zurrtum.create.client.flywheel.backend.gl.GlState;
 import com.mojang.renderpearl.api.textures.GpuTexture;
-import com.mojang.renderpearl.backend.opengl.GlStateManager;
 import com.mojang.renderpearl.backend.opengl.GlTexture;
 import com.zurrtum.create.client.flywheel.backend.compile.IndirectPrograms;
 import com.zurrtum.create.client.flywheel.backend.gl.GlTextureUnit;
@@ -37,7 +37,7 @@ public class DepthPyramid {
         GL46.glMemoryBarrier(GL46.GL_FRAMEBUFFER_BARRIER_BIT);
 
         GlTextureUnit.T0.makeActive();
-        GlStateManager._bindTexture(depthBufferId);
+        GlState.manager()._bindTexture(depthBufferId);
 
         var downsampleFirstProgram = programs.getDownsampleFirstProgram();
         downsampleFirstProgram.bind();
@@ -78,7 +78,7 @@ public class DepthPyramid {
 
     public void bindForCull() {
         GlTextureUnit.T0.makeActive();
-        GlStateManager._bindTexture(pyramidTextureId);
+        GlState.manager()._bindTexture(pyramidTextureId);
     }
 
     public void delete() {
