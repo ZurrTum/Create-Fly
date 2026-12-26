@@ -50,7 +50,7 @@
     }
   ],
   "depends": {
-    "fabricloader": "*",
+    "fabricloader": ">=0.20.1",
     "minecraft": ">=26.4.1 <26.5-",
     "java": ">=25"
   },
