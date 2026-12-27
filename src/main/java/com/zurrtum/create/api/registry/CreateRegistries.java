@@ -52,7 +52,7 @@ public class CreateRegistries {
     @SuppressWarnings("unchecked")
     private static <T> Registry<T> register(ResourceKey<? extends Registry<T>> key, boolean intrusive) {
         MappedRegistry<T> registry = new MappedRegistry<>(key, Lifecycle.stable(), intrusive);
-        BuiltInRegistries.WRITABLE_REGISTRY.register(
+        ((WritableRegistry<WritableRegistry<?>>) BuiltInRegistries.REGISTRY).register(
             (ResourceKey<WritableRegistry<?>>) (Object) key,
             registry,
             RegistrationInfo.BUILT_IN

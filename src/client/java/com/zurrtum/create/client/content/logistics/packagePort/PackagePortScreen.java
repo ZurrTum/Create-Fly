@@ -76,8 +76,8 @@ public class PackagePortScreen extends AbstractSimiContainerScreen<PackagePortMe
 
     @Override
     protected void init() {
-        super.init();
         clearWidgets();
+        super.init();
 
         Consumer<String> onTextChanged;
         onTextChanged = s -> addressBox.setX(nameBoxX(s, addressBox));
@@ -151,14 +151,16 @@ public class PackagePortScreen extends AbstractSimiContainerScreen<PackagePortMe
 
     @Override
     protected void containerTick() {
-        acceptPackages.visible = menu.contentHolder.target != null;
-        dontAcceptPackages.visible = menu.contentHolder.target != null;
+        acceptPackages.setVisible(menu.contentHolder.target != null);
+        dontAcceptPackages.setVisible(menu.contentHolder.target != null);
         super.containerTick();
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor graphics, int pMouseX, int pMouseY, float pPartialTick) {
-        super.extractBackground(graphics, pMouseX, pMouseY, pPartialTick);
+    public void extractBackground(GuiGraphicsExtractor graphics) {
+        int pMouseX = graphics.mouseX();
+        int pMouseY = graphics.mouseY();
+        super.extractBackground(graphics);
         AllGuiTextures header = frogMode ? AllGuiTextures.FROGPORT_HEADER : AllGuiTextures.POSTBOX_HEADER;
         int x = leftPos;
         int y = topPos;

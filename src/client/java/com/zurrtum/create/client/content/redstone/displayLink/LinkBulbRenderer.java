@@ -1,5 +1,6 @@
 package com.zurrtum.create.client.content.redstone.displayLink;
 
+import com.zurrtum.create.catnip.math.MathHelper;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.PoseStack.Pose;
 import com.mojang.math.Axis;
@@ -20,7 +21,6 @@ import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.core.Direction;
 import net.minecraft.util.LightCoordsUtil;
-import net.minecraft.util.Mth;
 import net.minecraft.world.level.CardinalLighting;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.UnknownNullability;
@@ -60,7 +60,7 @@ public class LinkBulbRenderer implements BlockEntityRenderer<LinkWithBulbBlockEn
             return;
         }
         glow = (float) (1 - 2 * Math.pow(glow - 0.75f, 2));
-        glow = Mth.clamp(glow, -1, 1);
+        glow = MathHelper.clamp(glow, -1, 1);
         int color = (int) (200 * glow);
         state.glow = CachedBuffers.partial(AllPartialModels.DISPLAY_LINK_GLOW, state.blockState)
             .cardinalLighting(cardinalLighting).light(state.lightCoords).color(color, color, color, 255)

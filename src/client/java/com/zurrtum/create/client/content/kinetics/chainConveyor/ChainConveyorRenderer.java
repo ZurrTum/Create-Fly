@@ -1,5 +1,6 @@
 package com.zurrtum.create.client.content.kinetics.chainConveyor;
 
+import com.zurrtum.create.catnip.math.MathHelper;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.PoseStack.Pose;
 import com.mojang.blaze3d.vertex.VertexConsumer;
@@ -215,8 +216,8 @@ public class ChainConveyorRenderer implements BlockEntityRenderer<ChainConveyorB
         Vec3 dangleDiff = VecHelper.rotate(targetPosition.add(0, 0.5, 0).subtract(position), -yaw, Direction.Axis.Y);
         float zRot = Mth.wrapDegrees((float) Mth.atan2(-dangleDiff.x, dangleDiff.y) * Mth.RAD_TO_DEG) / 2;
         float xRot = Mth.wrapDegrees((float) Mth.atan2(dangleDiff.z, dangleDiff.y) * Mth.RAD_TO_DEG) / 2;
-        state.zRadians = Mth.DEG_TO_RAD * Mth.clamp(zRot, -25, 25);
-        state.xRadians = Mth.DEG_TO_RAD * Mth.clamp(xRot, -25, 25);
+        state.zRadians = Mth.DEG_TO_RAD * MathHelper.clamp(zRot, -25, 25);
+        state.xRadians = Mth.DEG_TO_RAD * MathHelper.clamp(xRot, -25, 25);
         state.flipped = physicsData.flipped;
         state.offsetY = -PackageItem.getHookDistance(box.item) - 0.0625f;
         state.rig = CachedBuffers.partial(AllPartialModels.PACKAGE_RIGGING.get(physicsData.modelKey), blockState)

@@ -1,5 +1,6 @@
 package com.zurrtum.create.content.equipment.potatoCannon;
 
+import com.zurrtum.create.catnip.math.MathHelper;
 import com.mojang.authlib.GameProfile;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
@@ -20,7 +21,6 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.util.ExtraCodecs;
-import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -159,7 +159,7 @@ public class AllPotatoProjectileEntityHitActions {
 
             for (int teleportTry = 0; teleportTry < 16; ++teleportTry) {
                 double teleportX = entityX + (livingEntity.getRandom().nextDouble() - 0.5D) * teleportDiameter;
-                double teleportY = Mth.clamp(
+                double teleportY = MathHelper.clamp(
                     entityY + (livingEntity.getRandom().nextInt((int) teleportDiameter) - (int) (teleportDiameter / 2)),
                     0.0D,
                     level.getHeight() - 1

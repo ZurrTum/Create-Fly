@@ -1,17 +1,15 @@
 package com.zurrtum.create.mixin;
 
+import net.minecraft.world.level.LevelReader;
+import net.minecraft.world.level.block.sounds.BlockSoundSet;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
-import com.llamalad7.mixinextras.sugar.Share;
-import com.llamalad7.mixinextras.sugar.ref.LocalRef;
 import com.zurrtum.create.foundation.item.CustomBlockPlaceContext;
 import com.zurrtum.create.foundation.item.ItemPlacementSoundContext;
-import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.item.context.UseOnContext;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockState;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -26,58 +24,14 @@ public class BlockItemMixin {
         return original.call(context);
     }
 
-    @WrapOperation(method = "place(Lnet/minecraft/world/item/context/BlockPlaceContext;)Lnet/minecraft/world/InteractionResult;", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/block/state/BlockState;getSoundType()Lnet/minecraft/world/level/block/SoundType;"))
-    private SoundType checkSound(
+    @WrapOperation(method = "place(Lnet/minecraft/world/item/context/BlockPlaceContext;)Lnet/minecraft/world/InteractionResult;", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/block/state/BlockState;getSounds(Lnet/minecraft/world/level/LevelReader;)Lnet/minecraft/world/level/block/sounds/BlockSoundSet;"))
+    private BlockSoundSet replaceSounds(
         BlockState instance,
-        Operation<SoundType> original,
-        @Local(argsOnly = true) BlockPlaceContext placeContext,
-        @Share("group") LocalRef<ItemPlacementSoundContext> group
+        LevelReader level,
+        Operation<BlockSoundSet> original,
+        @Local(argsOnly = true) BlockPlaceContext placeContext
     ) {
-        if (placeContext instanceof ItemPlacementSoundContext context) {
-            group.set(context);
-            return null;
-        }
-        return original.call(instance);
-    }
-
-    @WrapOperation(method = "place(Lnet/minecraft/world/item/context/BlockPlaceContext;)Lnet/minecraft/world/InteractionResult;", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/item/BlockItem;getPlaceSound(Lnet/minecraft/world/level/block/state/BlockState;)Lnet/minecraft/sounds/SoundEvent;"))
-    private SoundEvent getGroup(
-        BlockItem instance,
-        BlockState blockState,
-        Operation<SoundEvent> original,
-        @Share("group") LocalRef<ItemPlacementSoundContext> group
-    ) {
-        ItemPlacementSoundContext context = group.get();
-        if (context != null) {
-            SoundEvent sound = context.getSound();
-            if (sound != null) {
-                return sound;
-            }
-        }
-        return original.call(instance, blockState);
-    }
-
-    @WrapOperation(method = "place(Lnet/minecraft/world/item/context/BlockPlaceContext;)Lnet/minecraft/world/InteractionResult;", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/block/SoundType;getVolume()F"))
-    private float getVolume(
-        SoundType instance,
-        Operation<Float> original,
-        @Share("group") LocalRef<ItemPlacementSoundContext> group
-    ) {
-        if (instance == null) {
-            return group.get().getVolume();
-        }
-        return original.call(instance);
-    }
-
-    @WrapOperation(method = "place(Lnet/minecraft/world/item/context/BlockPlaceContext;)Lnet/minecraft/world/InteractionResult;", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/block/SoundType;getPitch()F"))
-    private float getPitch(
-        SoundType instance,
-        Operation<Float> original,
-        @Share("group") LocalRef<ItemPlacementSoundContext> group
-    ) {
-        if (instance == null) {
-            return group.get().getPitch();
-        }
-        return original.call(instance);
+        BlockSoundSet sounds = original.call(instance, level);
+        return placeContext instanceof ItemPlacementSoundContext context ? context.replaceSounds(sounds) : sounds;
     }
 }

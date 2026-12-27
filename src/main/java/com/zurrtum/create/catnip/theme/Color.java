@@ -1,9 +1,9 @@
 package com.zurrtum.create.catnip.theme;
 
+import com.zurrtum.create.catnip.math.MathHelper;
 import com.google.common.hash.Hashing;
 import com.zurrtum.create.catnip.data.Couple;
 import net.minecraft.network.chat.Style;
-import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec3;
 import org.joml.Vector3f;
 
@@ -32,10 +32,10 @@ public class Color {
 
     public Color(float r, float g, float b, float a) {
         this(
-            (int) (0.5 + 0xff * Mth.clamp(r, 0, 1)),
-            (int) (0.5 + 0xff * Mth.clamp(g, 0, 1)),
-            (int) (0.5 + 0xff * Mth.clamp(b, 0, 1)),
-            (int) (0.5 + 0xff * Mth.clamp(a, 0, 1))
+            (int) (0.5 + 0xff * MathHelper.clamp(r, 0, 1)),
+            (int) (0.5 + 0xff * MathHelper.clamp(g, 0, 1)),
+            (int) (0.5 + 0xff * MathHelper.clamp(b, 0, 1)),
+            (int) (0.5 + 0xff * MathHelper.clamp(a, 0, 1))
         );
     }
 
@@ -138,7 +138,7 @@ public class Color {
     }
 
     public Color setRed(float r) {
-        return ensureMutable().setRedUnchecked((int) (0xff * Mth.clamp(r, 0, 1)));
+        return ensureMutable().setRedUnchecked((int) (0xff * MathHelper.clamp(r, 0, 1)));
     }
 
     /**
@@ -154,7 +154,7 @@ public class Color {
     }
 
     public Color setGreen(float g) {
-        return ensureMutable().setGreenUnchecked((int) (0xff * Mth.clamp(g, 0, 1)));
+        return ensureMutable().setGreenUnchecked((int) (0xff * MathHelper.clamp(g, 0, 1)));
     }
 
     /**
@@ -170,7 +170,7 @@ public class Color {
     }
 
     public Color setBlue(float b) {
-        return ensureMutable().setBlueUnchecked((int) (0xff * Mth.clamp(b, 0, 1)));
+        return ensureMutable().setBlueUnchecked((int) (0xff * MathHelper.clamp(b, 0, 1)));
     }
 
     /**
@@ -186,7 +186,7 @@ public class Color {
     }
 
     public Color setAlpha(float a) {
-        return ensureMutable().setAlphaUnchecked((int) (0xff * Mth.clamp(a, 0, 1)));
+        return ensureMutable().setAlphaUnchecked((int) (0xff * MathHelper.clamp(a, 0, 1)));
     }
 
     /**
@@ -240,7 +240,7 @@ public class Color {
     }
 
     public Color scaleAlpha(float factor) {
-        return ensureMutable().setAlphaUnchecked((int) (getAlpha() * Mth.clamp(factor, 0, 1)));
+        return ensureMutable().setAlphaUnchecked((int) (getAlpha() * MathHelper.clamp(factor, 0, 1)));
     }
 
     /**
@@ -248,7 +248,7 @@ public class Color {
      * This method prevents the scaling to go below this threshold
      */
     public Color scaleAlphaForText(float factor) {
-        return ensureMutable().setAlphaUnchecked(Math.max(0x05, (int) (getAlpha() * Mth.clamp(factor, 0, 1))));
+        return ensureMutable().setAlphaUnchecked(Math.max(0x05, (int) (getAlpha() * MathHelper.clamp(factor, 0, 1))));
     }
 
     // ********* //

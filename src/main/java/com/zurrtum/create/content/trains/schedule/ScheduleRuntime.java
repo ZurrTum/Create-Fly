@@ -1,5 +1,6 @@
 package com.zurrtum.create.content.trains.schedule;
 
+import com.zurrtum.create.catnip.math.MathHelper;
 import com.mojang.serialization.*;
 import com.zurrtum.create.AllDataComponents;
 import com.zurrtum.create.AllItems;
@@ -20,7 +21,6 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
-import net.minecraft.util.Mth;
 import net.minecraft.util.ProblemReporter;
 import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.item.ItemStack;
@@ -227,7 +227,7 @@ public class ScheduleRuntime {
     public void setSchedule(Schedule schedule, boolean auto) {
         reset();
         this.schedule = schedule;
-        currentEntry = Mth.clamp(schedule.savedProgress, 0, schedule.entries.size() - 1);
+        currentEntry = MathHelper.clamp(schedule.savedProgress, 0, schedule.entries.size() - 1);
         paused = false;
         isAutoSchedule = auto;
         train.status.newSchedule();
@@ -291,7 +291,7 @@ public class ScheduleRuntime {
                 if (predictionTicks.size() > current && train.navigation.distanceStartedAt != 0) {
                     float predictedTime = predictionTicks.get(current);
                     if (predictedTime > 0) {
-                        predictedTime *= Mth.clamp(
+                        predictedTime *= MathHelper.clamp(
                             train.navigation.distanceToDestination / train.navigation.distanceStartedAt,
                             0,
                             1

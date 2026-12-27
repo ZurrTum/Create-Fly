@@ -1,5 +1,6 @@
 package com.zurrtum.create.client.flywheel.impl.visual;
 
+import com.zurrtum.create.catnip.math.MathHelper;
 import net.minecraft.util.Mth;
 
 public class BandedPrimeLimiter implements DistanceUpdateLimiterImpl {
@@ -23,6 +24,6 @@ public class BandedPrimeLimiter implements DistanceUpdateLimiterImpl {
 
         int i = dSq / 2048;
 
-        return DIVISOR_SEQUENCE[Mth.clamp(i, 0, DIVISOR_SEQUENCE.length - 1)];
+        return DIVISOR_SEQUENCE[MathHelper.clamp(i, 0, DIVISOR_SEQUENCE.length - 1)];
     }
 }

@@ -1,5 +1,6 @@
 package com.zurrtum.create.client;
 
+import com.zurrtum.create.client.flywheel.impl.DebugEntryFlw;
 import com.zurrtum.create.client.catnip.render.SuperByteBufferCache;
 import com.zurrtum.create.client.compat.CompatMod;
 import com.zurrtum.create.client.content.contraptions.glue.SuperGlueSelectionHandler;
@@ -13,7 +14,6 @@ import com.zurrtum.create.client.flywheel.impl.Flywheel;
 import com.zurrtum.create.client.foundation.ClientResourceReloadListener;
 import com.zurrtum.create.client.foundation.blockEntity.ValueSettingsClient;
 import com.zurrtum.create.client.foundation.ponder.CreatePonderPlugin;
-import com.zurrtum.create.client.foundation.utility.CameraAngleAnimationService;
 import com.zurrtum.create.client.infrastructure.config.AllConfigs;
 import com.zurrtum.create.client.ponder.Ponder;
 import com.zurrtum.create.client.ponder.foundation.PonderIndex;
@@ -38,6 +38,9 @@ public class Create implements ClientModInitializer {
 
     @Override
     public void onInitializeClient() {
+        if (com.zurrtum.create.Create.Lazy) {
+            registerClientContent();
+        }
         new Flywheel().onInitializeClient();
         new Ponder().onInitializeClient();
         new Vanillin().onInitializeClient();
@@ -59,8 +62,6 @@ public class Create implements ClientModInitializer {
         AllCTBehaviours.register();
         AllModels.register();
         AllPartialModels.register();
-        AllEntityRenders.register();
-        AllBlockEntityRenders.register();
         AllBlockEntityBehaviours.register();
         AllEntityBehaviours.register();
         AllItemTooltips.register();
@@ -75,9 +76,16 @@ public class Create implements ClientModInitializer {
         AllScheduleRenders.register();
         AllMenuScreens.register();
         AllPotatoProjectileTransforms.register();
-        CameraAngleAnimationService.register();
         PonderIndex.addPlugin(new CreatePonderPlugin());
         CompatMod.register();
+    }
+
+    public static void registerClientContent() {
+        AllModels.registerTypes();
+        AllEntityRenders.register();
+        AllParticleTypes.register();
+        AllBlockEntityRenders.register();
+        DebugEntryFlw.register();
     }
 
     public static Identifier asResource(String path) {

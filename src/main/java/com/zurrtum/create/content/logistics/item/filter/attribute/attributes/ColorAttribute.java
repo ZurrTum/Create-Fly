@@ -54,8 +54,8 @@ public record ColorAttribute(DyeColor color) implements ItemAttribute {
 
     private static Collection<DyeColor> getFireworkStarColors(FireworkExplosion explosion) {
         Set<DyeColor> colors = new HashSet<>();
-        Arrays.stream(explosion.colors().toIntArray()).mapToObj(DyeColor::byFireworkColor).forEach(colors::add);
-        Arrays.stream(explosion.fadeColors().toIntArray()).mapToObj(DyeColor::byFireworkColor).forEach(colors::add);
+        Arrays.stream(explosion.colors().toIntArray()).mapToObj(FireworkExplosion::byFireworkTint).forEach(colors::add);
+        Arrays.stream(explosion.fadeColors().toIntArray()).mapToObj(FireworkExplosion::byFireworkTint).forEach(colors::add);
         return colors;
     }
 

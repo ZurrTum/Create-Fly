@@ -2,7 +2,6 @@ package com.zurrtum.create.content.fluids;
 
 import com.zurrtum.create.AllAdvancements;
 import com.zurrtum.create.foundation.advancement.AdvancementBehaviour;
-import com.zurrtum.create.foundation.fluid.FluidHelper;
 import com.zurrtum.create.foundation.utility.BlockHelper;
 import com.zurrtum.create.infrastructure.fluids.FluidStack;
 import net.minecraft.core.BlockPos;
@@ -26,10 +25,11 @@ public class FluidReactions {
     }
 
     public static void handlePipeSpillCollision(Level level, BlockPos pos, Fluid pipeFluid, FluidState worldFluid) {
-        Fluid pf = FluidHelper.convertToStill(pipeFluid);
-        Fluid wf = worldFluid.getType();
-
-        BlockState state = AllFlowCollision.Spill.get(new AllFlowCollision.SpillEntry(wf, pf));
+        BlockState state = AllFlowCollision.Spill.get(new AllFlowCollision.SpillEntry(
+            worldFluid.getType(),
+            worldFluid.isSource(),
+            pipeFluid
+        ));
         if (state != null) {
             level.setBlockAndUpdate(pos, state);
         }

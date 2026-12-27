@@ -1,12 +1,13 @@
 package com.zurrtum.create.client.foundation.blockEntity.behaviour.audio;
 
+import java.util.Optional;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import com.zurrtum.create.AllSoundEvents;
 import com.zurrtum.create.content.kinetics.saw.SawBlockEntity;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SoundType;
 
 public class SawAudioBehaviour extends KineticAudioBehaviour<SawBlockEntity> {
     public SawAudioBehaviour(SawBlockEntity be) {
@@ -25,7 +26,7 @@ public class SawAudioBehaviour extends KineticAudioBehaviour<SawBlockEntity> {
             Item item = blockEntity.playEvent.getItem();
             if (item instanceof BlockItem) {
                 Block block = ((BlockItem) item).getBlock();
-                isWood = block.defaultBlockState().getSoundType() == SoundType.WOOD;
+                isWood = block.defaultBlockState().getSounds().equals(Optional.of(BlockSoundSets.WOOD));
             }
             blockEntity.spawnEventParticles(blockEntity.playEvent);
             blockEntity.playEvent = ItemStack.EMPTY;

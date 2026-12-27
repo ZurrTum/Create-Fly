@@ -1,5 +1,6 @@
 package com.zurrtum.create.content.trains.entity;
 
+import com.zurrtum.create.catnip.math.MathHelper;
 import com.google.common.base.Strings;
 import com.zurrtum.create.AllEntityTypes;
 import com.zurrtum.create.AllSynchedDatas;
@@ -456,7 +457,7 @@ public class CarriageContraptionEntity extends OrientedContraptionEntity {
 
         Vec3 emitter = pivot.add(0, particleAvgY, 0);
         double speed = position().distanceTo(getPrevPositionVec());
-        int size = (int) (particleSlice.size() * Mth.clamp(4 - speed * 4, 0, 4));
+        int size = (int) (particleSlice.size() * MathHelper.clamp(4 - speed * 4, 0, 4));
 
         for (BlockPos pos : particleSlice) {
             if (size != 0 && random.nextInt(size) != 0) {
@@ -684,7 +685,7 @@ public class CarriageContraptionEntity extends OrientedContraptionEntity {
                 }
                 if (spaceDown) {
                     double f = nav.distanceToDestination / navDistanceTotal;
-                    int progress = (int) (Mth.clamp(1 - (1 - f) * (1 - f), 0, 1) * 30);
+                    int progress = (int) (MathHelper.clamp(1 - (1 - f) * (1 - f), 0, 1) * 30);
                     boolean arrived = progress == 0;
                     MutableComponent whiteComponent = Component.literal(Strings.repeat("|", progress));
                     MutableComponent greenComponent = Component.literal(Strings.repeat("|", 30 - progress));

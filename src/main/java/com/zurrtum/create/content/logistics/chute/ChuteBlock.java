@@ -131,7 +131,7 @@ public class ChuteBlock extends AbstractChuteBlock implements ProperWaterloggedB
         }
 
         level.setBlockAndUpdate(pos, state.setValue(SHAPE, Shape.ENCASED));
-        level.playSound(null, pos, SoundEvents.NETHERITE_BLOCK_HIT, SoundSource.BLOCKS, 0.5f, 1.05f);
+        level.playSound(null, pos, SoundEvents.NETHERITE_BLOCK.hitSound().orElseThrow().value(), SoundSource.BLOCKS, 0.5f, 1.05f);
         return InteractionResult.SUCCESS;
     }
 

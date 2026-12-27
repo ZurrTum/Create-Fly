@@ -60,7 +60,7 @@ public class BacktankBlock extends HorizontalKineticBlock implements IBE<Backtan
 
     @Override
     public FluidState getFluidState(BlockState state) {
-        return state.getValue(BlockStateProperties.WATERLOGGED) ? Fluids.WATER.getSource(false) :
+        return state.getValue(BlockStateProperties.WATERLOGGED) ? Fluids.WATER.getSource() :
             Fluids.EMPTY.defaultFluidState();
     }
 
@@ -101,7 +101,7 @@ public class BacktankBlock extends HorizontalKineticBlock implements IBE<Backtan
     public BlockState getStateForPlacement(BlockPlaceContext context) {
         FluidState fluidState = context.getLevel().getFluidState(context.getClickedPos());
         return super.getStateForPlacement(context)
-            .setValue(BlockStateProperties.WATERLOGGED, fluidState.getType() == Fluids.WATER);
+            .setValue(BlockStateProperties.WATERLOGGED, fluidState.isSourceOfType(Fluids.WATER));
     }
 
     @Override

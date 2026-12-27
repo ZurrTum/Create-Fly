@@ -177,11 +177,11 @@ public abstract class FluidManipulationBehaviour extends BlockEntityBehaviour<Sm
                 continue;
             }
 
-            Fluid currentFluid = FluidHelper.convertToStill(fluidState.getType());
+            Fluid currentFluid = fluidState.getType();
             if (fluid == null) {
                 fluid = currentFluid;
             }
-            if (!currentFluid.isSame(fluid)) {
+            if (currentFluid != fluid) {
                 continue;
             }
 
@@ -207,8 +207,7 @@ public abstract class FluidManipulationBehaviour extends BlockEntityBehaviour<Sm
                 if (nextFluidState.isEmpty()) {
                     continue;
                 }
-                Fluid nextFluid = nextFluidState.getType();
-                if (nextFluid == FluidHelper.convertToFlowing(nextFluid) && side == Direction.UP && !VecHelper.onSameAxis(rootPos,
+                if (!nextFluidState.isSource() && side == Direction.UP && !VecHelper.onSameAxis(rootPos,
                     offsetPos,
                     Axis.Y
                 )) {
@@ -286,12 +285,11 @@ public abstract class FluidManipulationBehaviour extends BlockEntityBehaviour<Sm
         super.read(view, clientPacket);
     }
 
-    @SuppressWarnings("deprecation")
     public enum BottomlessFluidMode implements Predicate<Fluid> {
         ALLOW_ALL(Predicates.alwaysTrue()),
         DENY_ALL(Predicates.alwaysFalse()),
-        ALLOW_BY_TAG(fluid -> fluid.is(AllFluidTags.BOTTOMLESS_ALLOW)),
-        DENY_BY_TAG(fluid -> !fluid.is(AllFluidTags.BOTTOMLESS_DENY));
+        ALLOW_BY_TAG(fluid -> FluidHelper.isTag(fluid, AllFluidTags.BOTTOMLESS_ALLOW)),
+        DENY_BY_TAG(fluid -> !FluidHelper.isTag(fluid, AllFluidTags.BOTTOMLESS_DENY));
 
         private final Predicate<Fluid> predicate;
 

@@ -1,10 +1,10 @@
 package com.zurrtum.create.catnip.placement;
 
+import com.zurrtum.create.foundation.utility.BlockHelper;
 import net.minecraft.advancements.triggers.CriteriaTriggers;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Vec3i;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundSource;
 import net.minecraft.stats.Stats;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -12,7 +12,6 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.gameevent.GameEvent;
@@ -125,19 +124,11 @@ public class PlacementOffset {
         BlockState newState = stateTransform.apply(blockItem.getBlock().defaultBlockState());
         if (newState.hasProperty(BlockStateProperties.WATERLOGGED)) {
             FluidState fluidState = world.getFluidState(newPos);
-            newState = newState.setValue(BlockStateProperties.WATERLOGGED, fluidState.getType() == Fluids.WATER);
+            newState = newState.setValue(BlockStateProperties.WATERLOGGED, fluidState.isSourceOfType(Fluids.WATER));
         }
 
         world.setBlockAndUpdate(newPos, newState);
-        SoundType soundtype = newState.getSoundType();
-        world.playSound(
-            null,
-            newPos,
-            soundtype.getPlaceSound(),
-            SoundSource.BLOCKS,
-            (soundtype.getVolume() + 1.0F) / 2.0F,
-            soundtype.getPitch() * 0.8F
-        );
+        BlockHelper.playPlaceSound(world, newPos, newState);
         world.gameEvent(GameEvent.BLOCK_PLACE, newPos, GameEvent.Context.of(player, newState));
 
         player.awardStat(Stats.ITEM_USED.get(blockItem));

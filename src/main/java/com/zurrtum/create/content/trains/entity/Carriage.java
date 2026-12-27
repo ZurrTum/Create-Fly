@@ -1,5 +1,6 @@
 package com.zurrtum.create.content.trains.entity;
 
+import com.zurrtum.create.catnip.math.MathHelper;
 import com.mojang.serialization.*;
 import com.zurrtum.create.AllAdvancements;
 import com.zurrtum.create.AllClientHandle;
@@ -772,7 +773,7 @@ public class Carriage {
             } else if (!leadingIsCurrent && leadingDiff < trailingDiff && trailingDiff > 1) {
                 cutoff = 0;
             } else {
-                cutoff = (float) Mth.clamp(1 - (leadingIsCurrent ? leadingDiff : trailingDiff), 0, 1) * (
+                cutoff = (float) MathHelper.clamp(1 - (leadingIsCurrent ? leadingDiff : trailingDiff), 0, 1) * (
                     leadingIsCurrent ? 1 : -1);
             }
         }

@@ -1,5 +1,6 @@
 package com.zurrtum.create.content.kinetics.waterwheel;
 
+import com.zurrtum.create.catnip.math.MathHelper;
 import com.zurrtum.create.AllAdvancements;
 import com.zurrtum.create.AllBlockEntityTypes;
 import com.zurrtum.create.AllClientHandle;
@@ -16,7 +17,6 @@ import net.minecraft.core.Direction.Axis;
 import net.minecraft.core.Direction.AxisDirection;
 import net.minecraft.core.Vec3i;
 import net.minecraft.tags.BlockTags;
-import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
@@ -242,7 +242,7 @@ public class WaterWheelBlockEntity extends GeneratingKineticBlockEntity {
 
     @Override
     public float getGeneratedSpeed() {
-        return Mth.clamp(flowScore, -1, 1) * 8 / getSize();
+        return MathHelper.clamp(flowScore, -1, 1) * 8 / getSize();
     }
 
 }

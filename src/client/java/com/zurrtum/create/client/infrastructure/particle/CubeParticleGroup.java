@@ -19,7 +19,7 @@ public class CubeParticleGroup extends ParticleGroup<CubeParticle> {
     public static final Layer RENDER_TYPE = new Layer(
         false,
         PonderSpecialTextures.BLANK.getLocation(),
-        AllRenderPipelines.CUBE
+        stage -> stage == null ? AllRenderPipelines.CUBE : null
     );
     public QuadParticleRenderState particleTypeRenderState = new QuadParticleRenderState();
 

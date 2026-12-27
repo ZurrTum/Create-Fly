@@ -1,5 +1,6 @@
 package com.zurrtum.create.content.contraptions.actors.roller;
 
+import com.zurrtum.create.catnip.math.MathHelper;
 import com.zurrtum.create.AllBlockTags;
 import com.zurrtum.create.AllDamageSources;
 import com.zurrtum.create.catnip.data.Couple;
@@ -28,7 +29,6 @@ import net.minecraft.nbt.Tag;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.RegistryOps;
 import net.minecraft.tags.BlockTags;
-import net.minecraft.util.Mth;
 import net.minecraft.world.Container;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.item.BlockItem;
@@ -69,7 +69,7 @@ public class RollerMovementBehaviour extends BlockBreakingMovementBehaviour {
 
     @Override
     protected float getBlockBreakingSpeed(MovementContext context) {
-        return Mth.clamp(super.getBlockBreakingSpeed(context) * 1.5f, 1 / 128.0f, 16.0f);
+        return MathHelper.clamp(super.getBlockBreakingSpeed(context) * 1.5f, 1 / 128.0f, 16.0f);
     }
 
     @Override

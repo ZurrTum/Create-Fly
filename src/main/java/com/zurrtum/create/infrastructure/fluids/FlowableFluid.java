@@ -1,8 +1,9 @@
 package com.zurrtum.create.infrastructure.fluids;
 
+import net.minecraft.world.level.material.FogType;
+import net.minecraft.sounds.SoundEvents;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.BlockGetter;
@@ -15,17 +16,22 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.material.WaterFluid;
-import org.jspecify.annotations.Nullable;
 
 public abstract class FlowableFluid extends WaterFluid {
-    @Override
-    public void animateTick(Level world, BlockPos pos, FluidState state, RandomSource random) {
+    protected FlowableFluid(Fluid.Properties properties) {
+        super(properties);
+    }
+
+    /**
+     * Behaves like water to entities and the camera, without its drip particle and dripstone interaction.
+     */
+    public static Fluid.Properties properties() {
+        return Fluid.Properties.of().soundEvent(SoundEvents.BUCKET_FILL).explosionResistance(100).drag(0.8f)
+            .fogType(FogType.WATER).useCameraPositionForFogDetection().fallDistanceMultiplier(0).pathfindable();
     }
 
     @Override
-    @Nullable
-    public ParticleOptions getDripParticle() {
-        return null;
+    public void animateTick(Level world, BlockPos pos, FluidState state, RandomSource random) {
     }
 
     @Override
@@ -68,7 +74,7 @@ public abstract class FlowableFluid extends WaterFluid {
         FluidState state,
         BlockGetter world,
         BlockPos pos,
-        Fluid fluid,
+        FluidState fluid,
         Direction direction
     ) {
         return false;

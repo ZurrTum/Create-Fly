@@ -92,8 +92,8 @@ public abstract class AbstractFilterScreen<F extends AbstractFilterMenu> extends
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
-        super.extractBackground(graphics, mouseX, mouseY, partialTicks);
+    public void extractBackground(GuiGraphicsExtractor graphics) {
+        super.extractBackground(graphics);
         int invX = getLeftOfCentered(PLAYER_INVENTORY.getWidth());
         int invY = topPos + background.getHeight() + 4;
         renderPlayerInventory(graphics, invX, invY);
@@ -161,7 +161,7 @@ public abstract class AbstractFilterScreen<F extends AbstractFilterMenu> extends
     }
 
     private void fillToolTip(IconButton button, Component tooltip) {
-        if (!button.isHoveredOrFocused()) {
+        if (!button.isHighlighted()) {
             return;
         }
         List<Component> tip = button.getToolTip();

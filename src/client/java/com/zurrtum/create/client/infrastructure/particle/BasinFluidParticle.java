@@ -1,5 +1,6 @@
 package com.zurrtum.create.client.infrastructure.particle;
 
+import com.zurrtum.create.catnip.math.MathHelper;
 import com.zurrtum.create.AllBlocks;
 import com.zurrtum.create.catnip.math.VecHelper;
 import com.zurrtum.create.client.AllFluidConfigs;
@@ -16,7 +17,6 @@ import net.minecraft.client.renderer.state.level.QuadParticleRenderState;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.LightCoordsUtil;
-import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.material.Fluid;
@@ -97,7 +97,7 @@ public class BasinFluidParticle extends SingleQuadParticle {
                 if (totalUnits < 1) {
                     totalUnits = 0;
                 }
-                float fluidLevel = Mth.clamp(totalUnits / 162000, 0, 1);
+                float fluidLevel = MathHelper.clamp(totalUnits / 162000, 0, 1);
                 y = 2 / 16.0f + basinPos.getY() + 12 / 16.0f * fluidLevel + yOffset;
             }
 

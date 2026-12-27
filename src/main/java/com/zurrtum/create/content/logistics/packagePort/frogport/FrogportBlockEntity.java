@@ -162,7 +162,7 @@ public class FrogportBlockEntity extends PackagePortBlockEntity {
                 }
                 if (animationProgress.getValue(0) < 0.2 && value > 0.2) {
                     Vec3 v = target.getExactTargetLocation(this, level, worldPosition);
-                    level.playLocalSound(v.x, v.y, v.z, SoundEvents.CHAIN_STEP, SoundSource.BLOCKS, 0.25f, 1.2f, false);
+                    level.playLocalSound(v.x, v.y, v.z, SoundEvents.CHAIN.stepSound().orElseThrow().value(), SoundSource.BLOCKS, 0.25f, 1.2f, false);
                 }
             }
         }

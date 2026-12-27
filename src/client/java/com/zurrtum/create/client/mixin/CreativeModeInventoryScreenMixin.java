@@ -16,11 +16,11 @@
 
 package com.zurrtum.create.client.mixin;
 
+import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.mojang.blaze3d.platform.InputConstants;
 import com.zurrtum.create.client.infrastructure.itemGroup.FabricCreativeGuiComponents;
 import com.zurrtum.create.client.infrastructure.itemGroup.FabricCreativeInventoryScreen;
 import com.zurrtum.create.infrastructure.itemGroup.FabricItemGroupImpl;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen;
 import net.minecraft.client.input.KeyEvent;
@@ -37,6 +37,8 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
+import java.util.Comparator;
+import java.util.List;
 import java.util.Objects;
 
 @Mixin(CreativeModeInventoryScreen.class)
@@ -59,10 +61,26 @@ public abstract class CreativeModeInventoryScreenMixin extends AbstractContainer
     @Unique
     private static int currentPage;
 
+    @Inject(method = "<init>", at = @At("RETURN"))
+    private void synchronizeInitialPage(CallbackInfo info) {
+        if (!selectedTab.shouldDisplay()) {
+            selectedTab = CreativeModeTabs.getDefaultTab();
+        }
+        currentPage = fabric_getPage(selectedTab);
+        if (currentPage >= fabric_getPageCount()) {
+            currentPage = 0;
+        }
+    }
+
+    @ModifyExpressionValue(method = "init", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/item/CreativeModeTabs;tabs()Ljava/util/List;"))
+    private List<CreativeModeTab> getTabsOnPage(List<CreativeModeTab> tabs) {
+        return tabs.stream().filter(this::isGroupVisible)
+            .sorted(Comparator.comparing(CreativeModeTab::isAlignedRight).thenComparing(CreativeModeTab::row)
+                .thenComparingInt(CreativeModeTab::column)).toList();
+    }
+
     @Inject(method = "init", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/components/EditBox;setTextColor(I)V", shift = At.Shift.AFTER))
     private void init(CallbackInfo info) {
-        currentPage = fabric_getPage(selectedTab);
-
         int xpos = leftPos + 171;
         int ypos = topPos + 4;
 
@@ -82,39 +100,6 @@ public abstract class CreativeModeInventoryScreenMixin extends AbstractContainer
 
     @Inject(method = "selectTab", at = @At("HEAD"), cancellable = true)
     private void setSelectedTab(CreativeModeTab tab, CallbackInfo info) {
-        if (!isGroupVisible(tab)) {
-            info.cancel();
-        }
-    }
-
-    @Inject(method = "checkTabHovering", at = @At("HEAD"), cancellable = true)
-    private void renderTabTooltipIfHovered(
-        GuiGraphicsExtractor graphics,
-        CreativeModeTab tab,
-        int xm,
-        int ym,
-        CallbackInfoReturnable<Boolean> info
-    ) {
-        if (!isGroupVisible(tab)) {
-            info.setReturnValue(false);
-        }
-    }
-
-    @Inject(method = "checkTabClicked", at = @At("HEAD"), cancellable = true)
-    private void isClickInTab(CreativeModeTab tab, double xm, double ym, CallbackInfoReturnable<Boolean> info) {
-        if (!isGroupVisible(tab)) {
-            info.setReturnValue(false);
-        }
-    }
-
-    @Inject(method = "extractTabButton", at = @At("HEAD"), cancellable = true)
-    private void renderTabIcon(
-        GuiGraphicsExtractor graphics,
-        int mouseX,
-        int mouseY,
-        CreativeModeTab tab,
-        CallbackInfo info
-    ) {
         if (!isGroupVisible(tab)) {
             info.cancel();
         }
@@ -150,6 +135,7 @@ public abstract class CreativeModeInventoryScreenMixin extends AbstractContainer
         }
 
         currentPage = page;
+        rebuildWidgets();
         updateSelection();
         return true;
     }

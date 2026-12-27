@@ -50,11 +50,11 @@
     }
   ],
   "depends": {
-    "fabricloader": "*",
-    "minecraft": ">=26.3- <26.4-",
+    "fabricloader": ">=0.20.1",
+    "minecraft": ">=26.4.1 <26.5-",
     "java": ">=25"
   },
   "breaks": {
-    "rrv": "<9.0.1"
+    "rrv": "<9.0.4"
   }
 }

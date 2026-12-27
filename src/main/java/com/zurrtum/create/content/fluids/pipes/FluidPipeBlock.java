@@ -302,7 +302,7 @@ public class FluidPipeBlock extends PipeBlock implements SimpleWaterloggedBlock,
             null,
             context.getLevel(),
             context.getClickedPos()
-        ).setValue(BlockStateProperties.WATERLOGGED, FluidState.getType() == Fluids.WATER);
+        ).setValue(BlockStateProperties.WATERLOGGED, FluidState.isSourceOfType(Fluids.WATER));
     }
 
     @Override
@@ -382,7 +382,7 @@ public class FluidPipeBlock extends PipeBlock implements SimpleWaterloggedBlock,
 
     @Override
     public FluidState getFluidState(BlockState state) {
-        return state.getValue(BlockStateProperties.WATERLOGGED) ? Fluids.WATER.getSource(false) :
+        return state.getValue(BlockStateProperties.WATERLOGGED) ? Fluids.WATER.getSource() :
             Fluids.EMPTY.defaultFluidState();
     }
 

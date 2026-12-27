@@ -1,5 +1,6 @@
 package com.zurrtum.create.content.kinetics.gantry;
 
+import com.zurrtum.create.catnip.math.MathHelper;
 import com.zurrtum.create.AllBlockEntityTypes;
 import com.zurrtum.create.AllBlocks;
 import com.zurrtum.create.catnip.data.Iterate;
@@ -8,7 +9,6 @@ import com.zurrtum.create.content.contraptions.gantry.GantryCarriageBlockEntity;
 import com.zurrtum.create.content.kinetics.base.KineticBlockEntity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.util.Mth;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 
@@ -123,7 +123,7 @@ public class GantryShaftBlockEntity extends KineticBlockEntity {
         if (blockState.getBlock() != AllBlocks.GANTRY_SHAFT) {
             return 0;
         }
-        return Mth.clamp(convertToLinear(-getSpeed()), -0.49f, 0.49f);
+        return MathHelper.clamp(convertToLinear(-getSpeed()), -0.49f, 0.49f);
     }
 
     @Override

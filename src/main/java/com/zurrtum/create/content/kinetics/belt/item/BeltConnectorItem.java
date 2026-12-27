@@ -103,7 +103,7 @@ public class BeltConnectorItem extends BlockItem {
         world.playSound(
             null,
             BlockPos.containing(VecHelper.getCenterOf(start.offset(end)).scale(0.5f)),
-            SoundEvents.WOOL_PLACE,
+            SoundEvents.WOOL.placeSound().orElseThrow().value(),
             SoundSource.BLOCKS,
             0.5F,
             1.0F
@@ -241,7 +241,7 @@ public class BeltConnectorItem extends BlockItem {
         world.playSound(
             null,
             BlockPos.containing(VecHelper.getCenterOf(start.offset(end)).scale(0.5f)),
-            SoundEvents.WOOL_PLACE,
+            SoundEvents.WOOL.placeSound().orElseThrow().value(),
             SoundSource.BLOCKS,
             0.5F,
             1.0F

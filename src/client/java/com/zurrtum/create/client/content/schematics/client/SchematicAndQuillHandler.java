@@ -1,5 +1,6 @@
 package com.zurrtum.create.client.content.schematics.client;
 
+import com.zurrtum.create.catnip.math.MathHelper;
 import com.mojang.blaze3d.platform.InputConstants;
 import com.zurrtum.create.AllItems;
 import com.zurrtum.create.Create;
@@ -22,7 +23,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Direction.AxisDirection;
 import net.minecraft.core.Vec3i;
-import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.item.context.UseOnContext;
@@ -54,7 +54,7 @@ public class SchematicAndQuillHandler {
             return false;
         }
         if (secondPos == null) {
-            range = (int) Mth.clamp(range + delta, 1, 100);
+            range = (int) MathHelper.clamp(range + delta, 1, 100);
         }
         if (selectedFace == null) {
             return true;

@@ -1,5 +1,7 @@
 package com.zurrtum.create.content.logistics.box;
 
+import java.util.function.BooleanSupplier;
+import net.minecraft.world.item.component.TypedEntityData;
 import com.zurrtum.create.AllDataComponents;
 import com.zurrtum.create.AllEntityTypes;
 import com.zurrtum.create.AllSoundEvents;
@@ -314,8 +316,8 @@ public class PackageEntity extends LivingEntity {
     }
 
     @Override
-    protected void onInsideBlock(BlockState state) {
-        super.onInsideBlock(state);
+    protected void onInsideBlock(BlockState state, BooleanSupplier centerInsideBlock) {
+        super.onInsideBlock(state, centerInsideBlock);
         if (!isAlive()) {
             return;
         }
@@ -408,7 +410,7 @@ public class PackageEntity extends LivingEntity {
             ItemStack itemstack = contents.getItem(i);
 
             if (itemstack.getItem() instanceof SpawnEggItem) {
-                EntityType<?> entitytype = SpawnEggItem.getType(itemstack);
+                EntityType<?> entitytype = TypedEntityData.getType(itemstack);
                 if (entitytype != null) {
                     Entity entity = entitytype.spawn(
                         level,
@@ -492,7 +494,7 @@ public class PackageEntity extends LivingEntity {
 
     @Override
     public Fallsounds getFallSounds() {
-        return new Fallsounds(SoundEvents.CHISELED_BOOKSHELF_FALL, SoundEvents.CHISELED_BOOKSHELF_FALL);
+        return new Fallsounds(SoundEvents.CHISELED_BOOKSHELF.fallSound().orElseThrow().value(), SoundEvents.CHISELED_BOOKSHELF.fallSound().orElseThrow().value());
     }
 
     @Override

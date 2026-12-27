@@ -1,5 +1,7 @@
 package com.zurrtum.create.mixin;
 
+import net.minecraft.world.level.LevelReader;
+import net.minecraft.world.level.block.sounds.BlockSoundSet;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
@@ -36,7 +38,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.SwingAnimation;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.phys.Vec3;
@@ -122,7 +123,7 @@ public abstract class LivingEntityMixin extends Entity {
         }
     }
 
-    @Inject(method = "travelInLava(Lnet/minecraft/world/phys/Vec3;DZD)V", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/LivingEntity;isInShallowFluid(Lnet/minecraft/tags/TagKey;)Z"))
+    @Inject(method = "travelInLava(Lnet/minecraft/world/phys/Vec3;DZD)V", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/LivingEntity;isFluidDeepEnoughToSwim(Lnet/minecraft/tags/TagKey;)Z"))
     private void onTravelInFluid(
         Vec3 input,
         double baseGravity,
@@ -190,13 +191,13 @@ public abstract class LivingEntityMixin extends Entity {
         }
     }
 
-    @WrapOperation(method = "checkFallDamage(DZLnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/core/BlockPos;)V", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/block/state/BlockState;isAir()Z"))
+    @WrapOperation(method = "checkFallDamage(ZLnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/core/BlockPos;)V", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/block/state/BlockState;isAir()Z"))
     private boolean onLandingEffect(
         BlockState state,
         Operation<Boolean> original,
         @Local(argsOnly = true) BlockPos pos,
         @Local ServerLevel level,
-        @Local(ordinal = 1) double power
+        @Local(ordinal = 0) double power
     ) {
         if (original.call(state)) {
             return true;
@@ -238,17 +239,18 @@ public abstract class LivingEntityMixin extends Entity {
         return original.call(state, block) || state.getBlock() instanceof ScaffoldingControlBlock;
     }
 
-    @WrapOperation(method = "playBlockFallSound()V", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/block/state/BlockState;getSoundType()Lnet/minecraft/world/level/block/SoundType;"))
-    private SoundType getBlockFallSound(
+    @WrapOperation(method = "playBlockFallSound()V", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/block/state/BlockState;getSounds(Lnet/minecraft/world/level/LevelReader;)Lnet/minecraft/world/level/block/sounds/BlockSoundSet;"))
+    private BlockSoundSet getBlockFallSound(
         BlockState state,
-        Operation<SoundType> original,
+        LevelReader level,
+        Operation<BlockSoundSet> original,
         @Local(ordinal = 0) int x,
         @Local(ordinal = 1) int y,
         @Local(ordinal = 2) int z
     ) {
         if (state.getBlock() instanceof SoundControlBlock block) {
-            return block.getSoundGroup(level(), new BlockPos(x, y, z));
+            return block.getSoundGroup(level, new BlockPos(x, y, z));
         }
-        return original.call(state);
+        return original.call(state, level);
     }
 }

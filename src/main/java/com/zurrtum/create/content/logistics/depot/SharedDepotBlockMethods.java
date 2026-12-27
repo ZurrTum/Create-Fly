@@ -1,5 +1,6 @@
 package com.zurrtum.create.content.logistics.depot;
 
+import com.zurrtum.create.catnip.math.MathHelper;
 import com.zurrtum.create.AllItems;
 import com.zurrtum.create.AllSoundEvents;
 import com.zurrtum.create.api.behaviour.BlockEntityBehaviour;
@@ -154,7 +155,7 @@ public class SharedDepotBlockMethods {
         float f = depotBehaviour.getPresentStackSize();
         Integer max = depotBehaviour.maxStackSize.get();
         f = f / (max == 0 ? 64 : max);
-        return Mth.clamp(Mth.floor(f * 14.0F) + (f > 0 ? 1 : 0), 0, 15);
+        return MathHelper.clamp(Mth.floor(f * 14.0F) + (f > 0 ? 1 : 0), 0, 15);
     }
 
 }

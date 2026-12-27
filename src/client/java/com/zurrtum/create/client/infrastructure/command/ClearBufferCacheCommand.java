@@ -4,11 +4,11 @@ import com.mojang.brigadier.Command;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.zurrtum.create.client.Create;
 import com.zurrtum.create.client.ponder.Ponder;
-import net.minecraft.client.multiplayer.ClientSuggestionProvider;
+import net.minecraft.client.multiplayer.ClientSuggestionContext;
 import net.minecraft.network.chat.Component;
 
 public class ClearBufferCacheCommand {
-    public static LiteralArgumentBuilder<ClientSuggestionProvider> register() {
+    public static LiteralArgumentBuilder<ClientSuggestionContext> register() {
         return ClientCommand.literal(
             "clearRenderBuffers", context -> {
                 Ponder.invalidateRenderers();

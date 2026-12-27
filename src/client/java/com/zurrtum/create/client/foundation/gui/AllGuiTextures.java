@@ -1,11 +1,11 @@
 package com.zurrtum.create.client.foundation.gui;
 
+import net.minecraft.client.gui.GuiPipeline;
 import com.zurrtum.create.catnip.theme.Color;
 import com.zurrtum.create.client.catnip.gui.TextureSheetSegment;
 import com.zurrtum.create.client.catnip.gui.UIRenderHelper;
 import com.zurrtum.create.client.catnip.gui.element.ScreenElement;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.resources.Identifier;
 
 import static com.zurrtum.create.Create.MOD_ID;
@@ -293,7 +293,7 @@ public enum AllGuiTextures implements ScreenElement, TextureSheetSegment {
 
     @Override
     public void render(GuiGraphicsExtractor graphics, int x, int y) {
-        graphics.blit(RenderPipelines.GUI_TEXTURED, location, x, y, startX, startY, width, height, 256, 256);
+        graphics.blit(GuiPipeline.TEXTURED, location, x, y, startX, startY, width, height, 256, 256);
     }
 
     public void render(GuiGraphicsExtractor graphics, int x, int y, Color c) {

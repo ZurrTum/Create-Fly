@@ -1,10 +1,10 @@
 package com.zurrtum.create.content.equipment.armor;
 
+import com.zurrtum.create.catnip.math.MathHelper;
 import com.zurrtum.create.AllBlocks;
 import com.zurrtum.create.AllDataComponents;
 import com.zurrtum.create.foundation.item.LayeredArmorItem;
 import net.minecraft.resources.Identifier;
-import net.minecraft.util.Mth;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
@@ -42,7 +42,7 @@ public class BacktankItem extends BlockItem {
 
     @Override
     public int getBarWidth(ItemStack stack) {
-        return Math.round(13.0F * Mth.clamp(getRemainingAir(stack) / (float) BacktankUtil.maxAir(stack), 0, 1));
+        return Math.round(13.0F * MathHelper.clamp(getRemainingAir(stack) / (float) BacktankUtil.maxAir(stack), 0, 1));
     }
 
     @Override

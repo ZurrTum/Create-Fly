@@ -88,10 +88,6 @@ class EmptyVertexConsumer implements VertexConsumer {
     }
 
     @Override
-    public void putBlockBakedQuad(float x, float y, float z, BakedQuad quad, QuadInstance instance) {
-    }
-
-    @Override
     public void putBakedQuad(PoseStack.Pose pose, BakedQuad quad, QuadInstance instance) {
     }
 

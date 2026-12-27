@@ -8,11 +8,13 @@ import com.mojang.brigadier.builder.RequiredArgumentBuilder;
 import com.mojang.brigadier.exceptions.CommandExceptionType;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import net.minecraft.ChatFormatting;
-import net.minecraft.client.multiplayer.ClientSuggestionProvider;
+import net.minecraft.client.multiplayer.ClientSuggestionContext;
 import net.minecraft.network.chat.*;
 
-public interface ClientCommand extends Command<ClientSuggestionProvider> {
-    default void run(ParseResults<ClientSuggestionProvider> command, String commandString) {
+public interface ClientCommand extends Command<ClientSuggestionContext> {
+    @SuppressWarnings("unchecked")
+    default void runClient(ParseResults<?> parseResults, String commandString) {
+        ParseResults<ClientSuggestionContext> command = (ParseResults<ClientSuggestionContext>) parseResults;
         try {
             if (command.getExceptions().size() == 1) {
                 throw command.getExceptions().values().iterator().next();
@@ -53,23 +55,23 @@ public interface ClientCommand extends Command<ClientSuggestionProvider> {
         }
     }
 
-    static LiteralArgumentBuilder<ClientSuggestionProvider> literal(String name) {
+    static LiteralArgumentBuilder<ClientSuggestionContext> literal(String name) {
         return LiteralArgumentBuilder.literal(name);
     }
 
-    static LiteralArgumentBuilder<ClientSuggestionProvider> literal(String name, ClientCommand command) {
-        return LiteralArgumentBuilder.<ClientSuggestionProvider>literal(name).executes(command);
+    static LiteralArgumentBuilder<ClientSuggestionContext> literal(String name, ClientCommand command) {
+        return LiteralArgumentBuilder.<ClientSuggestionContext>literal(name).executes(command);
     }
 
-    static <T> RequiredArgumentBuilder<ClientSuggestionProvider, T> argument(String name, ArgumentType<T> type) {
+    static <T> RequiredArgumentBuilder<ClientSuggestionContext, T> argument(String name, ArgumentType<T> type) {
         return RequiredArgumentBuilder.argument(name, type);
     }
 
-    static <T> RequiredArgumentBuilder<ClientSuggestionProvider, T> argument(
+    static <T> RequiredArgumentBuilder<ClientSuggestionContext, T> argument(
         String name,
         ArgumentType<T> type,
         ClientCommand command
     ) {
-        return RequiredArgumentBuilder.<ClientSuggestionProvider, T>argument(name, type).executes(command);
+        return RequiredArgumentBuilder.<ClientSuggestionContext, T>argument(name, type).executes(command);
     }
 }

@@ -1,5 +1,6 @@
 package com.zurrtum.create.client.content.kinetics.chainConveyor;
 
+import com.zurrtum.create.catnip.math.MathHelper;
 import com.zurrtum.create.catnip.math.AngleHelper;
 import com.zurrtum.create.catnip.math.VecHelper;
 import com.zurrtum.create.client.AllPartialModels;
@@ -155,8 +156,8 @@ public class ChainConveyorVisual extends SingleAxisRotatingVisual<ChainConveyorB
         Vec3 dangleDiff = VecHelper.rotate(targetPosition.add(0, 0.5, 0).subtract(position), -yaw, Direction.Axis.Y);
         float zRot = Mth.wrapDegrees((float) Mth.atan2(-dangleDiff.x, dangleDiff.y) * Mth.RAD_TO_DEG) / 2;
         float xRot = Mth.wrapDegrees((float) Mth.atan2(dangleDiff.z, dangleDiff.y) * Mth.RAD_TO_DEG) / 2;
-        zRot = Mth.clamp(zRot, -25, 25);
-        xRot = Mth.clamp(xRot, -25, 25);
+        zRot = MathHelper.clamp(zRot, -25, 25);
+        xRot = MathHelper.clamp(xRot, -25, 25);
 
         for (TransformedInstance buf : new TransformedInstance[]{rigBuffer, boxBuffer}) {
             buf.setIdentityTransform();

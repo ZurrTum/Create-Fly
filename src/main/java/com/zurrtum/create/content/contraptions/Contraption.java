@@ -1215,7 +1215,7 @@ public abstract class Contraption {
                 }
                 if (state.getBlock() instanceof SimpleWaterloggedBlock && state.hasProperty(BlockStateProperties.WATERLOGGED)) {
                     FluidState FluidState = world.getFluidState(targetPos);
-                    state = state.setValue(BlockStateProperties.WATERLOGGED, FluidState.getType() == Fluids.WATER);
+                    state = state.setValue(BlockStateProperties.WATERLOGGED, FluidState.isSourceOfType(Fluids.WATER));
                 }
 
                 world.destroyBlock(targetPos, shouldDropBlocks);

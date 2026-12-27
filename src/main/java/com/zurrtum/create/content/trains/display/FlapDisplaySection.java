@@ -1,9 +1,9 @@
 package com.zurrtum.create.content.trains.display;
 
+import com.zurrtum.create.catnip.math.MathHelper;
 import com.google.common.base.Strings;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.ComponentSerialization;
-import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
@@ -103,7 +103,7 @@ public class FlapDisplaySection {
 
         int spinningFlaps = 0;
         for (int i = 0; i < spinning.length; i++) {
-            int increasingChance = Mth.clamp(8 - spinningTicks, 1, 10);
+            int increasingChance = MathHelper.clamp(8 - spinningTicks, 1, 10);
             boolean continueSpin = !instant && random.nextInt(increasingChance * max / 4) != 0;
             continueSpin &= max > 5 || spinningTicks < 2;
             spinning[i] &= continueSpin;

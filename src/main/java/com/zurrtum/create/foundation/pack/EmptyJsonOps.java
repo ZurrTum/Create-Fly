@@ -29,7 +29,7 @@ public class EmptyJsonOps extends RegistryOps<JsonElement> implements HolderGett
 
     @Override
     @SuppressWarnings("unchecked")
-    public <E> Optional<HolderGetter<E>> getter(final ResourceKey<? extends Registry<? extends E>> registryKey) {
+    public <E> Optional<? extends HolderGetter<E>> getter(final ResourceKey<? extends Registry<? extends E>> registryKey) {
         return Optional.of((HolderGetter<E>) this);
     }
 

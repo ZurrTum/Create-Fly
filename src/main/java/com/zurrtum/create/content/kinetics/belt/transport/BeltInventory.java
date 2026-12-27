@@ -1,5 +1,6 @@
 package com.zurrtum.create.content.kinetics.belt.transport;
 
+import com.zurrtum.create.catnip.math.MathHelper;
 import com.zurrtum.create.AllClientHandle;
 import com.zurrtum.create.api.behaviour.BlockEntityBehaviour;
 import com.zurrtum.create.content.kinetics.belt.BeltBlock;
@@ -14,7 +15,6 @@ import com.zurrtum.create.content.kinetics.belt.behaviour.TransportedItemStackHa
 import com.zurrtum.create.foundation.utility.BlockHelper;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.util.Mth;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
@@ -184,7 +184,7 @@ public class BeltInventory {
             // Apply Movement
             currentItem.beltPosition += limitedMovement;
             float diffToMiddle = currentItem.getTargetSideOffset() - currentItem.sideOffset;
-            currentItem.sideOffset += Mth.clamp(
+            currentItem.sideOffset += MathHelper.clamp(
                 diffToMiddle * Math.abs(limitedMovement) * 6.0f,
                 -Math.abs(diffToMiddle),
                 Math.abs(diffToMiddle)

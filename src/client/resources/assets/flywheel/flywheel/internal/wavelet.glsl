@@ -187,7 +187,6 @@ float signal_corrected_transmittance(in sampler2DArray coefficients, float depth
 #elif defined(OIT)
 const float OIT_FULLY_OPAQUE_ALPHA = 0.99;
 const float OIT_FULLY_OPAQUE_TOTAL_TRANSMITTANCE = 0.02;
-const int OIT_NUMBER_OF_DEPTH_BINS = OIT_COEFF_COUNT;
 float deviceToLinearDepth(float deviceDepth) {
     #ifndef RENDERPEARL_DEPTH_IS_ZERO_TO_ONE
     deviceDepth = (deviceDepth - 0.5) * 2.0;
@@ -234,135 +233,63 @@ void calculateDepthBounds(float fragmentDeviceDepth, float alpha) {
     _flw_depthRange_out = vec4(-fragmentLinearDepth, fragmentLinearDepth, fragmentDeviceDepth, opaqueFragmentDeviceDepth);
 }
 #elif defined(OIT_TRANSMITTANCE)
-layout(location = 0) out vec4 coeff[OIT_COEFF_ATTACHMENT_COUNT];
-void addTransmittance(float transmittance) {
-    float coefficients[OIT_COEFF_COUNT];
-    for (int i = 0; i < OIT_COEFF_COUNT; i++) {
-        coefficients[i] = 0;
-    }
-
+layout(location = 0) out vec4 _flw_bins_out[OIT_TRANSMITTANCE_TARGET_COUNT];
+void addTransmittance(float transmittance, float deviceDepth) {
     float absorbance = toAbsorbance(transmittance);
 
-    float originalDepth = normalizeDepth(gl_FragCoord.z);
-    float depth = originalDepth * float(OIT_NUMBER_OF_DEPTH_BINS - 1) / OIT_NUMBER_OF_DEPTH_BINS;
+    float depthBinIndexF = normalizeDepth(deviceDepth) * float(OIT_NUMBER_OF_DEPTH_BINS - 1);
+    int depthBinIndex = int(floor(depthBinIndexF));
 
-    float averageAbsorbance = absorbance * (1 - depth);
-    coefficients[0] = averageAbsorbance;
+    float absorbanceInThisBin = absorbance * (1.0 - fract(depthBinIndexF));
 
-    int depthBinIndex = int(floor(originalDepth * (OIT_NUMBER_OF_DEPTH_BINS - 1)));
-    // The tree starts at the coefficient 1
-    int treeIndex = depthBinIndex + OIT_COEFF_COUNT;
-
-    for (int waveletLevel = 0; waveletLevel <= OIT_WAVELET_RANK; waveletLevel++) {
-        int power = OIT_WAVELET_RANK - waveletLevel;
-        int parentIndex = treeIndex >> 1;
-        float indexAtParentLevel = float(parentIndex & ((1 << power) - 1));
-
-        int isRightHalf = treeIndex & 1;
-        int waveletSign = 1 - (isRightHalf << 1);
-        float waveletWidth = exp2(-power);
-        float waveletHeightScale = exp2(power * 0.5);
-        float depthOffsetRelativeToWavelet = depth - waveletWidth * indexAtParentLevel;
-        float distanceFromWaveletEdge = isRightHalf * waveletWidth + waveletSign * depthOffsetRelativeToWavelet;
-        float differenceCoefficient = distanceFromWaveletEdge * waveletHeightScale * absorbance;
-        coefficients[parentIndex] = differenceCoefficient;
-
-        treeIndex = parentIndex;
-    }
-
-    for (int attachmentIndex = 0; attachmentIndex < OIT_COEFF_ATTACHMENT_COUNT; attachmentIndex++) {
+    for (int attachmentIndex = 0; attachmentIndex < OIT_TRANSMITTANCE_TARGET_COUNT; attachmentIndex++) {
         for (int i = 0; i < 4; i++) {
-            coeff[attachmentIndex][i] = coefficients[attachmentIndex * 4 + i];
+            int outputDepthBinIndex = attachmentIndex * 4 + i;
+            _flw_bins_out[attachmentIndex][i] = outputDepthBinIndex > depthBinIndex
+            ? absorbance
+            : (outputDepthBinIndex == depthBinIndex ? absorbanceInThisBin : 0.0);
         }
     }
     #ifdef RENDERPEARL_EXPLICIT_DEPTH_INVARIANCE
-    gl_FragDepth = gl_FragCoord.z;
+    gl_FragDepth = deviceDepth;
     #endif
 }
 #elif defined(OIT_ACCUMULATE)
-uniform sampler2D _flw_coeffs0;
-#if OIT_COEFF_COUNT > 4
-uniform sampler2D _flw_coeffs1;
-#endif
-#if OIT_COEFF_COUNT > 8
-uniform sampler2D _flw_coeffs2;
-uniform sampler2D _flw_coeffs3;
-#endif
+uniform sampler2D _flw_bins0;
+uniform sampler2D _flw_bins1;
 layout (location = 0) out vec4 _flw_accumulate;
-float sampleAbsorbance(float coefficients[OIT_COEFF_COUNT], float originalDepth, float currentAbsorbance) {
-    float averageAbsorbance = coefficients[0];
-    if (averageAbsorbance == 0) {
+float sampleAbsorbance(float bins[OIT_NUMBER_OF_DEPTH_BINS], float originalDepth, float currentAbsorbance) {
+    float totalAbsorbance = bins[OIT_NUMBER_OF_DEPTH_BINS - 1];
+    if (totalAbsorbance == 0) {
         return 0.0;
     }
 
     float depthMeasuredInBins = originalDepth * (OIT_NUMBER_OF_DEPTH_BINS - 1);
+    float depthWithinBin = fract(depthMeasuredInBins);
 
-    float depth = depthMeasuredInBins / OIT_NUMBER_OF_DEPTH_BINS;
+    int indexB = clamp(int(floor(depthMeasuredInBins)), 0, OIT_NUMBER_OF_DEPTH_BINS - 1);
+    bool shouldSampleA = indexB >= 1;
+    int indexA = shouldSampleA ? (indexB - 1) : indexB;
 
-    float currentAverageAbsorbanceContribution = currentAbsorbance * (1 - depth);
-    averageAbsorbance -= currentAverageAbsorbanceContribution;
+    // B is the sample at the depth bin that the fragment is in, and A is the sample at the depth bin just before it.
+    float sampleB = bins[indexB] - currentAbsorbance * (1.0 - depthWithinBin);
+    float sampleA = shouldSampleA ? bins[indexA] : 0.0;
 
-    int treeIndexB = clamp(int(floor(depthMeasuredInBins)), 0, OIT_NUMBER_OF_DEPTH_BINS - 1);
-    bool shouldSampleA = treeIndexB >= 1;
-    int treeIndexA = shouldSampleA ? (treeIndexB - 1) : treeIndexB;
-
-    treeIndexB += OIT_COEFF_COUNT;
-    treeIndexA += OIT_COEFF_COUNT;
-
-    float sampleB = averageAbsorbance;
-    float sampleA = shouldSampleA ? averageAbsorbance : 0;
-
-    for (int waveletLevel = 0; waveletLevel <= OIT_WAVELET_RANK; waveletLevel++) {
-        int power = OIT_WAVELET_RANK - waveletLevel;
-        float waveletWidth = exp2(-power);
-        float waveletHeightScale = exp2(power * 0.5);
-
-        int parentIndexB = treeIndexB >> 1;
-        int isRightHalfB = treeIndexB & 1;
-        int waveletSignB = 1 - (isRightHalfB << 1);
-
-        float indexAtParentLevel = float(parentIndexB & ((1 << power) - 1));
-        float depthOffsetRelativeToWavelet = depth - waveletWidth * indexAtParentLevel;
-        float currentDifferenceCoefficient = (isRightHalfB * waveletWidth + waveletSignB * depthOffsetRelativeToWavelet) * waveletHeightScale * currentAbsorbance;
-
-        float differenceCoefficientB = coefficients[parentIndexB];
-        differenceCoefficientB -= currentDifferenceCoefficient;
-
-        sampleB -= waveletHeightScale * differenceCoefficientB * waveletSignB;
-        treeIndexB = parentIndexB;
-
-        if (shouldSampleA) {
-            int parentIndexA = treeIndexA >> 1;
-            float differenceCoefficientA = (parentIndexA == parentIndexB) ? differenceCoefficientB : coefficients[parentIndexA];
-            int isRightHalfA = treeIndexA & 1;
-            int waveletSignA = 1 - (isRightHalfA << 1);
-            sampleA -= waveletHeightScale * differenceCoefficientA * waveletSignA;
-            treeIndexA = parentIndexA;
-        }
-    }
-
-    float lerpAlpha = depthMeasuredInBins >= OIT_NUMBER_OF_DEPTH_BINS ? 1.0 : fract(depthMeasuredInBins);
+    float lerpAlpha = depthMeasuredInBins >= OIT_NUMBER_OF_DEPTH_BINS ? 1.0 : depthWithinBin;
 
     return mix(sampleA, sampleB, lerpAlpha);
 }
 float sampleTransmittance(ivec2 pos, float depth, float currentTransmittance) {
-    float coefficients[OIT_COEFF_COUNT];
-    const int targetCount = OIT_COEFF_COUNT / 4;
-    vec4 coeffSamples[targetCount];
-    coeffSamples[0] = texelFetch(_flw_coeffs0, pos, 0);
-    #if OIT_COEFF_COUNT > 4
-    coeffSamples[1] = texelFetch(_flw_coeffs1, pos, 0);
-    #endif
-    #if OIT_COEFF_COUNT > 8
-    coeffSamples[2] = texelFetch(_flw_coeffs2, pos, 0);
-    coeffSamples[3] = texelFetch(_flw_coeffs3, pos, 0);
-    #endif
-    for (int i = 0; i < targetCount; i++) {
+    vec4 binsSamples[OIT_TRANSMITTANCE_TARGET_COUNT];
+    binsSamples[0] = texelFetch(_flw_bins0, pos, 0);
+    binsSamples[1] = texelFetch(_flw_bins1, pos, 0);
+    float bins[OIT_NUMBER_OF_DEPTH_BINS];
+    for (int i = 0; i < OIT_TRANSMITTANCE_TARGET_COUNT; i++) {
         for (int j = 0; j < 4; j++) {
-            coefficients[i * 4 + j] = coeffSamples[i][j];
+            bins[i * 4 + j] = binsSamples[i][j];
         }
     }
-    return toTransmittance(sampleAbsorbance(coefficients, depth, toAbsorbance(currentTransmittance)));
+    return toTransmittance(sampleAbsorbance(bins, depth, toAbsorbance(currentTransmittance)));
 }
 vec4 sampleColorForAccumulation(vec4 color) {
     #ifdef OIT_ADDITIVE
@@ -389,7 +316,7 @@ void executeAlphaOnlyPhase(float deviceDepth, float alpha) {
     #elif defined(OIT_ADDITIVE)
     discard;
     #elif defined(OIT_TRANSMITTANCE)
-    addTransmittance(1.0 - alpha);
+    addTransmittance(1.0 - alpha, deviceDepth);
     #endif
 }
 #endif

@@ -1,5 +1,6 @@
 package com.zurrtum.create.client.mixin;
 
+import com.zurrtum.create.client.catnip.render.BlockQuads;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.zurrtum.create.client.flywheel.lib.model.baked.BufferEmitter;
 import com.zurrtum.create.client.flywheel.lib.model.baked.BufferEmitterOutput;
@@ -23,6 +24,7 @@ public interface BufferEmitterMixin extends BufferEmitterOutput, FabricEmitterSu
     default @NonNull QuadEmitter quadEmitter() {
         return getOrCreateEmitter((BufferEmitter emitter) -> Renderer.get().quadEmitter(quad -> quad.buffer(
             OverlayTexture.NO_OVERLAY,
+            BlockQuads.IDENTITY,
             emitter.getBuffer(quad.shadeDirectionOverride(), quad.chunkLayer())
         )));
     }

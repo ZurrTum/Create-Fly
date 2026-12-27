@@ -2,7 +2,7 @@ package com.zurrtum.create.client.flywheel.backend.engine;
 
 import com.zurrtum.create.client.flywheel.backend.Samplers;
 import it.unimi.dsi.fastutil.ints.IntObjectBiConsumer;
-import net.minecraft.client.renderer.texture.AbstractTexture;
+import net.minecraft.client.renderer.texture.TextureHandle;
 import net.minecraft.client.resources.model.ModelBakery;
 import org.jetbrains.annotations.UnknownNullability;
 
@@ -14,11 +14,11 @@ public class CrumblingMap {
     private final Deque<Node> nodes;
     private final Deque<Deque<AbstractDraw>> draws;
     private final Deque<Node>[] map;
-    private @UnknownNullability AbstractTexture[] textures;
+    private @UnknownNullability TextureHandle[] textures;
     private int flag;
 
     @SuppressWarnings("unchecked")
-    public CrumblingMap(Deque<Node> nodes, Deque<Deque<AbstractDraw>> draws, AbstractTexture[] textures) {
+    public CrumblingMap(Deque<Node> nodes, Deque<Deque<AbstractDraw>> draws, TextureHandle[] textures) {
         this.nodes = nodes;
         this.draws = draws;
         map = (Deque<Node>[]) new Deque[ModelBakery.DESTROY_STAGE_COUNT];
@@ -28,7 +28,7 @@ public class CrumblingMap {
         this.textures = textures;
     }
 
-    public CrumblingMap update(AbstractTexture[] textures) {
+    public CrumblingMap update(TextureHandle[] textures) {
         this.textures = textures;
         return this;
     }
@@ -54,8 +54,8 @@ public class CrumblingMap {
         assert flag != 0;
         do {
             int i = Integer.numberOfTrailingZeros(flag);
-            AbstractTexture texture = textures[i];
-            TextureBinder.setupTexture(Samplers.CRUMBLING, texture.getTextureView(), texture.getSampler());
+            TextureHandle texture = textures[i];
+            TextureBinder.setupTexture(Samplers.CRUMBLING, texture.textureView(), texture.sampler());
             Deque<Node> deque = map[i];
             Node node = deque.pollFirst();
             do {
@@ -79,8 +79,8 @@ public class CrumblingMap {
         assert flag != 0;
         do {
             int i = Integer.numberOfTrailingZeros(flag);
-            AbstractTexture texture = textures[i];
-            TextureBinder.setupTexture(Samplers.CRUMBLING, texture.getTextureView(), texture.getSampler());
+            TextureHandle texture = textures[i];
+            TextureBinder.setupTexture(Samplers.CRUMBLING, texture.textureView(), texture.sampler());
             Deque<Node> deque = map[i];
             Node node = deque.pollFirst();
             do {
@@ -109,8 +109,8 @@ public class CrumblingMap {
         assert flag != 0;
         do {
             int i = Integer.numberOfTrailingZeros(flag);
-            AbstractTexture texture = textures[i];
-            TextureBinder.setupTexture(Samplers.CRUMBLING, texture.getTextureView(), texture.getSampler());
+            TextureHandle texture = textures[i];
+            TextureBinder.setupTexture(Samplers.CRUMBLING, texture.textureView(), texture.sampler());
             for (Node node : map[i]) {
                 int index = node.index;
                 for (T draw : (Collection<T>) node.draws) {

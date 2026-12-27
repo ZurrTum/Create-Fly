@@ -1,5 +1,6 @@
 package com.zurrtum.create.catnip.animation;
 
+import com.zurrtum.create.catnip.math.MathHelper;
 import com.zurrtum.create.catnip.math.AngleHelper;
 import net.minecraft.util.Mth;
 import net.minecraft.world.level.storage.ValueInput;
@@ -150,10 +151,10 @@ public class LerpedFloat {
 
         Chaser IDLE = (c, s, t) -> (float) c;
         Chaser EXP = exp(Double.MAX_VALUE);
-        Chaser LINEAR = (c, s, t) -> (float) (c + Mth.clamp(t - c, -s, s));
+        Chaser LINEAR = (c, s, t) -> (float) (c + MathHelper.clamp(t - c, -s, s));
 
         static Chaser exp(double maxEffectiveSpeed) {
-            return (c, s, t) -> (float) (c + Mth.clamp((t - c) * s, -maxEffectiveSpeed, maxEffectiveSpeed));
+            return (c, s, t) -> (float) (c + MathHelper.clamp((t - c) * s, -maxEffectiveSpeed, maxEffectiveSpeed));
         }
 
         float chase(double current, double speed, double target);

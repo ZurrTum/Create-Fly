@@ -1,5 +1,6 @@
 package com.zurrtum.create.client.content.logistics.filter;
 
+import net.minecraft.world.inventory.Slot;
 import com.zurrtum.create.api.registry.CreateRegistries;
 import com.zurrtum.create.client.foundation.gui.AllGuiTextures;
 import com.zurrtum.create.client.foundation.gui.AllIcons;
@@ -159,7 +160,7 @@ public class AttributeFilterScreen extends AbstractFilterScreen<AttributeFilterM
 
         if (stack.isEmpty()) {
             attributeSelector.active = false;
-            attributeSelector.visible = false;
+            attributeSelector.setVisible(false);
             attributeSelectorLabel.text = referenceH.plainCopy().withStyle(ChatFormatting.ITALIC);
             add.active = false;
             addInverted.active = false;
@@ -180,7 +181,7 @@ public class AttributeFilterScreen extends AbstractFilterScreen<AttributeFilterM
         List<Component> options = attributesOfItem.stream().map(a -> a.format(false)).collect(Collectors.toList());
         attributeSelector.forOptions(options);
         attributeSelector.active = true;
-        attributeSelector.visible = true;
+        attributeSelector.setVisible(true);
         attributeSelector.setState(0);
         attributeSelector.calling(i -> {
             attributeSelectorLabel.setTextAndTrim(options.get(i), true, 112);
@@ -218,15 +219,8 @@ public class AttributeFilterScreen extends AbstractFilterScreen<AttributeFilterM
     }
 
     @Override
-    protected void extractTooltip(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
-        if (menu.getCarried().isEmpty() && hoveredSlot != null && hoveredSlot.hasItem()) {
-            if (hoveredSlot.index == 37) {
-                graphics.setComponentTooltipForNextFrame(font, selectedAttributes, mouseX, mouseY);
-                return;
-            }
-            graphics.setTooltipForNextFrame(font, hoveredSlot.getItem(), mouseX, mouseY);
-        }
-        super.extractTooltip(graphics, mouseX, mouseY);
+    protected List<Component> getSlotTooltip(Slot slot) {
+        return slot.index == 37 && slot.hasItem() ? selectedAttributes : super.getSlotTooltip(slot);
     }
 
     @Override

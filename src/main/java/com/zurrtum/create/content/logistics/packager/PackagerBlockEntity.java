@@ -1,5 +1,6 @@
 package com.zurrtum.create.content.logistics.packager;
 
+import com.zurrtum.create.catnip.math.MathHelper;
 import com.mojang.serialization.Codec;
 import com.zurrtum.create.*;
 import com.zurrtum.create.api.behaviour.BlockEntityBehaviour;
@@ -35,7 +36,6 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.util.Mth;
 import net.minecraft.world.Clearable;
 import net.minecraft.world.Container;
 import net.minecraft.world.Containers;
@@ -741,7 +741,7 @@ public class PackagerBlockEntity extends SmartBlockEntity implements Clearable {
 
     public float getTrayOffset(float partialTicks) {
         float tickCycle = animationInward ? animationTicks - partialTicks : animationTicks - 5 - partialTicks;
-        float progress = Mth.clamp(tickCycle / (CYCLE - 5) * 2 - 1, -1, 1);
+        float progress = MathHelper.clamp(tickCycle / (CYCLE - 5) * 2 - 1, -1, 1);
         progress = 1 - progress * progress;
         return progress * progress;
     }

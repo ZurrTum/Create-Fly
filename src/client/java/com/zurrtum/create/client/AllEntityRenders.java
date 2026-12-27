@@ -1,5 +1,8 @@
 package com.zurrtum.create.client;
 
+import net.minecraft.client.core.registries.BuiltInClientRegistries;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.Registry;
 import com.zurrtum.create.AllEntityTypes;
 import com.zurrtum.create.client.content.contraptions.actors.seat.SeatRenderer;
 import com.zurrtum.create.client.content.contraptions.glue.SuperGlueRenderer;
@@ -13,7 +16,6 @@ import com.zurrtum.create.client.content.trains.entity.CarriageContraptionEntity
 import com.zurrtum.create.client.content.trains.entity.CarriageContraptionVisual;
 import com.zurrtum.create.client.flywheel.lib.visualization.SimpleEntityVisualizer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
-import net.minecraft.client.renderer.entity.EntityRenderers;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 
@@ -23,12 +25,12 @@ public class AllEntityRenders {
         EntityRendererProvider<T> rendererFactory,
         SimpleEntityVisualizer.Factory<P> visualizerFactory
     ) {
-        EntityRenderers.register(type, rendererFactory);
+        Registry.register(BuiltInClientRegistries.ENTITY_RENDERER, BuiltInRegistries.ENTITY_TYPE.getKey(type), rendererFactory);
         SimpleEntityVisualizer.builder(type).factory(visualizerFactory).skipVanillaRender(blockEntity -> false).apply();
     }
 
     public static <T extends Entity> void render(EntityType<? extends T> type, EntityRendererProvider<T> factory) {
-        EntityRenderers.register(type, factory);
+        Registry.register(BuiltInClientRegistries.ENTITY_RENDERER, BuiltInRegistries.ENTITY_TYPE.getKey(type), factory);
     }
 
     public static void register() {

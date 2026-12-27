@@ -1,5 +1,6 @@
 package com.zurrtum.create.client.content.logistics.packagePort.frogport;
 
+import com.zurrtum.create.catnip.math.MathHelper;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.PoseStack.Pose;
 import com.mojang.math.Axis;
@@ -90,7 +91,7 @@ public class FrogportRenderer implements BlockEntityRenderer<FrogportBlockEntity
                 .subtract(0, animating && depositing ? 0 : 0.75, 0).subtract(Vec3.atCenterOf(state.blockPos));
             float tonguePitch = (float) Mth.atan2(diff.y, diff.multiply(1, 0, 1).length() + 3 / 16.0f);
             tongueLength = Math.max((float) diff.length(), 1);
-            headPitch = Mth.clamp(tonguePitch * Mth.RAD_TO_DEG * 2, 60, 100);
+            headPitch = MathHelper.clamp(tonguePitch * Mth.RAD_TO_DEG * 2, 60, 100);
             data.tonguePitchRadians = tonguePitch;
         } else {
             diff = Vec3.ZERO;

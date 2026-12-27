@@ -84,7 +84,7 @@ public class EntityBlockSbbBuilder implements BufferEmitter {
     @Override
     public void put(float x, float y, float z, BakedQuad quad, QuadInstance instance) {
         MaterialInfo info = quad.materialInfo();
-        getBuffer(info.shadeDirectionOverride(), info.layer()).putBlockBakedQuad(x, y, z, quad, instance);
+        BlockQuads.put(getBuffer(info.shadeDirectionOverride(), info.layer()), x, y, z, quad, instance);
     }
 
     public SuperByteBuffer build() {

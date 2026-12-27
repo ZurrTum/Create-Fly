@@ -56,7 +56,7 @@ public class ScheduleMenu extends HeldItemGhostItemMenu {
     class InactiveSlot extends Slot {
 
         public InactiveSlot(Container pContainer, int pIndex, int pX, int pY) {
-            super(pContainer, pIndex, pX, pY);
+            super(pContainer, pIndex, pX, pY, playerSection(pIndex));
         }
 
         @Override
@@ -76,7 +76,7 @@ public class ScheduleMenu extends HeldItemGhostItemMenu {
             int xPosition,
             int yPosition
         ) {
-            super(itemHandler, index, xPosition, yPosition);
+            super(itemHandler, index, xPosition, yPosition, Section.CONTAINER);
             this.targetIndex = targetIndex;
         }
 

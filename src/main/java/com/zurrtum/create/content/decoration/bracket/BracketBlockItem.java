@@ -64,7 +64,8 @@ public class BracketBlockItem extends BlockItem {
             return InteractionResult.SUCCESS;
         }
 
-        world.playSound(null, pos, newBracket.getSoundType().getPlaceSound(), SoundSource.BLOCKS, 0.75f, 1);
+        newBracket.getSounds(world).placeSound()
+            .ifPresent(sound -> world.playSound(null, pos, sound, SoundSource.BLOCKS, 0.75f, 1));
         behaviour.applyBracket(newBracket);
 
         if (player == null || !player.isCreative()) {

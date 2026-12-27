@@ -1,5 +1,6 @@
 package com.zurrtum.create.client.content.kinetics.chainConveyor;
 
+import net.minecraft.world.level.block.sounds.BlockSoundSet;
 import com.zurrtum.create.AllBlocks;
 import com.zurrtum.create.AllSoundEvents;
 import com.zurrtum.create.api.entity.FakePlayerHandler;
@@ -28,7 +29,6 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
@@ -100,17 +100,15 @@ public class ChainConveyorConnectionHandler {
             return InteractionResult.CONSUME;
         }
 
-        SoundType soundtype = Blocks.IRON_CHAIN.defaultBlockState().getSoundType();
-        if (soundtype != null) {
-            level.playSound(
-                player,
-                pos,
-                soundtype.getPlaceSound(),
-                SoundSource.BLOCKS,
-                (soundtype.getVolume() + 1.0F) / 2.0F,
-                soundtype.getPitch() * 0.8F
-            );
-        }
+        BlockSoundSet sounds = Blocks.IRON_CHAIN.defaultBlockState().getSounds(level);
+        sounds.placeSound().ifPresent(sound -> level.playSound(
+            player,
+            pos,
+            sound.value(),
+            SoundSource.BLOCKS,
+            (sounds.volume() + 1.0F) / 2.0F,
+            sounds.pitch() * 0.8F
+        ));
         return InteractionResult.CONSUME;
     }
 

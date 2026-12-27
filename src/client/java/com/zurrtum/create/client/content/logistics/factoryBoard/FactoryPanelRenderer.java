@@ -1,5 +1,6 @@
 package com.zurrtum.create.client.content.logistics.factoryBoard;
 
+import com.zurrtum.create.catnip.math.MathHelper;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.PoseStack.Pose;
 import com.zurrtum.create.catnip.math.VecHelper;
@@ -230,7 +231,7 @@ public class FactoryPanelRenderer implements BlockEntityRenderer<FactoryPanelBlo
         }
         state.model = model.cardinalLighting(cardinalLighting).light(LightCoordsUtil.FULL_BRIGHT).extractRenderState();
         glow = (float) (1 - 2 * Math.pow(glow - 0.75f, 2));
-        glow = Mth.clamp(glow, -1, 1);
+        glow = MathHelper.clamp(glow, -1, 1);
         int color = (int) (200 * glow);
         state.glow = model.cardinalLighting(cardinalLighting).light(LightCoordsUtil.FULL_BRIGHT)
             .color(color, color, color, 255).extractRenderState();

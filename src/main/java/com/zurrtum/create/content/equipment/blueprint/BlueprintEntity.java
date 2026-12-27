@@ -1,5 +1,6 @@
 package com.zurrtum.create.content.equipment.blueprint;
 
+import com.zurrtum.create.catnip.math.MathHelper;
 import com.google.common.cache.Cache;
 import com.zurrtum.create.AllEntityTypes;
 import com.zurrtum.create.AllItems;
@@ -131,6 +132,14 @@ public class BlueprintEntity extends HangingEntity implements SpecialEntityItemR
         super.readAdditionalSaveData(view);
         Direction direction = view.read("Facing", Direction.CODEC).orElse(Direction.DOWN);
         updateFacingWithBoundingBox(direction, verticalOrientation);
+    }
+
+    /**
+     * Blueprints can lie flat, which vanilla rejects when it applies the direction of a spawn packet.
+     */
+    @Override
+    protected void setDirection(Direction direction) {
+        updateFacingWithBoundingBox(direction, verticalOrientation == null ? Direction.DOWN : verticalOrientation);
     }
 
     protected void updateFacingWithBoundingBox(Direction facing, Direction verticalOrientation) {
@@ -616,8 +625,8 @@ public class BlueprintEntity extends HangingEntity implements SpecialEntityItemR
             if (size == 3) {
                 vec = vec.add(1, 1, 0);
             }
-            int x = Mth.clamp(Mth.floor(vec.x), 0, size - 1);
-            int y = Mth.clamp(Mth.floor(vec.y), 0, size - 1);
+            int x = MathHelper.clamp(Mth.floor(vec.x), 0, size - 1);
+            int y = MathHelper.clamp(Mth.floor(vec.y), 0, size - 1);
             index = x + y * size;
         }
 

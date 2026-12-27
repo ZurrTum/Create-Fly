@@ -1,5 +1,6 @@
 package com.zurrtum.create.content.contraptions.piston;
 
+import com.zurrtum.create.catnip.math.MathHelper;
 import com.zurrtum.create.*;
 import com.zurrtum.create.content.contraptions.AssemblyException;
 import com.zurrtum.create.content.contraptions.ContraptionCollider;
@@ -9,7 +10,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Direction.Axis;
 import net.minecraft.core.Direction.AxisDirection;
-import net.minecraft.util.Mth;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.storage.ValueInput;
@@ -126,7 +126,7 @@ public class MechanicalPistonBlockEntity extends LinearActuatorBlockEntity {
 
     @Override
     public float getMovementSpeed() {
-        float movementSpeed = Mth.clamp(convertToLinear(getSpeed()), -0.49f, 0.49f);
+        float movementSpeed = MathHelper.clamp(convertToLinear(getSpeed()), -0.49f, 0.49f);
         if (level.isClientSide()) {
             movementSpeed *= AllClientHandle.INSTANCE.getServerSpeed();
         }
@@ -136,9 +136,9 @@ public class MechanicalPistonBlockEntity extends LinearActuatorBlockEntity {
         movementSpeed = movementSpeed * -movementModifier + clientOffsetDiff / 2.0f;
 
         int extensionRange = getExtensionRange();
-        movementSpeed = Mth.clamp(movementSpeed, 0 - offset, extensionRange - offset);
+        movementSpeed = MathHelper.clamp(movementSpeed, 0 - offset, extensionRange - offset);
         if (sequencedOffsetLimit >= 0) {
-            movementSpeed = (float) Mth.clamp(movementSpeed, -sequencedOffsetLimit, sequencedOffsetLimit);
+            movementSpeed = (float) MathHelper.clamp(movementSpeed, -sequencedOffsetLimit, sequencedOffsetLimit);
         }
         return movementSpeed;
     }

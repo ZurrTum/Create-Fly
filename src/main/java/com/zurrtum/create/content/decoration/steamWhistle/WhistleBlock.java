@@ -1,5 +1,6 @@
 package com.zurrtum.create.content.decoration.steamWhistle;
 
+import net.minecraft.world.level.block.sounds.BlockSoundSet;
 import com.zurrtum.create.AllBlockEntityTypes;
 import com.zurrtum.create.AllBlocks;
 import com.zurrtum.create.AllItems;
@@ -140,14 +141,13 @@ public class WhistleBlock extends Block implements IBE<WhistleBlockEntity>, IWre
             return;
         }
         WhistleSize size = base.getValue(SIZE);
-        SoundType soundtype = base.getSoundType();
+        BlockSoundSet sounds = base.getSounds(pLevel);
         BlockPos currentPos = pPos.above();
 
         for (int i = 1; i <= 6; i++) {
             BlockState blockState = pLevel.getBlockState(currentPos);
-            float pVolume = (soundtype.getVolume() + 1.0F) / 2.0F;
+            float pVolume = (sounds.volume() + 1.0F) / 2.0F;
             SoundEvent growSound = SoundEvents.NOTE_BLOCK_XYLOPHONE.value();
-            SoundEvent hitSound = soundtype.getHitSound();
 
             if (blockState.is(AllBlocks.STEAM_WHISTLE_EXTENSION)) {
                 if (blockState.getValue(WhistleExtenderBlock.SHAPE) == WhistleExtenderShape.SINGLE) {
@@ -158,7 +158,7 @@ public class WhistleBlock extends Block implements IBE<WhistleBlockEntity>, IWre
                     );
                     float pPitch = (float) Math.pow(2, -(i * 2) / 12.0);
                     pLevel.playSound(null, currentPos, growSound, SoundSource.BLOCKS, pVolume / 4.0f, pPitch);
-                    pLevel.playSound(null, currentPos, hitSound, SoundSource.BLOCKS, pVolume, pPitch);
+                    playHitSound(pLevel, currentPos, sounds, pVolume, pPitch);
                     return;
                 }
                 currentPos = currentPos.above();
@@ -172,9 +172,13 @@ public class WhistleBlock extends Block implements IBE<WhistleBlockEntity>, IWre
             pLevel.setBlock(currentPos, AllBlocks.STEAM_WHISTLE_EXTENSION.defaultBlockState().setValue(SIZE, size), 3);
             float pPitch = (float) Math.pow(2, -(i * 2 - 1) / 12.0);
             pLevel.playSound(null, currentPos, growSound, SoundSource.BLOCKS, pVolume / 4.0f, pPitch);
-            pLevel.playSound(null, currentPos, hitSound, SoundSource.BLOCKS, pVolume, pPitch);
+            playHitSound(pLevel, currentPos, sounds, pVolume, pPitch);
             return;
         }
+    }
+
+    private static void playHitSound(LevelAccessor level, BlockPos pos, BlockSoundSet sounds, float volume, float pitch) {
+        sounds.hitSound().ifPresent(sound -> level.playSound(null, pos, sound, SoundSource.BLOCKS, volume, pitch));
     }
 
     public static void queuePitchUpdate(LevelAccessor level, BlockPos pos) {

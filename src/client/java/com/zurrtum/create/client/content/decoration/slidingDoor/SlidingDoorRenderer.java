@@ -1,5 +1,6 @@
 package com.zurrtum.create.client.content.decoration.slidingDoor;
 
+import com.zurrtum.create.catnip.math.MathHelper;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.PoseStack.Pose;
 import com.mojang.math.Axis;
@@ -71,7 +72,7 @@ public class SlidingDoorRenderer implements BlockEntityRenderer<SlidingDoorBlock
         boolean isLeft = state.blockState.getValue(DoorBlock.HINGE) == DoorHingeSide.LEFT;
         float value = be.animation.getValue(tickProgress);
         Vec3i facingVec = facing.getUnitVec3i();
-        float scale = Mth.clamp(value * 10, 0, 1) * 0.03125f;
+        float scale = MathHelper.clamp(value * 10, 0, 1) * 0.03125f;
         SlidingDoorBlock block = (SlidingDoorBlock) state.blockState.getBlock();
         if (block.isFoldingDoor()) {
             CardinalLighting cardinalLighting = SmartBlockEntityRenderer.getCardinalLighting(level);

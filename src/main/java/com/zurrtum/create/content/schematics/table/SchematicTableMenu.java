@@ -44,14 +44,14 @@ public class SchematicTableMenu extends MenuBase<SchematicTableBlockEntity> {
 
     @Override
     protected void addSlots() {
-        inputSlot = new Slot(contentHolder.inventory, 0, 21, 59) {
+        inputSlot = new Slot(contentHolder.inventory, 0, 21, 59, Slot.Section.INPUT) {
             @Override
             public boolean mayPlace(ItemStack stack) {
                 return stack.is(AllItems.EMPTY_SCHEMATIC) || stack.is(AllItems.SCHEMATIC_AND_QUILL) || stack.is(AllItems.SCHEMATIC);
             }
         };
 
-        outputSlot = new Slot(contentHolder.inventory, 1, 166, 59) {
+        outputSlot = new Slot(contentHolder.inventory, 1, 166, 59, Slot.Section.RESULT) {
             @Override
             public boolean mayPlace(ItemStack stack) {
                 return false;
@@ -64,12 +64,12 @@ public class SchematicTableMenu extends MenuBase<SchematicTableBlockEntity> {
         // player Slots
         for (int row = 0; row < 3; ++row) {
             for (int col = 0; col < 9; ++col) {
-                addSlot(new Slot(player.getInventory(), col + row * 9 + 9, 38 + col * 18, 107 + row * 18));
+                addSlot(new Slot(player.getInventory(), col + row * 9 + 9, 38 + col * 18, 107 + row * 18, Slot.Section.INVENTORY));
             }
         }
 
         for (int hotbarSlot = 0; hotbarSlot < 9; ++hotbarSlot) {
-            addSlot(new Slot(player.getInventory(), hotbarSlot, 38 + hotbarSlot * 18, 165));
+            addSlot(new Slot(player.getInventory(), hotbarSlot, 38 + hotbarSlot * 18, 165, Slot.Section.HOTBAR));
         }
     }
 

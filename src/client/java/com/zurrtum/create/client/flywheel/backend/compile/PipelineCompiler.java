@@ -256,9 +256,11 @@ public final class PipelineCompiler {
 
         private static void vanillaDefine(Compilation comp, OitMode oit) {
             comp.define("OIT");
-            comp.define("OIT_WAVELET_RANK", Integer.toString(LevelRenderer.OIT_WAVELET_RANK));
-            comp.define("OIT_COEFF_COUNT", Integer.toString(LevelRenderer.OIT_COEFFICIENT_COUNT));
-            comp.define("OIT_COEFF_ATTACHMENT_COUNT", Integer.toString(LevelRenderer.OIT_TRANSMITTANCE_TARGET_COUNT));
+            comp.define("OIT_NUMBER_OF_DEPTH_BINS", Integer.toString(LevelRenderer.OIT_NUMBER_OF_DEPTH_BINS));
+            comp.define(
+                "OIT_TRANSMITTANCE_TARGET_COUNT",
+                Integer.toString(LevelRenderer.OIT_TRANSMITTANCE_TARGET_COUNT)
+            );
             String define = oit.define;
             if (!define.equals("OIT_ACCUMULATE")) {
                 comp.define("OIT_ALPHA_ONLY");
@@ -279,15 +281,8 @@ public final class PipelineCompiler {
 
         private static void vanillaAccumulateSampler(GlProgram program) {
             program.setSamplerBinding("_flw_depthRange", Samplers.DEPTH_RANGE);
-            program.setSamplerBinding("_flw_coeffs0", Samplers.COEFF0);
-            int oitCoefficientCount = LevelRenderer.OIT_COEFFICIENT_COUNT;
-            if (oitCoefficientCount > 4) {
-                program.setSamplerBinding("_flw_coeffs1", Samplers.COEFF1);
-            }
-            if (oitCoefficientCount > 8) {
-                program.setSamplerBinding("_flw_coeffs2", Samplers.COEFF2);
-                program.setSamplerBinding("_flw_coeffs3", Samplers.COEFF3);
-            }
+            program.setSamplerBinding("_flw_bins0", Samplers.BINS0);
+            program.setSamplerBinding("_flw_bins1", Samplers.BINS1);
         }
 
         private static void flwDefine(Compilation comp, OitMode oit) {

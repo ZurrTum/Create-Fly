@@ -25,7 +25,7 @@ public interface ProperWaterloggedBlock extends SimpleWaterloggedBlock {
     BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;
 
     default FluidState fluidState(BlockState state) {
-        return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource(false) : Fluids.EMPTY.defaultFluidState();
+        return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource() : Fluids.EMPTY.defaultFluidState();
     }
 
     default void updateWater(LevelReader level, ScheduledTickAccess tickView, BlockState state, BlockPos pos) {
@@ -46,12 +46,12 @@ public interface ProperWaterloggedBlock extends SimpleWaterloggedBlock {
         }
         FluidState ifluidstate = level.getFluidState(pos);
         if (placementState.isAir()) {
-            return ifluidstate.getType() == Fluids.WATER ? ifluidstate.createLegacyBlock() : placementState;
+            return ifluidstate.isSourceOfType(Fluids.WATER) ? ifluidstate.createLegacyBlock() : placementState;
         }
         if (!(placementState.getBlock() instanceof SimpleWaterloggedBlock)) {
             return placementState;
         }
-        return placementState.setValue(BlockStateProperties.WATERLOGGED, ifluidstate.getType() == Fluids.WATER);
+        return placementState.setValue(BlockStateProperties.WATERLOGGED, ifluidstate.isSourceOfType(Fluids.WATER));
     }
 
 }

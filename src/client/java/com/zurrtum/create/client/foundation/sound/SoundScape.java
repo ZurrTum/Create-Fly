@@ -1,5 +1,6 @@
 package com.zurrtum.create.client.foundation.sound;
 
+import com.zurrtum.create.catnip.math.MathHelper;
 import com.zurrtum.create.catnip.math.VecHelper;
 import com.zurrtum.create.client.catnip.animation.AnimationTickHolder;
 import com.zurrtum.create.client.foundation.sound.SoundScapes.AmbienceGroup;
@@ -92,7 +93,7 @@ public class SoundScape {
         int soundCount = SoundScapes.getSoundCount(group, pitchGroup);
         float max = AllConfigs.client().ambientVolumeCap.getF();
         float argMax = SoundScapes.SOUND_VOLUME_ARG_MAX;
-        return Mth.clamp(soundCount / (argMax * 10.0f), 0.025f, max) * distanceMultiplier;
+        return MathHelper.clamp(soundCount / (argMax * 10.0f), 0.025f, max) * distanceMultiplier;
     }
 
 }

@@ -1,5 +1,6 @@
 package com.zurrtum.create.client.content.contraptions.wrench;
 
+import com.zurrtum.create.catnip.math.MathHelper;
 
 import com.mojang.blaze3d.platform.InputConstants;
 import com.zurrtum.create.AllBlocks;
@@ -168,7 +169,7 @@ public class RadialWrenchMenu extends AbstractSimiScreen {
             state = state.cycle(property);
         }
 
-        offset = Mth.clamp(offset, 0, states.size() - 1);
+        offset = MathHelper.clamp(offset, 0, states.size() - 1);
         selectedStateIndex = offset == 0 ? 0 : states.size() - offset;
     }
 
@@ -395,7 +396,7 @@ public class RadialWrenchMenu extends AbstractSimiScreen {
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTick) {
+    public void extractBackground(GuiGraphicsExtractor guiGraphics) {
         Color color = BACKGROUND_COLOR.scaleAlpha(Math.min(
             1,
             (ticksOpen + AnimationTickHolder.getPartialTicks()) / 20.0f

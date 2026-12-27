@@ -16,7 +16,6 @@ import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.client.renderer.state.level.ParticlesRenderState;
 import net.minecraft.core.particles.ParticleLimit;
 import net.minecraft.core.particles.ParticleOptions;
-import net.minecraft.core.registries.BuiltInRegistries;
 import org.joml.Matrix4f;
 import org.jspecify.annotations.Nullable;
 
@@ -83,8 +82,7 @@ public class PonderWorldParticles {
         double velocityY,
         double velocityZ
     ) {
-        ParticleProvider<T> particleFactory = (ParticleProvider<T>) particleManager.resourceManager.getProviders()
-            .get(BuiltInRegistries.PARTICLE_TYPE.getId(parameters.getType()));
+        ParticleProvider<T> particleFactory = particleManager.resourceManager.getProvider(parameters);
         if (particleFactory == null) {
             return null;
         }

@@ -80,7 +80,7 @@ public abstract class RrvRecipeViewScreenMixin {
     @Inject(method = "checkGui()V", at = @At(value = "INVOKE",
         target = "Lcc/cassian/rrv/common/recipe/inventory/RecipeViewScreen;addRenderableWidget(Lnet/minecraft/client/gui/components/events/GuiEventListener;)Lnet/minecraft/client/gui/components/events/GuiEventListener;",
         ordinal = 0))
-    private void initButton(CallbackInfo ci, @Local Button transferButton) {
+    private void initButton(CallbackInfo ci, @Local ReliablePlainButton transferButton) {
         if (transferButton instanceof RecipeButton button) {
             button.init();
         }

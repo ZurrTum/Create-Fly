@@ -43,7 +43,7 @@ public class RedstoneRequesterMenu extends GhostItemMenu<RedstoneRequesterBlockE
 
         addPlayerSlots(playerX, playerY);
         for (int i = 0; i < 9; i++) {
-            addSlot(new Slot(ghostInventory, i, slotX + 20 * i, slotY));
+            addSlot(new Slot(ghostInventory, i, slotX + 20 * i, slotY, Slot.Section.CONTAINER));
         }
     }
 

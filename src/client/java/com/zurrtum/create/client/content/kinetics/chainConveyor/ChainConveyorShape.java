@@ -1,5 +1,6 @@
 package com.zurrtum.create.client.content.kinetics.chainConveyor;
 
+import com.zurrtum.create.catnip.math.MathHelper;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.PoseStack.Pose;
 import com.mojang.math.Axis;
@@ -116,7 +117,7 @@ public abstract class ChainConveyorShape {
             double selection = Math.min(bounds.getZsize(), intersection.distanceTo(pivot));
 
             double margin = length - dots;
-            selection = Mth.clamp(selection - margin, 0, length - margin * 2);
+            selection = MathHelper.clamp(selection - margin, 0, length - margin * 2);
             selection = Math.round(selection);
 
             return (float) (selection + margin + 0.025);
@@ -128,7 +129,7 @@ public abstract class ChainConveyorShape {
             float y = (float) bounds.getCenter().y;
             Vec3 from = new Vec3(x, y, bounds.minZ);
             Vec3 to = new Vec3(x, y, bounds.maxZ);
-            Vec3 point = from.lerp(to, Mth.clamp(position / from.distanceTo(to), 0, 1));
+            Vec3 point = from.lerp(to, MathHelper.clamp(position / from.distanceTo(to), 0, 1));
             point = transform(point);
             return point.add(Vec3.atLowerCornerOf(anchor));
         }

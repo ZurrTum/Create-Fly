@@ -7,7 +7,7 @@ import com.zurrtum.create.client.flywheel.api.visual.BlockEntityVisual;
 import com.zurrtum.create.client.flywheel.impl.visualization.storage.BlockEntityStorage;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.state.level.BlockBreakingRenderState;
-import net.minecraft.client.renderer.texture.AbstractTexture;
+import net.minecraft.client.renderer.texture.TextureHandle;
 import net.minecraft.client.renderer.texture.TextureManager;
 import net.minecraft.client.resources.model.ModelBakery;
 import net.minecraft.resources.Identifier;
@@ -24,8 +24,8 @@ public class CrumblingBlockManager {
     private final BlockEntityStorage blockEntities;
     private final Map<GroupKey, CrumblingMap> map = new HashMap<>();
     private final Map<GroupKey, CrumblingMap> oitMap = new HashMap<>();
-    private final AbstractTexture[] textures = new AbstractTexture[ModelBakery.DESTROY_STAGE_COUNT];
-    private final AbstractTexture[] oitTextures = new AbstractTexture[ModelBakery.DESTROY_STAGE_COUNT];
+    private final TextureHandle[] textures = new TextureHandle[ModelBakery.DESTROY_STAGE_COUNT];
+    private final TextureHandle[] oitTextures = new TextureHandle[ModelBakery.DESTROY_STAGE_COUNT];
     private final Deque<GroupKey> keys = new ArrayDeque<>();
     private final Deque<CrumblingMap> values = new ArrayDeque<>();
     private final Deque<CrumblingMap.Node> nodes = new ArrayDeque<>();
@@ -95,7 +95,7 @@ public class CrumblingBlockManager {
         TextureManager textureManager,
         Map<GroupKey, CrumblingMap> map,
         List<Identifier> ids,
-        AbstractTexture[] textures
+        TextureHandle[] textures
     ) {
         Iterator<CrumblingMap> iterator = map.values().iterator();
         CrumblingMap current = iterator.next();
@@ -112,7 +112,7 @@ public class CrumblingBlockManager {
         } while (flag != 0);
     }
 
-    private Function<GroupKey, CrumblingMap> createComputeFunc(AbstractTexture[] textures) {
+    private Function<GroupKey, CrumblingMap> createComputeFunc(TextureHandle[] textures) {
         return key -> {
             key.readonly();
             CrumblingMap cacheValue = values.pollFirst();

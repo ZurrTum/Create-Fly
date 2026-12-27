@@ -1,5 +1,9 @@
 package com.zurrtum.create.foundation.utility;
 
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.core.Holder;
+import java.util.Optional;
+import net.minecraft.world.level.block.sounds.BlockSoundSet;
 import com.zurrtum.create.AllBlockTags;
 import com.zurrtum.create.AllBlocks;
 import com.zurrtum.create.api.schematic.nbt.PartialSafeNBT;
@@ -60,6 +64,36 @@ import java.util.function.Consumer;
 import static com.zurrtum.create.Create.LOGGER;
 
 public class BlockHelper {
+    public static void playPlaceSound(Level level, BlockPos pos, BlockState state) {
+        BlockSoundSet sounds = state.getSounds(level);
+        playBlockSound(level, pos, sounds, sounds.placeSound());
+    }
+
+    public static void playBreakSound(Level level, BlockPos pos, BlockState state) {
+        BlockSoundSet sounds = state.getSounds(level);
+        playBlockSound(level, pos, sounds, sounds.breakSound());
+    }
+
+    private static void playBlockSound(
+        Level level,
+        BlockPos pos,
+        BlockSoundSet sounds,
+        Optional<Holder<SoundEvent>> sound
+    ) {
+        sound.ifPresent(event -> level.playSound(
+            null,
+            pos,
+            event,
+            SoundSource.BLOCKS,
+            (sounds.volume() + 1.0F) / 2.0F,
+            sounds.pitch() * 0.8F
+        ));
+    }
+
+    public static void playHitSound(Level level, BlockPos pos, BlockState state, SoundSource source) {
+        state.getSounds(level).hitSound().ifPresent(sound -> level.playSound(null, pos, sound, source, 0.25f, 1));
+    }
+
     private static final List<IntegerProperty> COUNT_STATES = List.of(
         BlockStateProperties.EGGS,
         BlockStateProperties.PICKLES,
@@ -355,17 +389,17 @@ public class BlockHelper {
             // Simulating IceBlock#playerDestroy. Not calling method directly as it would drop item
             // entities as a side-effect
             Registry<Enchantment> enchantmentRegistry = world.registryAccess().lookupOrThrow(Registries.ENCHANTMENT);
-            if (state.getBlock() instanceof IceBlock && usedTool.getEnchantments()
+            if (state.getBlock() instanceof IceBlock iceBlock && usedTool.getEnchantments()
                 .getLevel(enchantmentRegistry.getOrThrow(Enchantments.SILK_TOUCH)) == 0) {
                 if (!world.environmentAttributes().getValue(EnvironmentAttributes.WATER_EVAPORATES, pos)) {
                     BlockState below = world.getBlockState(pos.below());
                     if (below.is(BlockTags.ICE_MELTS_WHEN_DESTROYED_ABOVE) || below.liquid()) {
-                        fluidState = IceBlock.meltsInto().getFluidState();
+                        fluidState = iceBlock.meltsInto().getFluidState();
                     }
                 }
             }
 
-            state.spawnAfterBreak(serverLevel, pos, ItemStack.EMPTY, true);
+            state.spawnAfterBreak(serverLevel, pos, ItemStack.EMPTY, true, player);
         }
 
         world.setBlockAndUpdate(pos, fluidState.createLegacyBlock());

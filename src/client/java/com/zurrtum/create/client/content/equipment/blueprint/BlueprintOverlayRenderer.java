@@ -336,7 +336,7 @@ public class BlueprintOverlayRenderer {
                         window.getGuiScaledHeight(),
                         DefaultTooltipPositioner.INSTANCE,
                         null,
-                        false
+                        0
                     );
                 }
             }

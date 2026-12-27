@@ -130,6 +130,7 @@ public class EntityBlockLightLayer extends AbstractEntityBlockLayer {
         matrices.pushPose();
         matrices.last().pose().mul(pose);
         queue.submitCustomGeometry(matrices, type, this);
+        CrumblingLayer.submit(matrices, queue, type, this);
         matrices.popPose();
     }
 
@@ -138,6 +139,7 @@ public class EntityBlockLightLayer extends AbstractEntityBlockLayer {
         matrices.pushPose();
         matrices.last().pose().mul(transform.pose()).mul(pose);
         queue.submitCustomGeometry(matrices, type, this);
+        CrumblingLayer.submit(matrices, queue, type, this);
         matrices.popPose();
     }
 
@@ -146,6 +148,7 @@ public class EntityBlockLightLayer extends AbstractEntityBlockLayer {
         matrices.pushPose();
         matrices.last().pose().mul(pose);
         queue.submitCustomGeometry(matrices, type, this);
+        CrumblingLayer.submit(matrices, queue, type, this);
         matrices.popPose();
     }
 

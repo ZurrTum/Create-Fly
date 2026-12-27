@@ -1,5 +1,6 @@
 package com.zurrtum.create.client.content.fluids.spout;
 
+import com.zurrtum.create.catnip.math.MathHelper;
 import com.zurrtum.create.client.AllPartialModels;
 import com.zurrtum.create.client.flywheel.api.instance.Instance;
 import com.zurrtum.create.client.flywheel.api.instance.InstancerProvider;
@@ -77,7 +78,7 @@ public class SpoutVisual extends AbstractBlockEntityVisual<SpoutBlockEntity> imp
         if (tank == null || tank.getPrimaryTank().getRenderedFluid().isEmpty()) {
             return 0;
         }
-        return -3 * (float) (Math.pow(2 * Mth.clamp(1 - (processingPT - 5) / 10, 0, 1) - 1, 2) - 1) / 32.0f;
+        return -3 * (float) (Math.pow(2 * MathHelper.clamp(1 - (processingPT - 5) / 10, 0, 1) - 1, 2) - 1) / 32.0f;
     }
 
     @Override

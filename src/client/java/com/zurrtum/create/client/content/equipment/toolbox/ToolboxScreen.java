@@ -78,7 +78,7 @@ public class ToolboxScreen extends AbstractSimiContainerScreen<ToolboxMenu> {
             entity.problemPath(),
             Create.LOGGER
         )) {
-            ValueInput view = TagValueInput.create(logging, extraData.registryAccess(), extraData.readNbt());
+            ValueInput view = TagValueInput.create(logging, extraData.registries(), extraData.readNbt());
             entity.readClient(view);
             return type.create(ToolboxScreen::new, syncId, inventory, title, entity);
         }
@@ -87,8 +87,8 @@ public class ToolboxScreen extends AbstractSimiContainerScreen<ToolboxMenu> {
     @Override
     protected void init() {
         setWindowOffset(-11, 0);
-        super.init();
         clearWidgets();
+        super.init();
 
         color = menu.contentHolder.getColor();
 
@@ -192,16 +192,18 @@ public class ToolboxScreen extends AbstractSimiContainerScreen<ToolboxMenu> {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
+    public void extractRenderState(GuiGraphicsExtractor graphics) {
         menu.renderPass = true;
-        super.extractRenderState(graphics, mouseX, mouseY, partialTicks);
+        super.extractRenderState(graphics);
         menu.renderPass = false;
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
-        super.extractBackground(graphics, mouseX, mouseY, partialTicks);
-        partialTicks = AnimationTickHolder.getPartialTicksUI(minecraft.getDeltaTracker());
+    public void extractBackground(GuiGraphicsExtractor graphics) {
+        int mouseX = graphics.mouseX();
+        int mouseY = graphics.mouseY();
+        super.extractBackground(graphics);
+        float partialTicks = AnimationTickHolder.getPartialTicksUI(minecraft.getDeltaTracker());
         int x = leftPos + imageWidth - BG.getWidth();
 
         BG.render(graphics, x, topPos);
@@ -248,8 +250,8 @@ public class ToolboxScreen extends AbstractSimiContainerScreen<ToolboxMenu> {
 
     @Override
     protected void renderForeground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
-        if (hoveredToolboxSlot != null) {
-            hoveredSlot = hoveredToolboxSlot;
+        if (hoveredToolboxSlot != null && hoveredToolboxSlot.hasItem() && menu.getCarried().isEmpty()) {
+            graphics.setTooltipForNextFrame(font, hoveredToolboxSlot.getItem(), mouseX, mouseY);
         }
         super.renderForeground(graphics, mouseX, mouseY, partialTicks);
     }

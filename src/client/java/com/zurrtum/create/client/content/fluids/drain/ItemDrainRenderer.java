@@ -1,5 +1,6 @@
 package com.zurrtum.create.client.content.fluids.drain;
 
+import com.zurrtum.create.catnip.math.MathHelper;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.PoseStack.Pose;
 import com.mojang.math.Axis;
@@ -136,7 +137,7 @@ public class ItemDrainRenderer implements BlockEntityRenderer<ItemDrainBlockEnti
         }
         float processingPT = processingTicks - tickProgress;
         float processingProgress = 1 - (processingPT - 5) / 10;
-        processingProgress = Mth.clamp(processingProgress, 0, 1);
+        processingProgress = MathHelper.clamp(processingProgress, 0, 1);
         float radius = (float) (Math.pow(2 * processingProgress - 1, 2) - 1);
         AABB box = new AABB(0.5, 1.0, 0.5, 0.5, 0.25, 0.5).inflate(radius / 32.0f);
         state.process = FluidRenderHelper.extractFluidRenderState(

@@ -1,12 +1,12 @@
 package com.zurrtum.create.content.kinetics.base;
 
+import com.zurrtum.create.catnip.math.MathHelper;
 import com.zurrtum.create.AllBlockTags;
 import com.zurrtum.create.catnip.math.VecHelper;
 import com.zurrtum.create.foundation.utility.BlockHelper;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.util.Mth;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.level.block.AirBlock;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -118,8 +118,8 @@ public abstract class BlockBreakingKineticBlockEntity extends KineticBlockEntity
         }
 
         float breakSpeed = getBreakSpeed();
-        destroyProgress += Mth.clamp((int) (breakSpeed / blockHardness), 1, 10 - destroyProgress);
-        level.playSound(null, worldPosition, stateToBreak.getSoundType().getHitSound(), SoundSource.BLOCKS, 0.25f, 1);
+        destroyProgress += MathHelper.clamp((int) (breakSpeed / blockHardness), 1, 10 - destroyProgress);
+        BlockHelper.playHitSound(level, worldPosition, stateToBreak, SoundSource.BLOCKS);
 
         if (destroyProgress >= 10) {
             onBlockBroken(stateToBreak);

@@ -1,5 +1,6 @@
 package com.zurrtum.create.client.ponder.foundation.ui;
 
+import com.zurrtum.create.catnip.math.MathHelper;
 import com.mojang.blaze3d.platform.Window;
 import com.zurrtum.create.client.catnip.gui.ScreenOpener;
 import com.zurrtum.create.client.catnip.gui.UIRenderHelper;
@@ -18,7 +19,6 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.client.renderer.Rect2i;
 import net.minecraft.network.chat.Component;
-import net.minecraft.util.Mth;
 import org.jetbrains.annotations.UnknownNullability;
 import org.joml.Matrix3x2fStack;
 import org.jspecify.annotations.Nullable;
@@ -148,8 +148,8 @@ public class PonderTagIndexScreen extends AbstractPonderScreen {
 
         hoveredItem = null;
         Window w = minecraft.getWindow();
-        double mouseX = minecraft.mouseHandler.xpos() * w.getGuiScaledWidth() / w.getScreenWidth();
-        double mouseY = minecraft.mouseHandler.ypos() * w.getGuiScaledHeight() / w.getScreenHeight();
+        double mouseX = minecraft.mouseHandler.getScaledXPos(w);
+        double mouseY = minecraft.mouseHandler.getScaledYPos(w);
         for (GuiEventListener child : children()) {
             if (child == backTrack) {
                 continue;
@@ -238,7 +238,7 @@ public class PonderTagIndexScreen extends AbstractPonderScreen {
         Rect2i layoutArea = currentEntry.layoutArea;
         int layoutWidth = layoutArea.getWidth();
         int layoutHeight = layoutArea.getHeight();
-        int extraLength = Mth.clamp(currentEntry.tagCount, 2, 8);
+        int extraLength = MathHelper.clamp(currentEntry.tagCount, 2, 8);
         UIRenderHelper.streak(graphics, 0, 0, layoutHeight / 2, layoutHeight + 6, layoutWidth / 2 + extraLength * 15);
         UIRenderHelper.streak(graphics, 180, 0, layoutHeight / 2, layoutHeight + 6, layoutWidth / 2 + extraLength * 15);
         poseStack.popMatrix();

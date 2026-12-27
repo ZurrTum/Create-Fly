@@ -1,5 +1,6 @@
 package com.zurrtum.create.client.content.kinetics.crafter;
 
+import com.zurrtum.create.catnip.math.MathHelper;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.PoseStack.Pose;
 import com.mojang.math.Axis;
@@ -87,7 +88,7 @@ public class MechanicalCrafterRenderer implements BlockEntityRenderer<Mechanical
         Vec3 vec = Vec3.atLowerCornerOf(facing.getUnitVec3i()).scale(0.58).add(0.5, 0.5, 0.5);
         if (be.phase == Phase.EXPORTING) {
             Direction targetDirection = MechanicalCrafterBlock.getTargetDirection(state.blockState);
-            float progress = Mth.clamp((1000 - be.countDown + be.getCountDownSpeed() * tickProgress) / 1000.0f, 0, 1);
+            float progress = MathHelper.clamp((1000 - be.countDown + be.getCountDownSpeed() * tickProgress) / 1000.0f, 0, 1);
             vec = vec.add(Vec3.atLowerCornerOf(targetDirection.getUnitVec3i()).scale(progress * 0.75f));
         }
         state.offset = vec;
@@ -297,9 +298,9 @@ public class MechanicalCrafterRenderer implements BlockEntityRenderer<Mechanical
                 before = null;
             } else {
                 items.calcStats();
-                float progress = Mth.clamp((2000 - value) / 1000.0f, 0, 1);
-                float earlyProgress = Mth.clamp(progress * 2, 0, 1);
-                scale = 1 - Mth.clamp(progress * 2 - 1, 0, 1);
+                float progress = MathHelper.clamp((2000 - value) / 1000.0f, 0, 1);
+                float earlyProgress = MathHelper.clamp(progress * 2, 0, 1);
+                scale = 1 - MathHelper.clamp(progress * 2 - 1, 0, 1);
                 centering = new Vec3(
                     -items.minX + (-items.width + 1) / 2.0f,
                     -items.minY + (-items.height + 1) / 2.0f,
@@ -317,11 +318,11 @@ public class MechanicalCrafterRenderer implements BlockEntityRenderer<Mechanical
                 zRot = upScaling = downScaling = 0;
                 states = null;
             } else {
-                float progress = Mth.clamp((1000 - value) / 1000.0f, 0, 1);
-                float earlyProgress = Mth.clamp(progress * 2, 0, 1);
+                float progress = MathHelper.clamp((1000 - value) / 1000.0f, 0, 1);
+                float earlyProgress = MathHelper.clamp(progress * 2, 0, 1);
                 zRot = earlyProgress * 720;
                 upScaling = earlyProgress * 1.125f;
-                downScaling = 1 + (1 - Mth.clamp(progress * 2 - 1, 0, 1)) * 0.125f;
+                downScaling = 1 + (1 - MathHelper.clamp(progress * 2 - 1, 0, 1)) * 0.125f;
                 items = be.groupedItems;
                 states = new ArrayList<>(items.grid.size());
                 items.grid.forEach((pair, stack) -> {

@@ -1,5 +1,6 @@
 package com.zurrtum.create.client.flywheel.backend.engine;
 
+import com.zurrtum.create.client.flywheel.backend.gl.GlState;
 import com.mojang.renderpearl.api.textures.GpuTextureView;
 import com.zurrtum.create.client.flywheel.api.backend.Engine;
 import com.zurrtum.create.client.flywheel.api.backend.RenderContext;
@@ -16,7 +17,6 @@ import com.zurrtum.create.client.flywheel.backend.engine.embed.EmbeddedEnvironme
 import com.zurrtum.create.client.flywheel.backend.engine.embed.Environment;
 import com.zurrtum.create.client.flywheel.backend.engine.embed.EnvironmentStorage;
 import com.zurrtum.create.client.flywheel.backend.engine.uniform.Uniforms;
-import com.zurrtum.create.client.flywheel.backend.gl.GlStateTracker;
 import it.unimi.dsi.fastutil.longs.LongSet;
 import net.minecraft.client.renderer.oit.OitStage;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
@@ -101,7 +101,7 @@ public class EngineImpl implements Engine {
 
     @Override
     public void render(CrumblingBlockManager crumblingBlockManager, RenderContext context) {
-        try (var state = GlStateTracker.getRestoreState()) {
+        try {
             // Process the render queue for font updates
             Uniforms.update(context);
             environmentStorage.flush();
@@ -113,6 +113,8 @@ public class EngineImpl implements Engine {
         } catch (Exception e) {
             FlwBackend.LOGGER.error("Falling back", e);
             triggerFallback();
+        } finally {
+            GlState.release();
         }
     }
 
@@ -128,6 +130,8 @@ public class EngineImpl implements Engine {
         } catch (Exception e) {
             FlwBackend.LOGGER.error("Falling back", e);
             triggerFallback();
+        } finally {
+            GlState.release();
         }
     }
 

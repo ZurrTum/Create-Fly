@@ -1,5 +1,12 @@
 package com.zurrtum.create.client.foundation.gui.menu;
 
+import java.util.Optional;
+import java.util.ArrayList;
+import net.minecraft.world.inventory.Slot;
+import net.minecraft.client.gui.components.inventory.SlotGroup;
+import net.minecraft.client.gui.components.inventory.SlotWidget;
+import net.minecraft.client.gui.components.Tooltip;
+import net.minecraft.core.Holder;
 import com.zurrtum.create.client.catnip.animation.AnimationTickHolder;
 import com.zurrtum.create.client.catnip.gui.TickableGuiEventListener;
 import com.zurrtum.create.client.catnip.gui.widget.AbstractSimiWidget;
@@ -60,6 +67,58 @@ public abstract class AbstractSimiContainerScreen<T extends AbstractContainerMen
         super.init();
         leftPos += windowXOffset;
         topPos += windowYOffset;
+        updateSlotWidgets();
+    }
+
+    @Override
+    protected void updateSlotWidgets() {
+        SlotWidget.TooltipProvider tooltips = new SlotWidget.TooltipProvider() {
+            @Override
+            public Tooltip forFilledSlot(Slot slot, ItemStack contents) {
+                return Tooltip.createForItem(getTooltipFromItem(minecraft, contents), contents);
+            }
+
+            @Override
+            public @Nullable Tooltip forSlot(Slot slot) {
+                if (!menu.getCarried().isEmpty()) {
+                    return SlotWidget.TooltipProvider.super.forSlot(slot);
+                }
+                List<Component> lines = getSlotTooltip(slot);
+                return lines.isEmpty() ? null : Tooltip.createForItem(lines, slot.getItem());
+            }
+        };
+        List<SlotWidget> widgets = new ArrayList<>();
+        for (Slot slot : menu.slots) {
+            widgets.add(new SlotWidget(slot, minecraft, imageWidth, leftPos, topPos, tooltips));
+        }
+        setSlotWidgets(widgets);
+    }
+
+    /**
+     * Lines shown when hovering a slot without carrying an item, none if empty.
+     */
+    protected List<Component> getSlotTooltip(Slot slot) {
+        return slot.hasItem() ? getTooltipFromItem(minecraft, slot.getItem()) : new ArrayList<>();
+    }
+
+    /**
+     * A slot group spans the gaps between its slots, so widgets placed there have to come first.
+     */
+    @Override
+    public Optional<GuiEventListener> getChildAt(double x, double y) {
+        SlotGroup slots = null;
+        for (GuiEventListener child : children()) {
+            if (!child.isMouseOver(x, y)) {
+                continue;
+            }
+            if (!(child instanceof SlotGroup group)) {
+                return Optional.of(child);
+            }
+            if (group.getChildAt(x, y).isPresent()) {
+                slots = group;
+            }
+        }
+        return Optional.ofNullable(slots);
     }
 
     @Override
@@ -95,6 +154,10 @@ public abstract class AbstractSimiContainerScreen<T extends AbstractContainerMen
         }
     }
 
+    protected void addRenderableOnly(Renderable renderable) {
+        renderables.add(renderable);
+    }
+
     @SuppressWarnings("unchecked")
     protected <W extends GuiEventListener & Renderable & NarratableEntry> void addRenderableWidgets(W... widgets) {
         for (W widget : widgets) {
@@ -127,16 +190,18 @@ public abstract class AbstractSimiContainerScreen<T extends AbstractContainerMen
 	}*/
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
-        partialTicks = AnimationTickHolder.getPartialTicksUI(minecraft.getDeltaTracker());
+    public void extractRenderState(GuiGraphicsExtractor graphics) {
+        int mouseX = graphics.mouseX();
+        int mouseY = graphics.mouseY();
+        float partialTicks = AnimationTickHolder.getPartialTicksUI(minecraft.getDeltaTracker());
 
-        super.extractRenderState(graphics, mouseX, mouseY, partialTicks);
+        super.extractRenderState(graphics);
 
         renderForeground(graphics, mouseX, mouseY, partialTicks);
     }
 
     @Override
-    protected void extractLabels(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
+    protected void extractLabels(GuiGraphicsExtractor graphics) {
         // no-op to prevent screen- and inventory-title from being rendered at incorrect
         // location
         // could also set this.titleX/Y and this.playerInventoryTitleX/Y to the proper
@@ -144,7 +209,6 @@ public abstract class AbstractSimiContainerScreen<T extends AbstractContainerMen
     }
 
     protected void renderForeground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
-        extractTooltip(graphics, mouseX, mouseY);
         for (Renderable widget : renderables) {
             if (widget instanceof AbstractSimiWidget simiWidget && simiWidget.isMouseOver(mouseX, mouseY)) {
                 List<Component> tooltip = simiWidget.getToolTip();
@@ -179,6 +243,16 @@ public abstract class AbstractSimiContainerScreen<T extends AbstractContainerMen
     public boolean mouseClicked(MouseButtonEvent click, boolean doubled) {
         if (getFocused() != null && !getFocused().isMouseOver(click.x(), click.y())) {
             setFocused(null);
+        }
+        GuiEventListener widget = getChildAt(click.x(), click.y()).orElse(null);
+        if (widget != null && !(widget instanceof SlotGroup) && widget.mouseClicked(click, doubled)) {
+            if (widget.shouldTakeFocusAfterInteraction()) {
+                setFocused(widget);
+                if (click.isLeftMouse()) {
+                    setDragging(true);
+                }
+            }
+            return true;
         }
         return super.mouseClicked(click, doubled);
     }
@@ -223,7 +297,7 @@ public abstract class AbstractSimiContainerScreen<T extends AbstractContainerMen
     }
 
     protected void playUiSound(SoundEvent sound, float volume, float pitch) {
-        Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(sound, pitch, volume * 0.25f));
+        Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(Holder.direct(sound), pitch, volume * 0.25f));
     }
 
     public static ItemStack getStack(RegistryFriendlyByteBuf extraData) {

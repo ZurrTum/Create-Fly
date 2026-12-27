@@ -10,7 +10,7 @@
     "BlocksMixin",
     "BlockTransformerMixin",
     "BuiltInPackSourceMixin",
-    "BuiltInRegistriesMixin",
+    "BuiltinRegistryBuilderMixin",
     "ChunkMapMixin",
     "ComponentSerializationMixin",
     "ConfigurationProtocolsMixin",

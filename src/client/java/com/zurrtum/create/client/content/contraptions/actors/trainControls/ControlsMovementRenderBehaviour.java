@@ -1,5 +1,6 @@
 package com.zurrtum.create.client.content.contraptions.actors.trainControls;
 
+import com.zurrtum.create.catnip.math.MathHelper;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.zurrtum.create.catnip.animation.LerpedFloat.Chaser;
 import com.zurrtum.create.client.AllPartialModels;
@@ -72,8 +73,8 @@ public class ControlsMovementRenderBehaviour implements MovementRenderBehaviour 
         float firstLever = angles.speed.getValue(pt);
         float secondLever = angles.steering.getValue(pt);
         float offsetY = Mth.lerp(equipAnimation * equipAnimation, -0.15f, 0.05f);
-        float firstAngle = Mth.DEG_TO_RAD * (Mth.clamp(firstLever * 70 - 25, -45, 45) - 45);
-        float secondAngle = Mth.DEG_TO_RAD * (Mth.clamp(secondLever * 15, -45, 45) - 45);
+        float firstAngle = Mth.DEG_TO_RAD * (MathHelper.clamp(firstLever * 70 - 25, -45, 45) - 45);
+        float secondAngle = Mth.DEG_TO_RAD * (MathHelper.clamp(secondLever * 15, -45, 45) - 45);
         SuperByteBuffer cover = CachedBuffers.partial(AllPartialModels.TRAIN_CONTROLS_COVER, blockState)
             .transform(transform).translate(pos).center().rotateY(yRadians);
         SuperByteBuffer lever = CachedBuffers.partial(AllPartialModels.TRAIN_CONTROLS_LEVER, blockState);

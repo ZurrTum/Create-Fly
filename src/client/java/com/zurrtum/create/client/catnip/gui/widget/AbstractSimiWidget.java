@@ -1,5 +1,7 @@
 package com.zurrtum.create.client.catnip.gui.widget;
 
+import net.minecraft.client.Minecraft;
+import com.zurrtum.create.client.catnip.animation.AnimationTickHolder;
 import com.zurrtum.create.catnip.data.Couple;
 import com.zurrtum.create.catnip.theme.Color;
 import com.zurrtum.create.client.catnip.gui.TickableGuiEventListener;
@@ -96,20 +98,24 @@ public abstract class AbstractSimiWidget extends AbstractWidget implements Ticka
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
-        if (visible) {
-            isHovered = isMouseOver(mouseX, mouseY);
-            extractWidgetRenderState(graphics, mouseX, mouseY, partialTicks);
-            renderTooltip(graphics, mouseX, mouseY, partialTicks);
-            wasHovered = isHoveredOrFocused();
-        }
-    }
-
-    @Override
-    protected void extractWidgetRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
+    protected void extractWidgetRenderState(GuiGraphicsExtractor graphics) {
+        int mouseX = graphics.mouseX();
+        int mouseY = graphics.mouseY();
+        float partialTicks = getPartialTicks();
+        isHovered = isMouseOver(mouseX, mouseY);
         beforeRender(graphics, mouseX, mouseY, partialTicks);
         doRender(graphics, mouseX, mouseY, partialTicks);
         afterRender(graphics, mouseX, mouseY, partialTicks);
+    }
+
+    @Override
+    protected void extractTooltipForNextRenderPass(GuiGraphicsExtractor graphics) {
+        renderTooltip(graphics, graphics.mouseX(), graphics.mouseY(), getPartialTicks());
+        wasHovered = isHighlighted();
+    }
+
+    private static float getPartialTicks() {
+        return AnimationTickHolder.getPartialTicksUI(Minecraft.getInstance().getDeltaTracker());
     }
 
     protected void renderTooltip(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {

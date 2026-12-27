@@ -1,5 +1,6 @@
 package com.zurrtum.create.client.catnip.animation;
 
+import com.zurrtum.create.catnip.math.MathHelper;
 import net.minecraft.util.Mth;
 
 import java.util.ArrayList;
@@ -61,7 +62,7 @@ public class PhysicalFloat {
         forces.removeIf(Force::finished);
 
         if (Float.isFinite(limit)) {
-            speed = Mth.clamp(speed, -limit, limit);
+            speed = MathHelper.clamp(speed, -limit, limit);
         }
 
         value += speed;

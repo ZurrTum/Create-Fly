@@ -1,5 +1,6 @@
 package com.zurrtum.create.content.fluids.tank;
 
+import com.zurrtum.create.catnip.math.MathHelper;
 import com.zurrtum.create.AllBlockEntityTypes;
 import com.zurrtum.create.api.connectivity.ConnectivityHandler;
 import com.zurrtum.create.content.equipment.wrench.IWrenchable;
@@ -21,7 +22,6 @@ import net.minecraft.core.particles.BlockParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.InteractionHand;
@@ -255,7 +255,7 @@ public class FluidTankBlock extends Block implements IWrenchable, IBE<FluidTankB
         }
 
         if (soundevent != null && !onClient) {
-            float pitch = Mth.clamp(
+            float pitch = MathHelper.clamp(
                 1 - 1.0f * fluidInTank.getAmount() / (FluidTankBlockEntity.getCapacityMultiplier() * 16),
                 0,
                 1

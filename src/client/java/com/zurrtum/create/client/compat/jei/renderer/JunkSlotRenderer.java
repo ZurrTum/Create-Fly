@@ -36,12 +36,6 @@ public class JunkSlotRenderer implements IIngredientRenderer<ItemStack> {
         graphics.text(textRenderer, text, textRenderer.width(text) / -2 + 7, 4, 0xffefefef, true);
     }
 
-    @SuppressWarnings("removal")
-    @Override
-    public List<Component> getTooltip(ItemStack ingredient, TooltipFlag tooltipFlag) {
-        return List.of();
-    }
-
     @Override
     public void getTooltip(
         ITooltipBuilder tooltip,

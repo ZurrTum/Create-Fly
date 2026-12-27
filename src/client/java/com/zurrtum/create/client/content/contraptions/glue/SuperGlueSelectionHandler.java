@@ -1,5 +1,6 @@
 package com.zurrtum.create.client.content.contraptions.glue;
 
+import com.zurrtum.create.catnip.math.MathHelper;
 import com.google.common.base.Objects;
 import com.zurrtum.create.AllSoundEvents;
 import com.zurrtum.create.catnip.math.VecHelper;
@@ -23,7 +24,6 @@ import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.util.Mth;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -289,9 +289,9 @@ public class SuperGlueSelectionHandler {
             Vec3 motion = offset.normalize().scale(1 / 16.0f);
             if (fullBlock) {
                 offset = new Vec3(
-                    Mth.clamp(offset.x, -0.5, 0.5),
-                    Mth.clamp(offset.y, -0.5, 0.5),
-                    Mth.clamp(offset.z, -0.5, 0.5)
+                    MathHelper.clamp(offset.x, -0.5, 0.5),
+                    MathHelper.clamp(offset.y, -0.5, 0.5),
+                    MathHelper.clamp(offset.z, -0.5, 0.5)
                 );
             }
             Vec3 particlePos = facePos.add(offset);

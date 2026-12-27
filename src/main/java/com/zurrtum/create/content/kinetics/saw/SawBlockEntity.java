@@ -1,5 +1,6 @@
 package com.zurrtum.create.content.kinetics.saw;
 
+import com.zurrtum.create.catnip.math.MathHelper;
 import com.zurrtum.create.*;
 import com.zurrtum.create.api.behaviour.BlockEntityBehaviour;
 import com.zurrtum.create.catnip.data.Pair;
@@ -24,7 +25,6 @@ import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.BlockTags;
-import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.Clearable;
 import net.minecraft.world.Containers;
@@ -127,7 +127,7 @@ public class SawBlockEntity extends BlockBreakingKineticBlockEntity implements C
             return;
         }
 
-        float processingSpeed = Mth.clamp(Math.abs(getSpeed()) / 24, 1, 128);
+        float processingSpeed = MathHelper.clamp(Math.abs(getSpeed()) / 24, 1, 128);
         inventory.remainingTime -= processingSpeed;
 
         if (inventory.remainingTime > 0) {

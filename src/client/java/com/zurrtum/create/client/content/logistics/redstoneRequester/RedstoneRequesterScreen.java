@@ -1,5 +1,7 @@
 package com.zurrtum.create.client.content.logistics.redstoneRequester;
 
+import net.minecraft.world.inventory.Slot;
+import com.zurrtum.create.catnip.math.MathHelper;
 import com.zurrtum.create.AllItems;
 import com.zurrtum.create.client.catnip.gui.element.GuiGameElement;
 import com.zurrtum.create.client.catnip.gui.widget.ElementWidget;
@@ -22,7 +24,6 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.renderer.Rect2i;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
-import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.ItemStack;
 import org.jspecify.annotations.Nullable;
@@ -87,8 +88,8 @@ public class RedstoneRequesterScreen extends AbstractSimiContainerScreen<Redston
     @Override
     protected void init() {
         int bgHeight = AllGuiTextures.REDSTONE_REQUESTER.getHeight();
-        super.init();
         clearWidgets();
+        super.init();
 
         if (addressBox == null) {
             addressBox = new AddressEditBox(
@@ -136,8 +137,8 @@ public class RedstoneRequesterScreen extends AbstractSimiContainerScreen<Redston
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor pGuiGraphics, int pMouseX, int pMouseY, float pPartialTick) {
-        super.extractBackground(pGuiGraphics, pMouseX, pMouseY, pPartialTick);
+    public void extractBackground(GuiGraphicsExtractor pGuiGraphics) {
+        super.extractBackground(pGuiGraphics);
         AllGuiTextures.REDSTONE_REQUESTER.render(pGuiGraphics, leftPos + 3, topPos);
         renderPlayerInventory(pGuiGraphics, leftPos - 3, topPos + 124);
 
@@ -202,7 +203,7 @@ public class RedstoneRequesterScreen extends AbstractSimiContainerScreen<Redston
                 }
                 amounts.set(
                     i,
-                    Mth.clamp(
+                    MathHelper.clamp(
                         (int) (amounts.get(i) + Math.signum(scrollY) * (minecraft.hasShiftDown() ? 10 : 1)),
                         1,
                         256
@@ -216,13 +217,13 @@ public class RedstoneRequesterScreen extends AbstractSimiContainerScreen<Redston
     }
 
     @Override
-    protected List<Component> getTooltipFromContainerItem(ItemStack pStack) {
-        List<Component> tooltip = super.getTooltipFromContainerItem(pStack);
+    protected List<Component> getSlotTooltip(Slot slot) {
+        List<Component> tooltip = super.getSlotTooltip(slot);
 
-        if (hoveredSlot == null || hoveredSlot.container != menu.ghostInventory) {
+        if (!slot.hasItem() || slot.container != menu.ghostInventory) {
             return tooltip;
         }
-        int slotIndex = hoveredSlot.getContainerSlot();
+        int slotIndex = slot.getContainerSlot();
         if (slotIndex >= amounts.size()) {
             return tooltip;
         }
@@ -230,7 +231,7 @@ public class RedstoneRequesterScreen extends AbstractSimiContainerScreen<Redston
         return List.of(
             CreateLang.translate(
                 "gui.factory_panel.send_item",
-                CreateLang.itemName(pStack).add(CreateLang.text(" x" + amounts.get(slotIndex)))
+                CreateLang.itemName(slot.getItem()).add(CreateLang.text(" x" + amounts.get(slotIndex)))
             ).color(ScrollInput.HEADER_RGB).component(),
             CreateLang.translate("gui.factory_panel.scroll_to_change_amount").style(ChatFormatting.DARK_GRAY)
                 .style(ChatFormatting.ITALIC).component(),

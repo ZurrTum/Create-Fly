@@ -29,7 +29,7 @@ public class LinkedControllerMenu extends HeldItemGhostItemMenu {
 
         for (int column = 0; column < 6; column++) {
             for (int row = 0; row < 2; ++row) {
-                addSlot(new Slot(ghostInventory, slot++, x, y + row * 18));
+                addSlot(new Slot(ghostInventory, slot++, x, y + row * 18, Slot.Section.CONTAINER));
             }
             x += 24;
             if (column == 3) {
