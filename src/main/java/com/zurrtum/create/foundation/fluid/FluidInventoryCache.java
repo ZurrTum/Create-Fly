@@ -36,6 +36,7 @@ public class FluidInventoryCache implements Supplier<@Nullable FluidInventory> {
 
     public void invalidate() {
         cached = false;
+        inventory = null;
         getter = this::refresh;
     }
 

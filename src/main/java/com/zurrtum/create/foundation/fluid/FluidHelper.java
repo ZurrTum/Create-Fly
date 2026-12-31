@@ -3,6 +3,7 @@ package com.zurrtum.create.foundation.fluid;
 import com.zurrtum.create.AllFluidItemInventory;
 import com.zurrtum.create.AllTransfer;
 import com.zurrtum.create.catnip.data.Pair;
+import com.zurrtum.create.catnip.data.WorldAttached;
 import com.zurrtum.create.content.fluids.tank.CreativeFluidTankBlockEntity;
 import com.zurrtum.create.content.fluids.transfer.GenericItemEmptying;
 import com.zurrtum.create.content.fluids.transfer.GenericItemFilling;
@@ -33,11 +34,13 @@ import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.material.Fluids;
 import org.jspecify.annotations.Nullable;
 
+import java.lang.ref.WeakReference;
 import java.util.Map;
 import java.util.function.Supplier;
 
 public class FluidHelper {
-    private static final Map<BlockPos, FluidInventoryCache> INV_CACHE = new Object2ReferenceOpenHashMap<>();
+    private static final WorldAttached<Map<BlockPos, @Nullable WeakReference<FluidInventoryCache>[]>> INV_CACHE = new WorldAttached<>(
+        $ -> new Object2ReferenceOpenHashMap<>());
 
     public enum FluidExchange {
         ITEM_TO_TANK, TANK_TO_ITEM
@@ -262,20 +265,50 @@ public class FluidHelper {
         return false;
     }
 
-    public static Supplier<FluidInventory> getFluidInventoryCache(
+    @SuppressWarnings("unchecked")
+    public static Supplier<@Nullable FluidInventory> getFluidInventoryCache(
         ServerLevel world,
         BlockPos pos,
         Direction direction
     ) {
-        FluidInventoryCache cache = new FluidInventoryCache(world, pos, direction);
-        INV_CACHE.put(pos, cache);
+        BlockPos key = pos.immutable();
+        Map<BlockPos, @Nullable WeakReference<FluidInventoryCache>[]> cachesByPos = INV_CACHE.get(world);
+        @Nullable WeakReference<FluidInventoryCache>[] caches = cachesByPos.computeIfAbsent(
+            key,
+            $ -> new WeakReference[7]
+        );
+        int index = direction == null ? 6 : direction.get3DDataValue();
+        WeakReference<FluidInventoryCache> ref = caches[index];
+        FluidInventoryCache cache = ref != null ? ref.get() : null;
+        if (cache == null) {
+            cache = new FluidInventoryCache(world, key, direction);
+            caches[index] = new WeakReference<>(cache);
+        }
         return cache;
     }
 
-    public static void invalidateInventoryCache(BlockPos pos) {
-        FluidInventoryCache cache = INV_CACHE.get(pos);
-        if (cache != null) {
-            cache.invalidate();
+    public static void invalidateInventoryCache(ServerLevel world, BlockPos pos) {
+        Map<BlockPos, @Nullable WeakReference<FluidInventoryCache>[]> cachesByPos = INV_CACHE.get(world);
+        @Nullable WeakReference<FluidInventoryCache>[] caches = cachesByPos.get(pos);
+        if (caches == null) {
+            return;
+        }
+        boolean anyAlive = false;
+        for (int i = 0; i < caches.length; i++) {
+            WeakReference<FluidInventoryCache> ref = caches[i];
+            if (ref == null) {
+                continue;
+            }
+            FluidInventoryCache cache = ref.get();
+            if (cache != null) {
+                cache.invalidate();
+                anyAlive = true;
+            } else {
+                caches[i] = null;
+            }
+        }
+        if (!anyAlive) {
+            cachesByPos.remove(pos);
         }
     }
 }

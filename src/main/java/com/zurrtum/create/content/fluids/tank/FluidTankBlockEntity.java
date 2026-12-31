@@ -10,6 +10,7 @@ import com.zurrtum.create.content.fluids.tank.FluidTankBlock.Shape;
 import com.zurrtum.create.foundation.advancement.CreateTrigger;
 import com.zurrtum.create.foundation.blockEntity.IMultiBlockEntityContainer;
 import com.zurrtum.create.foundation.blockEntity.SmartBlockEntity;
+import com.zurrtum.create.foundation.fluid.FluidHelper;
 import com.zurrtum.create.foundation.fluid.FluidTank;
 import com.zurrtum.create.infrastructure.config.AllConfigs;
 import com.zurrtum.create.infrastructure.fluids.BucketFluidInventory;
@@ -17,6 +18,7 @@ import com.zurrtum.create.infrastructure.fluids.FluidInventory;
 import com.zurrtum.create.infrastructure.fluids.FluidStack;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -421,6 +423,12 @@ public class FluidTankBlockEntity extends SmartBlockEntity implements IMultiBloc
 
     public void refreshCapability() {
         fluidCapability = handlerForCapability();
+        if (level != null) {
+            if (level instanceof ServerLevel serverLevel) {
+                FluidHelper.invalidateInventoryCache(serverLevel, worldPosition);
+            }
+            resetTransferCache();
+        }
     }
 
     private FluidInventory handlerForCapability() {

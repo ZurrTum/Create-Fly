@@ -31,9 +31,9 @@ public abstract class LevelChunkMixin {
 
     @Inject(method = "setBlockEntity", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/chunk/LevelChunk;getBlockState(Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/level/block/state/BlockState;"))
     private void setBlockEntity(BlockEntity blockEntity, CallbackInfo info, @Local BlockPos pos) {
-        if (getLevel() instanceof ServerLevel) {
+        if (getLevel() instanceof ServerLevel serverLevel) {
             ItemHelper.invalidateInventoryCache(pos);
-            FluidHelper.invalidateInventoryCache(pos);
+            FluidHelper.invalidateInventoryCache(serverLevel, pos);
         }
     }
 
@@ -44,8 +44,10 @@ public abstract class LevelChunkMixin {
         @Local(argsOnly = true) BlockPos pos
     ) {
         if (original.call(instance)) {
-            ItemHelper.invalidateInventoryCache(pos);
-            FluidHelper.invalidateInventoryCache(pos);
+            if (getLevel() instanceof ServerLevel serverLevel) {
+                ItemHelper.invalidateInventoryCache(pos);
+                FluidHelper.invalidateInventoryCache(serverLevel, pos);
+            }
             return true;
         }
         return false;
@@ -53,8 +55,10 @@ public abstract class LevelChunkMixin {
 
     @Inject(method = "removeBlockEntity", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/chunk/LevelChunk;removeGameEventListener(Lnet/minecraft/world/level/block/entity/BlockEntity;Lnet/minecraft/server/level/ServerLevel;)V"))
     private void onRemoveBlockEntity(BlockPos pos, CallbackInfo ci) {
-        ItemHelper.invalidateInventoryCache(pos);
-        FluidHelper.invalidateInventoryCache(pos);
+        if (getLevel() instanceof ServerLevel serverLevel) {
+            ItemHelper.invalidateInventoryCache(pos);
+            FluidHelper.invalidateInventoryCache(serverLevel, pos);
+        }
     }
 
     @WrapOperation(method = "lambda$replaceWithPacketData$0(Lnet/minecraft/util/ProblemReporter$ScopedCollector;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/entity/BlockEntityType;Lnet/minecraft/nbt/CompoundTag;)V", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/block/entity/BlockEntity;loadWithComponents(Lnet/minecraft/world/level/storage/ValueInput;)V"))
