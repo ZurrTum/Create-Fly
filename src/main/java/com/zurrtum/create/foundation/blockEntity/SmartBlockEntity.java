@@ -1,5 +1,6 @@
 package com.zurrtum.create.foundation.blockEntity;
 
+import com.zurrtum.create.AllTransfer;
 import com.zurrtum.create.api.behaviour.BlockEntityBehaviour;
 import com.zurrtum.create.api.schematic.nbt.PartialSafeNBT;
 import com.zurrtum.create.api.schematic.requirement.SpecialBlockEntityItemRequirement;
@@ -7,6 +8,7 @@ import com.zurrtum.create.content.schematics.requirement.ItemRequirement;
 import com.zurrtum.create.foundation.advancement.AdvancementBehaviour;
 import com.zurrtum.create.foundation.advancement.CreateTrigger;
 import com.zurrtum.create.foundation.blockEntity.behaviour.BehaviourType;
+import com.zurrtum.create.foundation.blockEntity.behaviour.CachedFluidInventoryBehaviour;
 import com.zurrtum.create.foundation.blockEntity.behaviour.CachedInventoryBehaviour;
 import com.zurrtum.create.foundation.utility.IInteractionChecker;
 import com.zurrtum.create.ponder.api.VirtualBlockEntity;
@@ -303,9 +305,16 @@ public abstract class SmartBlockEntity extends CachedRenderBBBlockEntity impleme
     }
 
     public void resetTransferCache() {
+        if (behaviours.isEmpty() || AllTransfer.DISABLE) {
+            return;
+        }
         CachedInventoryBehaviour<?> behaviour = getBehaviour(CachedInventoryBehaviour.TYPE);
         if (behaviour != null) {
             behaviour.reset();
+        }
+        CachedFluidInventoryBehaviour<?> fluidBehaviour = getBehaviour(CachedFluidInventoryBehaviour.TYPE);
+        if (fluidBehaviour != null) {
+            fluidBehaviour.reset();
         }
     }
 }

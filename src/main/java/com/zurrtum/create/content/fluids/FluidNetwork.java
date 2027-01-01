@@ -158,9 +158,7 @@ public class FluidNetwork {
 
         //		drawDebugOutlines();
 
-        if (source == null) {
-            source = sourceSupplier.get();
-        }
+        source = sourceSupplier.get();
         if (source == null) {
             return;
         }
@@ -252,6 +250,7 @@ public class FluidNetwork {
         targets.clear();
         queued.clear();
         fluid = FluidStack.EMPTY;
+        source = null;
         queued.add(start);
         pauseBeforePropagation = 2;
     }
